@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SecureGRC — Quantum-Safe AI Compliance for ISO 42001</title>
-<meta name="description" content="Quantum-safe ISO/IEC 42001 and EU AI Act compliance automation. Metadata-only ML-BOMs and post-quantum signed evidence — without ever accessing your model data.">
-<meta property="og:title" content="SecureGRC — Quantum-Safe AI Compliance for ISO 42001">
-<meta property="og:description" content="Evidence your AI models for ISO/IEC 42001 with quantum-safe cryptographic proof. Metadata only, no model access required.">
+<title>SecureGRC: Enterprise Security Governance and Intelligence</title>
+<meta name="description" content="Enterprise security governance and intelligence. The original SecureGRC platform covers GRC, risk, evidence, compliance and AI governance. Quantum Intelligence is a second product line for CBOM and post-quantum migration. Both are in early access.">
+<meta property="og:title" content="SecureGRC: Enterprise Security Governance and Intelligence">
+<meta property="og:description" content="Two product lines on one intelligence layer. SecureGRC for GRC and AI governance. Quantum Intelligence for post-quantum risk and migration. Early access.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecureGRC">
 <meta property="og:locale" content="en_GB">
@@ -15,8 +15,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SecureGRC — Quantum-Safe AI Compliance for ISO 42001">
-<meta name="twitter:description" content="Evidence your AI models for ISO/IEC 42001 with quantum-safe cryptographic proof. Metadata only, no model access required.">
+<meta name="twitter:title" content="SecureGRC: Enterprise Security Governance and Intelligence">
+<meta name="twitter:description" content="Two product lines on one intelligence layer. SecureGRC for GRC and AI governance. Quantum Intelligence for post-quantum risk and migration. Early access.">
 <meta name="twitter:image" content="https://www.securegrc.io/assets/og-card.png">
 <link rel="canonical" href="https://www.securegrc.io/">
 <meta name="robots" content="index, follow">
@@ -42,7 +42,7 @@
       "@id": "https://www.securegrc.io/#organization",
       "name": "SecureGRC",
       "url": "https://www.securegrc.io/",
-      "description": "AI trust infrastructure. Quantum-safe ISO 42001 and EU AI Act compliance automation, verified from metadata alone — without accessing model data.",
+      "description": "Enterprise security governance and intelligence. The original platform covers GRC, risk intelligence, evidence, compliance and AI governance. Quantum Intelligence is a second product line for cryptographic inventory and post-quantum migration. Both are in early access and share one intelligence layer.",
       "logo": {
         "@type": "ImageObject",
         "@id": "https://www.securegrc.io/#logo",
@@ -64,7 +64,7 @@
       "@id": "https://www.securegrc.io/#website",
       "url": "https://www.securegrc.io/",
       "name": "SecureGRC",
-      "description": "Prove your AI is compliant. Quantum-safe ISO 42001 and EU AI Act compliance automation.",
+      "description": "Enterprise security governance and intelligence. Two product lines, one shared intelligence layer, in early access.",
       "publisher": { "@id": "https://www.securegrc.io/#organization" },
       "inLanguage": "en"
     },
@@ -72,8 +72,8 @@
       "@type": "WebPage",
       "@id": "https://www.securegrc.io/#webpage",
       "url": "https://www.securegrc.io/",
-      "name": "SecureGRC — Quantum-Safe AI Compliance for ISO 42001",
-      "description": "Quantum-safe ISO/IEC 42001 and EU AI Act compliance automation. Metadata-only ML-BOMs and post-quantum signed evidence — without ever accessing your model data.",
+      "name": "SecureGRC: Enterprise Security Governance and Intelligence",
+      "description": "Enterprise security governance and intelligence. The original SecureGRC platform covers GRC, risk, evidence, compliance and AI governance. Quantum Intelligence is a second product line for CBOM and post-quantum migration. Both are in early access.",
       "isPartOf": { "@id": "https://www.securegrc.io/#website" },
       "about": { "@id": "https://www.securegrc.io/#organization" },
       "inLanguage": "en"
@@ -413,6 +413,37 @@ section.no-line{border-top:none}
 .pillar p{font-size:13.5px;color:var(--muted);line-height:1.65}
 @media(max-width:768px){.pillars{grid-template-columns:1fr}.pillar{border-left:none;border-top:1px solid var(--border)}.pillar:first-child{border-top:none}}
 
+/* PRODUCT LINES */
+.product-lines{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.product-line{padding:28px 26px;border:1px solid var(--border);border-radius:8px;background:var(--bg);display:flex;flex-direction:column}
+.product-line.qi{background:linear-gradient(180deg,#faf8ff,var(--bg) 120px)}
+.product-kicker{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;color:var(--accent-deep)}
+.product-line.qi .product-kicker{color:var(--quantum)}
+.product-line h3{font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:10px;color:var(--ink);letter-spacing:-0.02em}
+.product-line p{font-size:14.5px;color:var(--muted);line-height:1.65;margin-bottom:12px}
+.product-line ul{margin:0 0 14px 18px;color:var(--text);font-size:14.5px;line-height:1.55}
+.product-line li{margin-bottom:6px}
+.product-line .product-links{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:12px}
+.product-line .product-links a{color:var(--accent-deep)}
+.product-line.qi .product-links a{color:var(--quantum)}
+.status-chip{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:0.04em;text-transform:uppercase;border:1px solid var(--border-strong);border-radius:4px;padding:3px 8px;color:var(--muted);margin-bottom:12px;background:var(--surface)}
+.layer{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg)}
+.layer-item{padding:22px 18px;border-left:1px solid var(--border)}
+.layer-item:first-child{border-left:none}
+.layer-item h3{font-family:var(--display);font-size:15px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.layer-item p{font-size:13px;color:var(--muted);line-height:1.55}
+@media(max-width:900px){
+  .product-lines{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr 1fr}
+  .layer-item:nth-child(odd){border-left:none}
+  .layer-item:nth-child(n+3){border-top:1px solid var(--border)}
+}
+@media(max-width:560px){
+  .layer{grid-template-columns:1fr}
+  .layer-item{border-left:none;border-top:1px solid var(--border)}
+  .layer-item:first-child{border-top:none}
+}
+
 /* STEPS */
 .steps{counter-reset:step;border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .step{
@@ -567,8 +598,8 @@ tbody tr:hover{background:var(--surface)}
       <span>Secure<span class="wm-grc">GRC</span></span>
     </a>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#problem">Problem</a>
-      <a href="#platform">Platform</a>
+      <a href="#products">Products</a>
+      <a href="#platform">AI Security</a>
       <a href="#how">How it works</a>
       <a href="#compare">Compare</a>
       <a href="#resources">Resources</a>
@@ -589,11 +620,11 @@ tbody tr:hover{background:var(--surface)}
 <div class="hero">
   <div class="hero-grid">
     <div>
-      <h1>Your AI models need <em>compliance proof</em>, not more checklists</h1>
-      <p class="hero-sub">SecureGRC turns your AI models' metadata into ISO/IEC 42001 audit evidence: a complete inventory, findings mapped to every Annex A control, and records signed with quantum-safe cryptography.</p>
+      <h1>Enterprise security governance and <em>intelligence</em></h1>
+      <p class="hero-sub">Two product lines, one intelligence layer. SecureGRC is GRC and AI governance, and it stands on its own. Quantum Intelligence is post-quantum risk and migration governance, and it stands on its own too. Both are in early access.</p>
       <div class="hero-actions">
         <a href="mailto:hello@securegrc.io?subject=Free%20AI%20Compliance%20Assessment" class="btn-primary lead-cta" data-source="hero">Get a free assessment</a>
-        <a href="mailto:hello@securegrc.io?subject=Request%20a%20Demo" class="btn-secondary lead-cta" data-source="hero">See a demo</a>
+        <a href="mailto:hello@securegrc.io?subject=PQC%20readiness%20assessment" class="btn-secondary lead-cta" data-source="hero">PQC readiness assessment</a>
       </div>
     </div>
     <figure class="record-wrap" style="margin:0">
@@ -610,7 +641,7 @@ tbody tr:hover{background:var(--surface)}
         </dl>
         <div class="record-foot"><span class="record-seal" aria-hidden="true">&#10003;</span><span>Signature and inclusion proof verify offline with the public key.</span></div>
       </div>
-      <figcaption class="record-cap">Illustrative record. Controls that need human judgement go to your assessor, not a guess.</figcaption>
+      <figcaption class="record-cap">Illustrative AI Security record. The platform is in early access. Controls that need human judgement go to your assessor, not a guess.</figcaption>
     </figure>
   </div>
 </div>
@@ -620,11 +651,11 @@ tbody tr:hover{background:var(--surface)}
 <!-- TRUST BAR -->
 <div class="trust-bar">
   <div class="trust-items">
-    <span><span class="dot"></span>ISO/IEC 42001, all 38 Annex A controls</span>
-    <span><span class="dot"></span>ML-DSA signatures (FIPS 204)</span>
-    <span><span class="dot"></span>SHA-3 hashing (FIPS 202)</span>
-    <span><span class="dot"></span>MITRE ATLAS threat mapping</span>
+    <span><span class="dot"></span>Early access</span>
+    <span><span class="dot"></span>GRC and AI governance</span>
+    <span><span class="dot"></span>Quantum Intelligence, not a scanner</span>
     <span><span class="dot"></span>Metadata only, no model access</span>
+    <span><span class="dot"></span>ML-DSA signatures (FIPS 204)</span>
   </div>
 </div>
 
@@ -685,15 +716,83 @@ tbody tr:hover{background:var(--surface)}
       </div>
     </div>
   </div>
+  <p class="record-cap">Illustrative AI Security view of the early-access platform. Not a Quantum Intelligence screen.</p>
 </div>
 </div>
+
+<!-- PRODUCTS -->
+<section id="products">
+<div class="container">
+  <div class="section-eyebrow">Product lines</div>
+  <h2 class="section-title">Two products. One intelligence layer.</h2>
+  <p class="section-desc">The original SecureGRC platform is a GRC and AI governance product. Quantum Intelligence is a second product line for cryptographic inventory and migration. You can use either one without the other.</p>
+  <div class="product-lines reveal">
+    <article class="product-line">
+      <div class="product-kicker">Product line</div>
+      <h3>SecureGRC</h3>
+      <span class="status-chip">Early access</span>
+      <p>The core platform covers GRC, risk intelligence, evidence, compliance and AI governance. It is the original product, and it stands on its own.</p>
+      <p><strong style="color:var(--ink)">AI Security</strong> is the part of that product that deals with AI systems:</p>
+      <ul>
+        <li>ISO/IEC 42001, including Annex A</li>
+        <li>AI risk, mapped to the system in front of you</li>
+        <li>TCCE, the Threat-Control Correlation Engine</li>
+      </ul>
+      <p>Assessment runs on metadata. Model weights, training data and production secrets stay in your environment. Evidence is signed so it can be checked later.</p>
+      <div class="product-links">
+        <a href="#platform">How AI Security works</a>
+        <a href="/iso-42001-explained/">ISO 42001 guide</a>
+      </div>
+    </article>
+    <article class="product-line qi">
+      <div class="product-kicker">Product line</div>
+      <h3>Quantum Intelligence</h3>
+      <span class="status-chip">Early access</span>
+      <p>CBOM, post-quantum risk and migration governance. It is vendor-neutral, and it stands on its own.</p>
+      <ul>
+        <li>Works with the discovery tools you already run. It is not another scanner.</li>
+        <li>Ingests open CycloneDX CBOM inventories.</li>
+        <li>Calculates explainable quantum risk from that inventory.</li>
+        <li>Prioritises migration, and keeps auditable evidence.</li>
+      </ul>
+      <p>Offered first as a fixed-scope PQC readiness assessment, delivered through the platform. Anything beyond that assessment is in development.</p>
+      <div class="product-links">
+        <a href="mailto:hello@securegrc.io?subject=PQC%20readiness%20assessment">Request an assessment</a>
+        <a href="/blog/quantum-intelligence/">Read the announcement</a>
+      </div>
+    </article>
+  </div>
+  <div style="margin-top:28px">
+    <div class="section-eyebrow">Shared intelligence layer</div>
+    <p class="section-desc" style="margin-bottom:16px">Both products use the same layer. The layer is how a finding stays explainable and auditable, whichever product produced it.</p>
+    <div class="layer reveal">
+      <div class="layer-item">
+        <h3>Metadata</h3>
+        <p>Decisions run on metadata: descriptions of systems, inventories and evidence. The platform does not take model weights or private keys.</p>
+      </div>
+      <div class="layer-item">
+        <h3>Deterministic policy engine</h3>
+        <p>The same metadata and the same rules produce the same result. A finding points back to the rule that fired.</p>
+      </div>
+      <div class="layer-item">
+        <h3>Evidence provenance</h3>
+        <p>Records are hashed, signed and anchored, so you can see what was assessed and that it was not changed afterwards.</p>
+      </div>
+      <div class="layer-item">
+        <h3>Auditability</h3>
+        <p>An auditor can follow a conclusion to the metadata and the rule behind it, without taking the platform's word for it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 
 <!-- PROBLEM -->
 <section id="problem">
 <div class="container">
   <div class="problem-grid">
     <div>
-      <div class="section-eyebrow">The problem</div>
+      <div class="section-eyebrow">AI Security</div>
       <h2 class="section-title">Compliance tools manage paperwork. They don't verify your models.</h2>
       <p class="section-desc">Vanta, Drata, and OneTrust handle IT compliance well. ISO/IEC 42001 is different: its Annex A sets out 38 AI-specific controls, and many of them need evidence about the models themselves, which IT compliance platforms were never built to collect.</p>
     </div>
@@ -730,23 +829,23 @@ tbody tr:hover{background:var(--surface)}
 <!-- PILLARS -->
 <section id="platform">
 <div class="container">
-  <div class="section-eyebrow">AI trust infrastructure</div>
-  <h2 class="section-title">Three pillars. One trust layer.</h2>
-  <p class="section-desc">SecureGRC doesn't manage paperwork. It assesses your actual AI models and links every finding to a signed, verifiable record.</p>
+  <div class="section-eyebrow">Inside AI Security</div>
+  <h2 class="section-title">Inventory, assessment, and evidence that can be checked.</h2>
+  <p class="section-desc">This is the original product. It assesses AI systems from metadata and links every finding to a signed record. Quantum Intelligence is not required to use it.</p>
   <div class="pillars reveal">
     <div class="pillar">
       <div class="pillar-icon" aria-hidden="true">T</div>
-      <h3>Transparency — ML-BOM</h3>
+      <h3>Transparency: ML-BOM</h3>
       <p>Automated 67-field inventory of every AI model. Identity, architecture, training data lineage, framework dependencies, and known vulnerabilities. The ingredients label for AI.</p>
     </div>
     <div class="pillar">
       <div class="pillar-icon" aria-hidden="true">V</div>
-      <h3>Verification — TCCE Engine</h3>
+      <h3>Verification: TCCE</h3>
       <p>13 threat vectors mapped to exact ISO 42001 Annex A controls with task-aware filtering. Different model types get different assessments. Every weight has documented rationale.</p>
     </div>
     <div class="pillar">
       <div class="pillar-icon" aria-hidden="true">C</div>
-      <h3>Continuity — Quantum-safe</h3>
+      <h3>Continuity: signed evidence</h3>
       <p>Every artifact is signed with ML-DSA (FIPS 204) and anchored in a SHA-3 (FIPS 202) Merkle tree, so anyone with the public key can check it, and a quantum computer can't forge it.</p>
     </div>
   </div>
@@ -756,14 +855,22 @@ tbody tr:hover{background:var(--surface)}
 <!-- HOW IT WORKS -->
 <section class="alt" id="how">
 <div class="container">
-  <div class="section-eyebrow">How it works</div>
-  <h2 class="section-title">From model to signed compliance proof.</h2>
-  <p class="section-desc">No access to model weights or your production environment. SecureGRC works from metadata only.</p>
+  <div class="section-eyebrow">How AI Security works</div>
+  <h2 class="section-title">From model metadata to signed compliance proof.</h2>
+  <p class="section-desc">No access to model weights or your production environment. The original platform works from metadata only. It is in early access.</p>
   <div class="steps reveal">
-    <div class="step"><div class="step-num" aria-hidden="true">01</div><div><h3>Connect your AI models</h3><p>Point at HuggingFace, SageMaker, or provide model details directly. We extract metadata only — your weights, training data, and IP never enter our system.</p></div></div>
+    <div class="step"><div class="step-num" aria-hidden="true">01</div><div><h3>Connect your AI models</h3><p>Point at HuggingFace, SageMaker, or provide model details directly. We extract metadata only. Your weights, training data, and IP never enter our system.</p></div></div>
     <div class="step"><div class="step-num" aria-hidden="true">02</div><div><h3>Automated threat and compliance assessment</h3><p>The TCCE engine identifies AI-specific risks with task-aware filtering, maps findings to all 38 ISO/IEC 42001 Annex A controls, flags the ones that need human judgement for your assessor, and produces a four-dimension risk score.</p></div></div>
-    <div class="step"><div class="step-num" aria-hidden="true">03</div><div><h3>Quantum-safe cryptographic signing</h3><p>Every artifact — ML-BOM, compliance report, evidence record — is signed with ML-DSA and anchored in a Merkle provenance tree.</p></div></div>
+    <div class="step"><div class="step-num" aria-hidden="true">03</div><div><h3>Quantum-safe cryptographic signing</h3><p>Every artifact (ML-BOM, compliance report, evidence record) is signed with ML-DSA and anchored in a Merkle provenance tree.</p></div></div>
     <div class="step"><div class="step-num" aria-hidden="true">04</div><div><h3>Enforce, report, remediate</h3><p>CI/CD enforcement gate blocks non-compliant models. Auditor-ready PDFs generated automatically. Prioritised remediation plans with ISO 42001 templates.</p></div></div>
+  </div>
+  <h2 class="section-title" style="margin-top:56px">How a PQC readiness assessment works.</h2>
+  <p class="section-desc">Quantum Intelligence is offered first as a fixed-scope assessment. It does not scan your estate. Wider in-platform workflow, beyond this assessment, is in development.</p>
+  <div class="steps reveal">
+    <div class="step"><div class="step-num" aria-hidden="true">01</div><div><h3>Start from an inventory you already have</h3><p>The assessment ingests an open CycloneDX CBOM, including a CBOM exported by the discovery tools you already run. It does not deploy another scanner, and it does not replace those tools.</p></div></div>
+    <div class="step"><div class="step-num" aria-hidden="true">02</div><div><h3>Calculate explainable quantum risk</h3><p>Each finding comes from the inventory and the rules. You can see which item and which rule produced it. The policy engine is deterministic: the same inputs produce the same result.</p></div></div>
+    <div class="step"><div class="step-num" aria-hidden="true">03</div><div><h3>Prioritise the migration</h3><p>The assessment orders the work so the highest-priority items are visible first. The NCSC milestones are public planning context. They are not a SecureGRC certification, and the NCSC has not endorsed this product.</p></div></div>
+    <div class="step"><div class="step-num" aria-hidden="true">04</div><div><h3>Keep auditable evidence</h3><p>Findings stay on the shared intelligence layer, with provenance you can audit. The assessment does not collect private keys or plaintext.</p></div></div>
   </div>
 </div>
 </section>
@@ -771,18 +878,19 @@ tbody tr:hover{background:var(--surface)}
 <!-- COMPARE -->
 <section id="compare">
 <div class="container">
-  <div class="section-eyebrow">Why SecureGRC</div>
-  <h2 class="section-title">Built for AI models. Not bolted onto IT compliance.</h2>
+  <div class="section-eyebrow">AI Security, compared</div>
+  <h2 class="section-title">Built for AI systems. Not a claim to match a full GRC suite.</h2>
+  <p class="section-desc">This table is only about AI Security, which is in early access. It is not a claim that SecureGRC matches incumbent suite breadth. Quantum Intelligence is a separate product line and is not in this table.</p>
   <div class="table-wrap reveal">
     <table>
       <thead><tr><th scope="col">Capability</th><th scope="col">SecureGRC</th><th scope="col">Vanta</th><th scope="col">Drata</th><th scope="col">Credo AI</th></tr></thead>
       <tbody>
-        <tr><td>ISO 42001 Annex A model-level assessment</td><td class="check">All 38 controls</td><td class="dash">Programme only</td><td class="dash">—</td><td class="dash">Governance only</td></tr>
-        <tr><td>Post-quantum cryptographic signatures</td><td class="check">FIPS 204</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
-        <tr><td>Automated AI model inventory (ML-BOM)</td><td class="check">67-field</td><td class="dash">—</td><td class="dash">—</td><td class="dash">Manual</td></tr>
+        <tr><td>ISO 42001 Annex A model-level assessment</td><td class="check">All 38 controls</td><td class="dash">Programme only</td><td class="dash">No</td><td class="dash">Governance only</td></tr>
+        <tr><td>Post-quantum cryptographic signatures</td><td class="check">FIPS 204</td><td class="dash">No</td><td class="dash">No</td><td class="dash">No</td></tr>
+        <tr><td>Automated AI model inventory (ML-BOM)</td><td class="check">67-field</td><td class="dash">No</td><td class="dash">No</td><td class="dash">Manual</td></tr>
         <tr><td>No access to model weights or IP</td><td class="check">Metadata-only</td><td class="dash">Agent-based</td><td class="dash">Agent-based</td><td class="dash">Varies</td></tr>
-        <tr><td>Task-aware threat intelligence</td><td class="check">MITRE ATLAS</td><td class="dash">—</td><td class="dash">—</td><td class="dash">Generic</td></tr>
-        <tr><td>CI/CD deployment enforcement</td><td class="check">7 policies</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+        <tr><td>Task-aware threat intelligence</td><td class="check">MITRE ATLAS</td><td class="dash">No</td><td class="dash">No</td><td class="dash">Generic</td></tr>
+        <tr><td>CI/CD deployment enforcement</td><td class="check">7 policies</td><td class="dash">No</td><td class="dash">No</td><td class="dash">No</td></tr>
       </tbody>
     </table>
   </div>
@@ -814,7 +922,7 @@ tbody tr:hover{background:var(--surface)}
 <div class="container">
   <div class="section-eyebrow">Resources</div>
   <h2 class="section-title">Learn the standards before you buy the tooling.</h2>
-  <p class="section-desc" style="margin-bottom:32px">Reference guides on ISO/IEC 42001, ML-BOMs and post-quantum evidence — written to be useful whether or not you ever use SecureGRC.</p>
+  <p class="section-desc" style="margin-bottom:32px">Reference guides on ISO/IEC 42001, ML-BOMs and post-quantum evidence, written to be useful whether or not you ever use SecureGRC.</p>
   <div class="resource-grid reveal">
     <a href="/iso-42001-explained/" class="resource-item">
       <div class="press-source">Guide</div>
@@ -846,15 +954,25 @@ tbody tr:hover{background:var(--surface)}
       <h3>AI compliance glossary</h3>
       <p>Plain-English definitions of ML-BOM, TCCE, MITRE ATLAS, ML-DSA and more.</p>
     </a>
+    <a href="/blog/quantum-intelligence/" class="resource-item">
+      <div class="press-source">Blog</div>
+      <h3>Quantum Intelligence</h3>
+      <p>Why post-quantum migration matters now, and what the PQC readiness assessment does. Not a scanner.</p>
+    </a>
     <a href="/blog/" class="resource-item">
       <div class="press-source">Blog</div>
       <h3>Writing on evidence integrity</h3>
       <p>Why metadata-only compliance works without ever touching model weights.</p>
     </a>
+    <a href="/security/" class="resource-item">
+      <div class="press-source">Security</div>
+      <h3>Security at SecureGRC</h3>
+      <p>Metadata-only architecture, encryption in transit and at rest, and what we do not claim.</p>
+    </a>
     <a href="/faq/" class="resource-item">
       <div class="press-source">FAQ</div>
       <h3>Frequently asked questions</h3>
-      <p>Seventeen direct answers on what SecureGRC sees, what it does not, and how certification works.</p>
+      <p>Direct answers on what SecureGRC sees, what it does not, and how early access works.</p>
     </a>
     <a href="https://app.securegrc.io" class="resource-item" target="_blank" rel="noopener">
       <div class="press-source">Platform</div>
@@ -870,11 +988,11 @@ tbody tr:hover{background:var(--surface)}
 <div class="container">
   <div class="cta-section reveal">
     <div class="section-eyebrow">Get started</div>
-    <h2 class="section-title">Find out what's actually in your AI models.</h2>
-    <p class="section-desc">Free compliance assessment. We'll analyse your AI models and show you the gaps. No model access required.</p>
+    <h2 class="section-title">Start with the assessment you actually need.</h2>
+    <p class="section-desc">Both products are in early access. Ask for a free AI compliance assessment, or a fixed-scope PQC readiness assessment. No model access, and no new scanner.</p>
     <div class="cta-actions">
       <a href="mailto:hello@securegrc.io?subject=Free%20AI%20Compliance%20Assessment" class="btn-primary lead-cta" data-source="footer-cta">Get a free assessment</a>
-      <a href="mailto:hello@securegrc.io?subject=Request%20a%20Demo" class="btn-ghost lead-cta" data-source="footer-cta">Request a demo →</a>
+      <a href="mailto:hello@securegrc.io?subject=PQC%20readiness%20assessment" class="btn-ghost lead-cta" data-source="footer-cta">PQC readiness assessment</a>
     </div>
   </div>
 </div>
@@ -893,6 +1011,7 @@ tbody tr:hover{background:var(--surface)}
           <li><a href="/iso-42001-explained/">ISO/IEC 42001 explained</a></li>
           <li><a href="/iso-42001-vs-mitre-atlas/">ISO 42001 ↔ MITRE ATLAS crosswalk</a></li>
           <li><a href="/quantum-safe-compliance/">Quantum-safe compliance</a></li>
+          <li><a href="/blog/quantum-intelligence/">Quantum Intelligence</a></li>
         </ul>
       </div>
       <div>
@@ -911,6 +1030,7 @@ tbody tr:hover{background:var(--surface)}
           <li><a href="/glossary/tcce/">TCCE framework</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/security/">Security</a></li>
           <li><a href="/privacy">Privacy</a></li>
           <li><a href="/terms">Terms</a></li>
           <li><a href="mailto:hello@securegrc.io">hello@securegrc.io</a></li>

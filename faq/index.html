@@ -67,7 +67,7 @@
       "url": "https://www.securegrc.io/faq/",
       "mainEntityOfPage": "https://www.securegrc.io/faq/",
       "datePublished": "2026-07-17",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-12-03",
       "author": {
         "@id": "https://www.securegrc.io/#organization"
       },
@@ -84,7 +84,15 @@
           "name": "What is SecureGRC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SecureGRC is a quantum-safe AI compliance automation platform that assesses AI systems against ISO/IEC 42001, maps threats to MITRE ATLAS, and generates cryptographically verifiable audit evidence. It runs on a metadata-only architecture, meaning model weights, training data, and proprietary IP never enter the platform — every analysis is performed on extracted metadata. Each artifact it produces, from threat profiles to ML-BOMs, is signed with ML-DSA (NIST FIPS 204), hashed with SHA-3, and anchored in a Merkle tree so tampering is mathematically detectable. SecureGRC is a purpose-built, early-stage platform in early access."
+            "text": "SecureGRC is enterprise security governance and intelligence, with two product lines, both in early access. The original platform covers GRC, risk intelligence, evidence, compliance and AI governance, including AI Security for ISO/IEC 42001, AI risk and the Threat-Control Correlation Engine (TCCE). It stands on its own. Quantum Intelligence is a second product line for CBOM, post-quantum risk and migration governance. It is vendor-neutral, it is not a scanner, and it is offered first as a fixed-scope PQC readiness assessment. Both products share one intelligence layer: metadata, a deterministic policy engine, evidence provenance and auditability. Model weights, training data and private keys do not enter the platform. SecureGRC does not claim customers, certifications, or endorsements from NIST, the NCSC or the G7."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Quantum Intelligence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quantum Intelligence is SecureGRC's second product line. It governs cryptographic inventory, post-quantum risk and migration. It ingests open CycloneDX CBOM inventories, including inventories from discovery tools you already run. It calculates explainable quantum risk, prioritises migration and keeps auditable evidence. It does not scan your estate, and it does not replace the original GRC and AI governance product. It is in early access, offered first as a fixed-scope PQC readiness assessment delivered through the platform. Wider workflow beyond that assessment is in development."
           }
         },
         {
@@ -108,7 +116,7 @@
           "name": "What does the SecureGRC platform include?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SecureGRC has three main product surfaces: a React dashboard for compliance posture reporting, an ML-BOM Explorer for browsing and inspecting machine learning bills of materials, and a cryptographically verified audit trail in which every artifact carries an ML-DSA signature and a Merkle inclusion proof. The backend runs on FastAPI and PostgreSQL. All analysis flows through the TCCE pipeline against an ISO/IEC 42001 control library that supports gap analysis and compliance posture reporting."
+            "text": "The original platform has three main product surfaces: a React dashboard for compliance posture reporting, an ML-BOM Explorer for browsing and inspecting machine learning bills of materials, and a cryptographically verified audit trail in which every artifact carries an ML-DSA signature and a Merkle inclusion proof. The backend runs on FastAPI and PostgreSQL. All analysis flows through the TCCE pipeline against an ISO/IEC 42001 control library that supports gap analysis and compliance posture reporting. Quantum Intelligence is a second product line, not an extra screen in that list. It is in early access and is offered first as a fixed-scope PQC readiness assessment delivered through the platform."
           }
         },
         {
@@ -116,7 +124,7 @@
           "name": "Is SecureGRC generally available?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SecureGRC is an MVP in early access. It is an early-stage product: it does not claim existing customers, revenue, awards, or certifications, and it positions itself honestly as a purpose-built alternative to broad incumbent GRC suites rather than a like-for-like replacement. Teams that want to evaluate metadata-only AI compliance and post-quantum evidence early can start from the platform overview."
+            "text": "Neither product line is generally available. SecureGRC is an MVP in early access. It does not claim existing customers, revenue, awards or certifications, and it is not a like-for-like replacement for a broad incumbent GRC suite. Quantum Intelligence is offered first as a fixed-scope PQC readiness assessment, and wider workflow beyond that assessment is in development."
           }
         },
         {
@@ -368,7 +376,7 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
         <p class="subtitle">Direct answers on what SecureGRC is, how ISO/IEC 42001 certification works, what an ML-BOM contains, why audit trails need post-quantum signatures, and what data the platform does — and does not — see.</p>
       </header>
 
-      <p class="lead">This FAQ answers the questions people most often ask about <strong>SecureGRC</strong>, a quantum-safe AI compliance automation platform that assesses AI systems against <a href="/iso-42001-explained/">ISO/IEC 42001</a>, maps threats to MITRE ATLAS, generates CycloneDX- and SPDX-aligned <a href="/what-is-ml-bom/">ML-BOMs</a>, and signs every artifact with post-quantum cryptography. Three facts frame almost every answer below: SecureGRC is <strong>metadata-only</strong> (model weights and training data never enter the platform), its analysis runs through the four-stage <a href="/glossary/tcce/">TCCE pipeline</a>, and its audit trail is signed with ML-DSA (FIPS 204) and anchored in a Merkle tree. SecureGRC is an early-stage platform in early access.</p>
+      <p class="lead">This FAQ answers the questions people most often ask about <strong>SecureGRC</strong>. There are two product lines, both in early access. The original platform is GRC and AI governance: it assesses AI systems against <a href="/iso-42001-explained/">ISO/IEC 42001</a>, maps threats to MITRE ATLAS, generates CycloneDX- and SPDX-aligned <a href="/what-is-ml-bom/">ML-BOMs</a>, and signs every artifact with post-quantum cryptography. <a href="/blog/quantum-intelligence/">Quantum Intelligence</a> is a second product line for CBOM and post-quantum migration, offered first as a fixed-scope readiness assessment. Three facts frame almost every answer below: SecureGRC is <strong>metadata-only</strong> (model weights, training data and private keys do not enter the platform), AI Security analysis runs through the four-stage <a href="/glossary/tcce/">TCCE pipeline</a>, and the audit trail is signed with ML-DSA (FIPS 204) and anchored in a Merkle tree.</p>
 
       <table>
         <thead>
@@ -391,7 +399,12 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
 
       <details class="faq-item">
         <summary>What is SecureGRC?</summary>
-        <div class="faq-body"><p>SecureGRC is a quantum-safe AI compliance automation platform that assesses AI systems against ISO/IEC 42001, maps threats to MITRE ATLAS, and generates cryptographically verifiable audit evidence. It runs on a metadata-only architecture, meaning model weights, training data, and proprietary IP never enter the platform — every analysis is performed on extracted metadata. Each artifact it produces, from threat profiles to ML-BOMs, is signed with ML-DSA (NIST FIPS 204), hashed with SHA-3, and anchored in a Merkle tree so tampering is mathematically detectable. SecureGRC is a purpose-built, early-stage platform in early access.</p></div>
+        <div class="faq-body"><p>SecureGRC is enterprise security governance and intelligence, with two product lines, both in early access. The original platform covers GRC, risk intelligence, evidence, compliance and AI governance, including AI Security for ISO/IEC 42001, AI risk and the Threat-Control Correlation Engine (TCCE). It stands on its own. <a href="/blog/quantum-intelligence/">Quantum Intelligence</a> is a second product line for CBOM, post-quantum risk and migration governance. It is vendor-neutral, it is not a scanner, and it is offered first as a fixed-scope PQC readiness assessment. Both products share one intelligence layer: metadata, a deterministic policy engine, evidence provenance and auditability. Model weights, training data and private keys do not enter the platform. SecureGRC does not claim customers, certifications, or endorsements from NIST, the NCSC or the G7.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is Quantum Intelligence?</summary>
+        <div class="faq-body"><p>Quantum Intelligence is SecureGRC's second product line. It governs cryptographic inventory, post-quantum risk and migration. It ingests open CycloneDX CBOM inventories, including inventories from discovery tools you already run. It calculates explainable quantum risk, prioritises migration and keeps auditable evidence. It does not scan your estate, and it does not replace the original GRC and AI governance product. It is in early access, offered first as a fixed-scope PQC readiness assessment delivered through the platform. Wider workflow beyond that assessment is in development. The <a href="/blog/quantum-intelligence/">announcement</a> covers the NIST standards, the NCSC milestones and the G7 Cyber Expert Group statement. The <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page is about evidence signing, which is a different job.</p></div>
       </details>
 
       <details class="faq-item">
@@ -406,12 +419,12 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
 
       <details class="faq-item">
         <summary>What does the SecureGRC platform include?</summary>
-        <div class="faq-body"><p>SecureGRC has three main product surfaces: a React dashboard for compliance posture reporting, an ML-BOM Explorer for browsing and inspecting machine learning bills of materials, and a cryptographically verified audit trail in which every artifact carries an ML-DSA signature and a Merkle inclusion proof. The backend runs on FastAPI and PostgreSQL. All analysis flows through the TCCE pipeline against an ISO/IEC 42001 control library that supports gap analysis and compliance posture reporting.</p></div>
+        <div class="faq-body"><p>The original platform has three main product surfaces: a React dashboard for compliance posture reporting, an ML-BOM Explorer for browsing and inspecting machine learning bills of materials, and a cryptographically verified audit trail in which every artifact carries an ML-DSA signature and a Merkle inclusion proof. The backend runs on FastAPI and PostgreSQL. All analysis flows through the TCCE pipeline against an ISO/IEC 42001 control library that supports gap analysis and compliance posture reporting. Quantum Intelligence is a second product line, not an extra screen in that list. It is in early access and is offered first as a fixed-scope PQC readiness assessment delivered through the platform.</p></div>
       </details>
 
       <details class="faq-item">
         <summary>Is SecureGRC generally available?</summary>
-        <div class="faq-body"><p>SecureGRC is an MVP in early access. It is an early-stage product: it does not claim existing customers, revenue, awards, or certifications, and it positions itself honestly as a purpose-built alternative to broad incumbent GRC suites rather than a like-for-like replacement. Teams that want to evaluate metadata-only AI compliance and post-quantum evidence early can start from the <a href="/">platform overview</a>.</p></div>
+        <div class="faq-body"><p>Neither product line is generally available. SecureGRC is an MVP in early access. It does not claim existing customers, revenue, awards or certifications, and it is not a like-for-like replacement for a broad incumbent GRC suite. Quantum Intelligence is offered first as a fixed-scope PQC readiness assessment, and wider workflow beyond that assessment is in development. Start from the <a href="/">platform overview</a>.</p></div>
       </details>
 
       <h2>ISO 42001 &amp; standards</h2>
@@ -474,7 +487,7 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
       </details>
 
       <h2>Security &amp; data handling</h2>
-      <p>The questions security teams ask first: what data the platform actually sees, and what independent verification of its evidence requires.</p>
+      <p>The questions security teams ask first: what data the platform actually sees, and what independent verification of its evidence requires. The short account of SecureGRC's own approach is on the <a href="/security/">security page</a>.</p>
 
       <details class="faq-item">
         <summary>Does SecureGRC see my model weights or training data?</summary>
@@ -522,6 +535,7 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
             <li><a href="/glossary/tcce/">TCCE framework</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/security/">Security</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
           </ul>

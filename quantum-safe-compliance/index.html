@@ -66,7 +66,7 @@
       "url": "https://www.securegrc.io/quantum-safe-compliance/",
       "mainEntityOfPage": "https://www.securegrc.io/quantum-safe-compliance/",
       "datePublished": "2026-07-17",
-      "dateModified": "2026-10-24",
+      "dateModified": "2026-12-03",
       "author": {
         "@id": "https://www.securegrc.io/#organization"
       },
@@ -283,6 +283,11 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
 
       <p>This pillar guide explains the threat model (including harvest-now-decrypt-later), the August 2024 NIST post-quantum standards, how ML-DSA signatures work at a practitioner level, why Merkle trees make audit trails tamper-evident at scale, and how to migrate with crypto-agility in mind.</p>
 
+      <div class="callout quantum">
+        <p class="label">Two different jobs</p>
+        <p>This page is about quantum-safe evidence: signing audit records so they stay verifiable. That signing sits in the shared intelligence layer of the original SecureGRC product (GRC and AI governance, including AI Security). <a href="/blog/quantum-intelligence/">Quantum Intelligence</a> is a second product line. It governs cryptographic inventory and migration. It ingests open CycloneDX CBOM inventories, it does not scan your estate, and it is offered first as a fixed-scope PQC readiness assessment, in early access. Neither product replaces the other.</p>
+      </div>
+
       <h2>Why does compliance evidence have a quantum problem?</h2>
       <p>Compliance evidence is unusual among digital assets in one specific way: its value depends on remaining <em>provably intact for a long time</em>. A gap assessment, an approval record, or a signed ML-BOM is not merely stored — it must be producible years later, with a credible answer to the question "how do we know this wasn't altered?" Retention obligations make the timescales concrete. Financial-controls regimes such as SOX require audit workpapers to be kept for roughly seven years. The EU AI Act, which entered into force in August 2024 with staged obligations, requires providers of high-risk AI systems to retain technical documentation for ten years after the system is placed on the market. ISO management-system certifications run on multi-year audit cycles, and litigation can reach back further still.</p>
       <p>Now put that against the cryptography. Virtually all digital signatures in production today — RSA, ECDSA, Ed25519 — rest on two mathematical problems: integer factorization and the discrete logarithm. Shor's algorithm, running on a sufficiently large fault-tolerant quantum computer, solves both efficiently. When such a <strong>cryptographically relevant quantum computer (CRQC)</strong> exists, an attacker who obtains a public key can derive the corresponding private key and forge signatures at will. Every RSA and ECDSA signature — including ones created years earlier — stops being proof of anything, because a forger could have produced an identical signature after the fact.</p>
@@ -361,6 +366,10 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
       <h3>ISO/IEC 42001 evidence duties</h3>
       <p><a href="/iso-42001-explained/">ISO/IEC 42001:2023</a>, the AI management system standard published in December 2023, follows the standard management-system pattern: define policies and controls, then retain documented information proving they operate. Its Annex A controls — covering themes such as AI system documentation, impact assessment, data provenance, and lifecycle management — all generate records that certification audits will examine. Quantum-safe signing gives every one of those records integrity protection scaled to the certification's multi-year lifetime. In SecureGRC, this happens at the end of the <a href="/glossary/tcce/">TCCE pipeline</a> — threat assessment, control mapping against the ISO/IEC 42001 control library, compliance evaluation, then evidence linking — so each conclusion ships already bound to its signed supporting evidence, with threat profiles mapped to <a href="/iso-42001-vs-mitre-atlas/">MITRE ATLAS</a> along the way.</p>
 
+      <h2>Where does Quantum Intelligence fit?</h2>
+      <p>Quantum-safe signing, which is what the rest of this page describes, protects evidence the platform produces. It does not inventory your cryptographic estate, and it does not migrate your systems to ML-KEM or ML-DSA.</p>
+      <p><a href="/blog/quantum-intelligence/">Quantum Intelligence</a> is the product line for that second job: CBOM, post-quantum risk and migration governance. It is vendor-neutral. It works from open CycloneDX CBOM inventories, including inventories your existing discovery tools export. It calculates explainable quantum risk, prioritises migration and keeps auditable evidence. It is not another scanner. It is in early access, and it is offered first as a fixed-scope PQC readiness assessment delivered through the platform. Wider workflow beyond that assessment is in development. The announcement cites the NIST standards, the NCSC migration milestones and the G7 Cyber Expert Group statement, and it does not treat any of them as an endorsement.</p>
+
       <h2>How should organizations migrate to post-quantum cryptography?</h2>
       <p>Post-quantum migration is an industry-wide, multi-year effort, and compliance teams do not need to solve all of it. They need to sequence it correctly. A practical order of operations:</p>
       <ol>
@@ -368,7 +377,7 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
         <li><strong>Classify by data lifetime, not system age.</strong> Mosca's inequality is the sorting function: assets whose required security lifetime plus migration time exceeds plausible CRQC timelines go first. Ten-year evidence beats thirty-day session tokens every time.</li>
         <li><strong>Move long-lived evidence to FIPS 204 signing now.</strong> Evidence generated today with classical signatures will still be inside its retention window in the mid-2030s — the same horizon at which NIST's draft guidance disallows RSA and ECDSA. New evidence pipelines are the cheapest place to be quantum-safe, because there is no legacy verification chain to preserve.</li>
         <li><strong>Design for crypto-agility.</strong> Algorithms should be replaceable configuration, not architecture. That means versioned signature metadata on every artifact, support for parallel or hybrid signatures during transition, and re-anchoring strategies so historical evidence can be re-committed under new algorithms if standards evolve. FIPS 204 is expected to serve for decades, but the lesson of the RSA-to-quantum arc is precisely that assumptions expire.</li>
-        <li><strong>Prefer tooling that is post-quantum by default.</strong> Retrofitting PQC onto a platform designed around classical PKI is a genuine engineering program. SecureGRC took the opposite path: as a purpose-built, early-stage platform in early access, its audit trail is ML-DSA-signed, SHA-3 hashed, and Merkle-anchored from the first artifact — a design contrast with broad incumbent GRC suites that our <a href="/vs/onetrust/">SecureGRC vs OneTrust comparison</a> explores.</li>
+        <li><strong>Prefer tooling that is post-quantum by default.</strong> Retrofitting PQC onto a platform designed around classical PKI is a genuine engineering programme. SecureGRC's audit trail, part of the shared intelligence layer, is ML-DSA-signed, SHA-3 hashed and Merkle-anchored. That is evidence integrity for the original product, and the platform is in early access. Migration governance for the cryptographic estate is a separate product, <a href="/blog/quantum-intelligence/">Quantum Intelligence</a>, offered first as a fixed-scope assessment rather than as a scanner. The <a href="/vs/onetrust/">SecureGRC vs OneTrust comparison</a> covers the evidence-integrity contrast with broad GRC suites.</li>
       </ol>
 
       <div class="callout">
@@ -445,6 +454,7 @@ h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0
             <li><a href="/glossary/tcce/">TCCE framework</a></li>
             <li><a href="/blog/">Blog</a></li>
             <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/security/">Security</a></li>
             <li><a href="/privacy">Privacy</a></li>
             <li><a href="/terms">Terms</a></li>
           </ul>
