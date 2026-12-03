@@ -13,7 +13,13 @@
       "has": [{ "type": "host", "value": "securegrcwebsite.vercel.app" }],
       "destination": "https://www.securegrc.io/$1",
       "permanent": true
-    }
+    },
+    { "source": "/app", "destination": "/", "permanent": false },
+    { "source": "/app/", "destination": "/", "permanent": false },
+    { "source": "/login", "destination": "/", "permanent": false },
+    { "source": "/login/", "destination": "/", "permanent": false },
+    { "source": "/sign-in", "destination": "/", "permanent": false },
+    { "source": "/sign-in/", "destination": "/", "permanent": false }
   ],
   "headers": [
     {
