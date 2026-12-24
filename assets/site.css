@@ -166,7 +166,7 @@ a { color: var(--link); text-underline-offset: 3px; }
   .feature.flip > div { order: 0; }
   .site-header .wrap { gap: 12px; }
   .site-header .btn { margin-left: auto; }
-  .nav-toggle { display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .nav-toggle { order: 1; display: grid; place-content: center; gap: 7px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
   .nav-toggle span { width: 22px; height: 2px; background: var(--navy); transition: transform .2s; }
   .open .nav-toggle span:first-child { transform: translateY(4.5px) rotate(45deg); }
   .open .nav-toggle span:last-child { transform: translateY(-4.5px) rotate(-45deg); }
