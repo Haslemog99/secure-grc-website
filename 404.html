@@ -1,171 +1,66 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Page not found — SecureGRC</title>
+<title>Page not found | SecureGRC.io</title>
+<meta name="description" content="This page does not exist.">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.ico?v=4" type="image/x-icon">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
 <!-- Cookiebot consent management -->
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --bg:#ffffff;
-  --surface:#f8fafc;
-  --surface-hover:#f1f5f9;
-  --border:#e2e8f0;
-  --accent:#0d9488;
-  --quantum:#7c3aed;
-  --text:#1e293b;
-  --muted:#64748b;
-  --dim:#64748b;
-  /* legacy names kept so the page rules below still resolve */
-  --navy:#1e293b;
-  --teal:#0d9488;
-  --teal-bg:rgba(20,184,166,0.08);
-  --white:#ffffff;
-  --off-white:#f8fafc;
-  --text-secondary:#64748b;
-  --text-light:#64748b;
-}
-body{
-  background:var(--white);
-  color:var(--text);
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;display:flex;flex-direction:column;
-}
-a{color:inherit;text-decoration:none}
-.site-header{border-bottom:1px solid var(--border);background:rgba(255,255,255,.92);position:sticky;top:0;backdrop-filter:blur(8px);z-index:100}
-.site-header .inner{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;text-decoration:none}
-.logo:hover{text-decoration:none}
-.logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#0d9488,#7c3aed);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
-.site-nav{display:flex;gap:4px;flex-wrap:wrap}
-.site-nav a{color:var(--muted);font-size:13px;padding:6px 10px;border-radius:6px;text-decoration:none}
-.site-nav a:hover{color:var(--text);background:var(--surface-hover);text-decoration:none}
-main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:clamp(56px,10vw,112px) 16px 64px}
-.code{font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
-h1{font-size:clamp(30px,5vw,42px);line-height:1.15;letter-spacing:-0.03em;color:var(--navy);margin-bottom:14px}
-.lead{font-size:17px;color:var(--text-secondary);margin-bottom:32px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
-.btn-primary,.btn-secondary{display:inline-flex;align-items:center;padding:13px 24px;font-size:15px;border-radius:10px}
-.btn-primary{background:var(--accent);color:#04201c;font-weight:600}
-.btn-secondary{background:var(--white);border:1px solid var(--border);color:var(--text);font-weight:500}
-.btn-secondary:hover{border-color:var(--teal)}
-h2{font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-light);margin-bottom:14px}
-.links{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.links a{display:block;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:var(--off-white);font-size:14.5px;font-weight:500;color:var(--text)}
-.links a:hover{border-color:var(--teal);background:var(--teal-bg)}
-.site-footer{border-top:1px solid var(--border);background:var(--surface)}
-.site-footer .inner{max-width:1080px;margin:0 auto;padding:40px 24px 28px}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px;margin-bottom:28px}
-.footer-grid h4{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-bottom:12px}
-.footer-grid ul{list-style:none;margin:0}
-.footer-grid li{margin-bottom:8px}
-.footer-grid a{color:var(--muted);font-size:13.5px;text-decoration:none}
-.footer-grid a:hover{color:var(--text);text-decoration:none}
-.footer-meta{border-top:1px solid var(--border);padding-top:20px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-/* display type */
-h1,h2{font-family:'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:-0.02em}
-.site-nav a{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.01em}
-.cta a.btn{font-family:'Inter',system-ui,sans-serif;font-size:14px}
-
-</style>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<script defer src="/assets/site.js"></script>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="inner">
-    <a href="/" class="logo" aria-label="SecureGRC home">
-      <span class="logo-mark" aria-hidden="true">⬡</span>
-      <span>Secure<span class="wm-grc">GRC</span></span>
-    </a>
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="/what-is-ml-bom/">ML-BOM Guide</a>
-      <a href="/iso-42001-explained/">ISO 42001</a>
-      <a href="/quantum-safe-compliance/">Quantum-Safe</a>
-      <a href="/vs/">Compare</a>
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
       <a href="/faq/">FAQ</a>
     </nav>
-    <div class="header-actions">
-      <a class="header-cta lead-cta" href="mailto:hello@securegrc.io?subject=Free%20AI%20Compliance%20Assessment" data-source="header">Get free assessment</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-    </div>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
   </div>
 </header>
-<main id="main">
-  <p class="code">404 · Page not found</p>
-  <h1>This page doesn't exist</h1>
-  <p class="lead">The link may be outdated or mistyped. Everything else is still here — try one of these.</p>
-  <div class="actions">
-    <a href="/" class="btn-primary">Go to homepage</a>
-    <a href="mailto:hello@securegrc.io" class="btn-secondary">Contact us</a>
-  </div>
-  <h2>Popular guides</h2>
-  <ul class="links">
-    <li><a href="/what-is-ml-bom/">What is an ML-BOM?</a></li>
-    <li><a href="/iso-42001-explained/">ISO 42001 explained</a></li>
-    <li><a href="/iso-42001-vs-mitre-atlas/">ISO 42001 ↔ MITRE ATLAS</a></li>
-    <li><a href="/quantum-safe-compliance/">Quantum-safe compliance</a></li>
-    <li><a href="/vs/">SecureGRC comparisons</a></li>
-    <li><a href="/faq/">FAQ</a></li>
-  </ul>
+<main id="main" class="page">
+<div class="narrow missing">
+<h1>We can’t find that page.</h1>
+<p class="lede">It may have moved when we updated the site.</p>
+<div class="actions"><a class="btn" href="/">Go to the homepage</a><a class="text-link" href="https://scan.securegrc.io">Launch Scanner <span aria-hidden="true">›</span></a></div>
+</div>
 </main>
 <footer class="site-footer">
-  <div class="inner">
-    <div class="footer-grid">
-      <div>
-        <h4>Learn</h4>
-        <ul>
-          <li><a href="/what-is-ml-bom/">What is an ML-BOM?</a></li>
-          <li><a href="/iso-42001-explained/">ISO/IEC 42001 explained</a></li>
-          <li><a href="/iso-42001-vs-mitre-atlas/">ISO 42001 ↔ MITRE ATLAS crosswalk</a></li>
-          <li><a href="/quantum-safe-compliance/">Quantum-safe compliance</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Compare</h4>
-        <ul>
-          <li><a href="/vs/credo-ai/">SecureGRC vs Credo AI</a></li>
-          <li><a href="/vs/holistic-ai/">SecureGRC vs Holistic AI</a></li>
-          <li><a href="/vs/onetrust/">SecureGRC vs OneTrust</a></li>
-          <li><a href="/vs/">All comparisons</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="/glossary/">Glossary</a></li>
-          <li><a href="/glossary/tcce/">TCCE framework</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><a href="/faq/">FAQ</a></li>
-          <li><a href="/privacy">Privacy</a></li>
-          <li><a href="/terms">Terms</a></li>
-          <li><a href="mailto:hello@securegrc.io">hello@securegrc.io</a></li>
-          <li><a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a></li>
-        </ul>
-      </div>
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
     <div class="footer-meta">
-      <span>© 2026 SecureGRC Ltd · London, United Kingdom</span>
-      <span>ISO/IEC 42001, ML-DSA (FIPS 204)</span>
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
     </div>
   </div>
 </footer>
