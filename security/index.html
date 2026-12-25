@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security | SecureGRC.io</title>
+<meta name="description" content="How Endpoint Discovery handles your data, what this website loads, and what we do not claim.">
+<meta property="og:title" content="Security | SecureGRC.io">
+<meta property="og:description" content="How Endpoint Discovery handles your data, what this website loads, and what we do not claim.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/security/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.securegrc.io/security/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="narrow prose">
+<h1>Security at SecureGRC</h1>
+<p class="lede">How Endpoint Discovery and this website handle data, and what we do not claim.</p>
+<h2>Passive by default</h2>
+<p>Passive discovery reads public records. It does not connect to the hosts it finds, and it does not ask for credentials. An optional MTA-STS check makes one request for a public policy file.</p>
+<p>The live check is separate. It makes read-only TLS connections, and only after you prove control of the domain.</p>
+<h2>Your files stay in your browser</h2>
+<p>JSON you import from testssl.sh, SSLyze, ssh-audit or a CycloneDX CBOM is read in browser memory. The file is not uploaded. Closing or refreshing the tab clears it.</p>
+<p>Downloaded reports can contain hostnames and IP addresses. Review them before you share them.</p>
+<h2>Offline build</h2>
+<p>A static, browser-only build is available for restricted networks. It has no server routes, background worker or scheduler.</p>
+<h2>This website</h2>
+<p>securegrc.io is a static site hosted on Vercel. It is served over HTTPS with HTTP Strict Transport Security and a Content Security Policy. Google Analytics runs only with your consent, which is managed by Cookiebot.</p>
+<h2>What we do not claim</h2>
+<p>SecureGRC does not currently hold any third-party security certification. If that changes, this page will name the document.</p>
+<p>NCSC, NIST and the G7 do not endorse SecureGRC. We cite their public documents.</p>
+<h2>Report a security issue</h2>
+<p>Email <a href="mailto:clinton@securegrc.io?subject=Security">clinton@securegrc.io</a>. For how we handle personal data, read the <a href="/privacy">privacy policy</a>.</p>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

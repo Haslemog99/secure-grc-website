@@ -1,38 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SecureGRC — Quantum-Safe AI Compliance for ISO 42001</title>
-<meta name="description" content="Quantum-safe ISO/IEC 42001 and EU AI Act compliance automation. Metadata-only ML-BOMs and post-quantum signed evidence — without ever accessing your model data.">
-<meta name="keywords" content="ISO 42001, AI compliance, EU AI Act, CRYSTALS-Dilithium, ML-BOM, AI governance, MITRE ATLAS, post-quantum cryptography">
-<meta property="og:title" content="SecureGRC — Quantum-Safe AI Compliance for ISO 42001">
-<meta property="og:description" content="Verify your AI models against ISO 42001 with quantum-safe cryptographic proof. Metadata-only. No model access required.">
+<title>SecureGRC.io | Post-Quantum Readiness and Endpoint Discovery</title>
+<meta name="description" content="Find quantum-vulnerable cryptography on your public endpoints, then plan the move to post-quantum standards. Passive discovery, offline imports and board-ready reports.">
+<meta property="og:title" content="SecureGRC.io | Post-Quantum Readiness and Endpoint Discovery">
+<meta property="og:description" content="Find quantum-vulnerable cryptography on your public endpoints, then plan the move to post-quantum standards. Passive discovery, offline imports and board-ready reports.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="SecureGRC">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://www.securegrc.io/">
-<meta property="og:image" content="https://www.securegrc.io/og-image.png">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SecureGRC — Quantum-Safe AI Compliance for ISO 42001">
-<meta name="twitter:description" content="Verify your AI models against ISO 42001 with quantum-safe cryptographic proof. Metadata-only. No model access required.">
-<meta name="twitter:image" content="https://www.securegrc.io/og-image.png">
 <link rel="canonical" href="https://www.securegrc.io/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
 <!-- Cookiebot consent management -->
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DWRF8C5HWB');</script>
 <!-- Vercel Web Analytics -->
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,781 +39,208 @@
       "@type": "Organization",
       "@id": "https://www.securegrc.io/#organization",
       "name": "SecureGRC",
+      "legalName": "SecureGRC Ltd",
       "url": "https://www.securegrc.io/",
-      "description": "AI trust infrastructure. Quantum-safe ISO 42001 and EU AI Act compliance automation, verified from metadata alone — without accessing model data.",
-      "logo": {
-        "@type": "ImageObject",
-        "@id": "https://www.securegrc.io/#logo",
-        "url": "https://www.securegrc.io/og-image.png",
-        "width": 1200,
-        "height": 630
-      },
-      "image": { "@id": "https://www.securegrc.io/#logo" },
-      "sameAs": ["https://www.linkedin.com/company/securegrc"],
+      "logo": "https://www.securegrc.io/assets/brand/logo.png",
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "sales",
-        "email": "hello@securegrc.io",
-        "url": "https://www.securegrc.io/"
+        "email": "clinton@securegrc.io"
       }
     },
     {
       "@type": "WebSite",
       "@id": "https://www.securegrc.io/#website",
       "url": "https://www.securegrc.io/",
-      "name": "SecureGRC",
-      "description": "Prove your AI is compliant. Quantum-safe ISO 42001 and EU AI Act compliance automation.",
-      "publisher": { "@id": "https://www.securegrc.io/#organization" },
-      "inLanguage": "en"
+      "name": "SecureGRC.io",
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "inLanguage": "en-GB"
     },
     {
-      "@type": "WebPage",
-      "@id": "https://www.securegrc.io/#webpage",
-      "url": "https://www.securegrc.io/",
-      "name": "SecureGRC — Quantum-Safe AI Compliance for ISO 42001",
-      "description": "Quantum-safe ISO/IEC 42001 and EU AI Act compliance automation. Metadata-only ML-BOMs and post-quantum signed evidence — without ever accessing your model data.",
-      "isPartOf": { "@id": "https://www.securegrc.io/#website" },
-      "about": { "@id": "https://www.securegrc.io/#organization" },
-      "inLanguage": "en"
+      "@type": "WebApplication",
+      "name": "SecureGRC Endpoint Discovery",
+      "url": "https://scan.securegrc.io",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Any (web browser)",
+      "description": "Find quantum-vulnerable cryptography on your public endpoints, then plan the move to post-quantum standards. Passive discovery, offline imports and board-ready reports.",
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
     }
   ]
 }
 </script>
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --navy:#0B1120;
-  --navy-mid:#1E293B;
-  --teal:#0D9488;
-  --teal-bright:#14B8A6;
-  --teal-bg:#F0FDFA;
-  --white:#ffffff;
-  --off-white:#F8FAFC;
-  --text:#1E293B;
-  --text-secondary:#64748B;
-  --text-light:#94A3B8;
-  --border:#E2E8F0;
-  --border-light:#F1F5F9;
-}
-html{scroll-behavior:smooth;font-size:16px}
-body{
-  background:var(--white);
-  color:var(--text);
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit;text-decoration:none}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  padding:0 clamp(24px,4vw,80px);
-  height:64px;
-  display:flex;align-items:center;justify-content:space-between;
-  background:rgba(255,255,255,0.92);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--border);
-}
-.nav-logo{font-weight:700;font-size:20px;letter-spacing:-0.03em;color:var(--navy)}
-.nav-logo span{color:var(--teal)}
-.nav-links{display:flex;gap:32px;font-size:14px;font-weight:500;color:var(--text-secondary)}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{
-  font-size:13px;font-weight:600;
-  padding:9px 20px;
-  background:var(--navy);
-  color:white;
-  border-radius:8px;
-  transition:all 0.2s;
-}
-.nav-cta:hover{background:#162033}
-@media(max-width:768px){.nav-links{display:none}}
-
-/* LAYOUT */
-.container{max-width:1120px;margin:0 auto;padding:0 clamp(24px,4vw,80px)}
-
-/* HERO */
-.hero{
-  padding:140px 0 80px;
-  text-align:center;
-}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;
-  background:var(--teal-bg);
-  border:1px solid #99F6E4;
-  border-radius:100px;
-  font-size:13px;font-weight:600;
-  color:var(--teal);
-  margin-bottom:24px;
-}
-.hero-badge::before{
-  content:'';width:6px;height:6px;
-  background:var(--teal-bright);border-radius:50%;
-  animation:pulse 2s ease-in-out infinite;
-}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
-.hero h1{
-  font-size:clamp(36px,5vw,56px);
-  font-weight:700;
-  line-height:1.12;
-  letter-spacing:-0.03em;
-  max-width:720px;
-  margin:0 auto 20px;
-  color:var(--navy);
-}
-.hero h1 em{font-style:normal;color:var(--teal)}
-.hero-sub{
-  font-size:18px;line-height:1.7;
-  color:var(--text-secondary);
-  max-width:520px;
-  margin:0 auto 36px;
-}
-.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
-.btn-primary{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:13px 24px;
-  background:var(--navy);color:white;
-  font-weight:600;font-size:15px;
-  border-radius:10px;
-  transition:all 0.15s;
-}
-.btn-primary:hover{background:#162033;transform:translateY(-1px)}
-.btn-secondary{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:13px 24px;
-  background:var(--white);
-  border:1px solid var(--border);
-  color:var(--text);
-  font-weight:500;font-size:15px;
-  border-radius:10px;
-  transition:all 0.15s;
-}
-.btn-secondary:hover{border-color:var(--text-light);background:var(--off-white)}
-
-/* TRUST BAR */
-.trust-bar{
-  padding:24px 0;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-.trust-items{
-  display:flex;justify-content:center;gap:36px;flex-wrap:wrap;
-  font-size:13px;font-weight:500;color:var(--text-light);
-}
-.trust-items span{display:flex;align-items:center;gap:6px}
-.trust-items .dot{width:4px;height:4px;background:var(--teal-bright);border-radius:50%}
-
-/* PRODUCT MOCKUP */
-.mockup-section{padding:80px 0}
-.mockup-frame{
-  background:var(--navy);
-  border-radius:16px;
-  padding:3px;
-  box-shadow:0 25px 50px -12px rgba(0,0,0,0.15);
-  overflow:hidden;
-}
-.mockup-topbar{
-  padding:10px 16px;
-  display:flex;align-items:center;gap:6px;
-}
-.mockup-dot{width:10px;height:10px;border-radius:50%}
-.mockup-dot.r{background:#EF4444}
-.mockup-dot.y{background:#F59E0B}
-.mockup-dot.g{background:#22C55E}
-.mockup-url{
-  margin-left:12px;
-  padding:4px 12px;
-  background:rgba(255,255,255,0.08);
-  border-radius:4px;
-  font-size:11px;color:var(--text-light);
-  font-family:monospace;
-}
-.mockup-body{
-  background:var(--off-white);
-  padding:32px;
-  min-height:340px;
-  display:grid;
-  grid-template-columns:200px 1fr;
-  gap:24px;
-  font-size:13px;
-}
-.mockup-sidebar{
-  background:white;
-  border-radius:10px;
-  padding:16px;
-  border:1px solid var(--border);
-}
-.mockup-sidebar-item{
-  padding:8px 10px;
-  border-radius:6px;
-  margin-bottom:4px;
-  color:var(--text-secondary);
-  font-weight:500;
-  font-size:12px;
-}
-.mockup-sidebar-item.active{background:var(--teal-bg);color:var(--teal)}
-.mockup-main{display:flex;flex-direction:column;gap:16px}
-.mockup-card{
-  background:white;
-  border-radius:10px;
-  padding:20px;
-  border:1px solid var(--border);
-}
-.mockup-card h4{font-size:13px;font-weight:600;margin-bottom:8px;color:var(--navy)}
-.mockup-score{
-  display:flex;align-items:baseline;gap:8px;
-  margin-bottom:12px;
-}
-.mockup-score-num{font-size:36px;font-weight:700;color:var(--navy)}
-.mockup-score-label{font-size:12px;color:var(--text-secondary)}
-.mockup-bar{height:6px;border-radius:3px;background:var(--border-light)}
-.mockup-bar-fill{height:100%;border-radius:3px;background:var(--teal-bright)}
-.mockup-controls{
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;
-}
-.mockup-control{
-  padding:8px 10px;
-  border-radius:6px;
-  font-size:11px;
-  font-weight:500;
-  display:flex;justify-content:space-between;
-}
-.mockup-control.pass{background:#F0FDF4;color:#166534}
-.mockup-control.gap{background:#FEF2F2;color:#991B1B}
-.mockup-threats{display:flex;gap:6px;flex-wrap:wrap}
-.mockup-threat{
-  padding:3px 8px;border-radius:4px;
-  font-size:10px;font-weight:600;
-  background:var(--off-white);border:1px solid var(--border);
-  color:var(--text-secondary);
-}
-@media(max-width:768px){.mockup-body{grid-template-columns:1fr}.mockup-sidebar{display:none}}
-
-/* SECTION */
-section{padding:100px 0}
-section.alt{background:var(--off-white)}
-.section-eyebrow{
-  font-size:13px;font-weight:600;
-  color:var(--teal);
-  text-transform:uppercase;
-  letter-spacing:0.05em;
-  margin-bottom:12px;
-}
-.section-title{
-  font-size:clamp(28px,3.5vw,40px);
-  font-weight:700;
-  line-height:1.2;
-  letter-spacing:-0.02em;
-  margin-bottom:16px;
-  max-width:560px;
-  color:var(--navy);
-}
-.section-desc{
-  font-size:17px;line-height:1.7;
-  color:var(--text-secondary);
-  max-width:520px;
-  margin-bottom:48px;
-}
-
-/* PROBLEM */
-.problem-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:80px;align-items:start;
-}
-.problem-cards{display:flex;flex-direction:column;gap:20px}
-.problem-card{
-  padding:24px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  transition:all 0.2s;
-}
-.problem-card:hover{border-color:var(--teal-bright);box-shadow:0 4px 12px rgba(13,148,136,0.06)}
-.problem-card h3{font-size:15px;font-weight:600;margin-bottom:6px}
-.problem-card p{font-size:14px;color:var(--text-secondary);line-height:1.6}
-@media(max-width:768px){.problem-grid{grid-template-columns:1fr;gap:40px}}
-
-/* PILLARS */
-.pillars{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.pillar{
-  padding:32px 28px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  transition:all 0.2s;
-}
-.pillar:hover{border-color:var(--teal-bright);box-shadow:0 4px 12px rgba(13,148,136,0.06)}
-.pillar-icon{
-  width:40px;height:40px;
-  background:var(--teal-bg);
-  border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  margin-bottom:16px;
-  font-size:18px;font-weight:700;color:var(--teal);
-}
-.pillar h3{font-size:17px;font-weight:600;margin-bottom:8px;color:var(--navy)}
-.pillar p{font-size:14px;color:var(--text-secondary);line-height:1.6}
-@media(max-width:768px){.pillars{grid-template-columns:1fr}}
-
-/* STEPS */
-.steps{counter-reset:step}
-.step{
-  display:grid;grid-template-columns:56px 1fr;
-  gap:24px;
-  padding:32px 0;
-  border-bottom:1px solid var(--border);
-  counter-increment:step;
-}
-.step:last-child{border-bottom:none}
-.step-num{
-  width:40px;height:40px;
-  background:var(--off-white);
-  border:1px solid var(--border);
-  border-radius:10px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:15px;font-weight:700;
-  color:var(--text-light);
-}
-.step h3{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--navy)}
-.step p{font-size:14px;color:var(--text-secondary);line-height:1.6;max-width:540px}
-
-/* COMPARISON */
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-thead th{
-  text-align:left;padding:12px 16px;
-  font-weight:600;font-size:13px;
-  color:var(--text-secondary);
-  border-bottom:2px solid var(--border);
-}
-tbody td{
-  padding:14px 16px;
-  border-bottom:1px solid var(--border-light);
-  color:var(--text-secondary);
-}
-tbody td:first-child{color:var(--text);font-weight:500}
-tbody tr:hover{background:var(--off-white)}
-.check{color:var(--teal);font-weight:600}
-.dash{color:var(--border)}
-
-/* STATS */
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:24px;
-  margin-bottom:48px;
-}
-.stat{
-  text-align:center;
-  padding:28px 20px;
-  background:var(--white);
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-.stat-num{font-size:32px;font-weight:700;color:var(--navy);margin-bottom:4px}
-.stat-label{font-size:13px;color:var(--text-secondary)}
-@media(max-width:768px){.stats{grid-template-columns:1fr 1fr}}
-
-/* PRESS */
-.press-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.press-item{
-  padding:28px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  transition:all 0.2s;
-}
-.press-item:hover{border-color:var(--text-light)}
-.press-source{
-  font-size:12px;font-weight:600;
-  color:var(--teal);
-  text-transform:uppercase;
-  letter-spacing:0.04em;
-  margin-bottom:10px;
-}
-.press-item h3{font-size:15px;font-weight:600;margin-bottom:6px;line-height:1.4;color:var(--navy)}
-.press-item p{font-size:13px;color:var(--text-secondary);line-height:1.5}
-@media(max-width:768px){.press-grid{grid-template-columns:1fr}}
-
-/* CTA */
-.cta-section{
-  background:var(--navy);
-  border-radius:20px;
-  padding:64px;
-  text-align:center;
-  margin:0 auto;
-}
-.cta-section .section-eyebrow{color:var(--teal-bright)}
-.cta-section .section-title{color:white;margin:0 auto 12px;max-width:600px}
-.cta-section .section-desc{color:var(--text-light);margin:0 auto 32px;text-align:center}
-.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-white{
-  display:inline-flex;align-items:center;
-  padding:13px 24px;
-  background:white;color:var(--navy);
-  font-weight:600;font-size:15px;
-  border-radius:10px;
-  transition:all 0.15s;
-}
-.btn-white:hover{background:var(--off-white);transform:translateY(-1px)}
-.btn-ghost{
-  display:inline-flex;align-items:center;
-  padding:13px 24px;
-  border:1px solid rgba(255,255,255,0.2);
-  color:white;
-  font-weight:500;font-size:15px;
-  border-radius:10px;
-  transition:all 0.15s;
-}
-.btn-ghost:hover{border-color:rgba(255,255,255,0.4)}
-
-/* FOOTER */
-footer{
-  padding:48px 0;
-  border-top:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:16px;
-}
-.footer-left{font-size:13px;color:var(--text-light)}
-.footer-left strong{color:var(--text-secondary);font-weight:600}
-.footer-links{display:flex;gap:24px;font-size:13px;color:var(--text-light)}
-.footer-links a:hover{color:var(--text)}
-
-/* ANIMATIONS */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity 0.5s,transform 0.5s}
-.reveal.visible{opacity:1;transform:translateY(0)}
-</style>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
-
-<nav>
-  <a href="/" class="nav-logo">Secure<span>GRC</span></a>
-  <div class="nav-links">
-    <a href="#problem">Problem</a>
-    <a href="#platform">Platform</a>
-    <a href="#how">How it works</a>
-    <a href="#compare">Compare</a>
-    <a href="#resources">Resources</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
   </div>
-  <a href="mailto:hello@securegrc.io?subject=Free%20AI%20Compliance%20Assessment" class="nav-cta">Get free assessment</a>
-</nav>
-
-<div class="container">
-
-<!-- HERO -->
-<div class="hero">
-  <h1>Your AI models need <em>compliance proof</em>, not more checklists</h1>
-  <p class="hero-sub">SecureGRC verifies your AI models against ISO 42001, generates a complete inventory, and signs every artifact with quantum-safe cryptography.</p>
-  <div class="hero-actions">
-    <a href="mailto:hello@securegrc.io?subject=Free%20AI%20Compliance%20Assessment" class="btn-primary">Get a free assessment</a>
-    <a href="mailto:hello@securegrc.io?subject=Request%20a%20Demo" class="btn-secondary">See a demo →</a>
-  </div>
-</div>
-
-</div><!-- container -->
-
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-items">
-    <span><span class="dot"></span>ISO 42001 · 36 Annex A controls</span>
-    <span><span class="dot"></span>FIPS 204 · CRYSTALS-Dilithium</span>
-    <span><span class="dot"></span>FIPS 202 · SHA-3 verification</span>
-    <span><span class="dot"></span>MITRE ATLAS · 13 threat vectors</span>
-    <span><span class="dot"></span>UK patent filed</span>
-  </div>
-</div>
-
-<!-- PRODUCT MOCKUP -->
-<div class="container">
-<div class="mockup-section reveal">
-  <div class="mockup-frame">
-    <div class="mockup-topbar">
-      <span class="mockup-dot r"></span>
-      <span class="mockup-dot y"></span>
-      <span class="mockup-dot g"></span>
-      <span class="mockup-url">app.securegrc.io</span>
-    </div>
-    <div class="mockup-body">
-      <div class="mockup-sidebar">
-        <div class="mockup-sidebar-item active">Dashboard</div>
-        <div class="mockup-sidebar-item">Models</div>
-        <div class="mockup-sidebar-item">Threats</div>
-        <div class="mockup-sidebar-item">Compliance</div>
-        <div class="mockup-sidebar-item">Remediation</div>
-        <div class="mockup-sidebar-item">Evidence</div>
-        <div class="mockup-sidebar-item">Questionnaire</div>
-        <div class="mockup-sidebar-item">Audit Trail</div>
-      </div>
-      <div class="mockup-main">
-        <div class="mockup-card">
-          <h4>google-bert/bert-base-uncased</h4>
-          <div class="mockup-score">
-            <span class="mockup-score-num">83.3%</span>
-            <span class="mockup-score-label">Compliance · Compliant</span>
-          </div>
-          <div class="mockup-bar"><div class="mockup-bar-fill" style="width:83.3%"></div></div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <div class="mockup-card">
-            <h4>Controls (25/30)</h4>
-            <div class="mockup-controls">
-              <div class="mockup-control pass">A.6.2.2 Risk ID ✓</div>
-              <div class="mockup-control pass">A.6.2.3 Inventory ✓</div>
-              <div class="mockup-control pass">A.7.3 Provenance ✓</div>
-              <div class="mockup-control pass">A.8.4 Audit trail ✓</div>
-              <div class="mockup-control gap">A.8.2 User info ✗</div>
-              <div class="mockup-control gap">A.6.2.5 Objectives ✗</div>
-            </div>
-          </div>
-          <div class="mockup-card">
-            <h4>Active threats</h4>
-            <div class="mockup-threats">
-              <span class="mockup-threat">T01 Prompt injection</span>
-              <span class="mockup-threat">T02 Data poisoning</span>
-              <span class="mockup-threat">T06 Supply chain</span>
-              <span class="mockup-threat">T07 Bias</span>
-              <span class="mockup-threat">T12 Regulatory</span>
-              <span class="mockup-threat">T13 Quantum</span>
-            </div>
-          </div>
-        </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <p class="product">Post-quantum readiness and endpoint discovery</p>
+      <h1>Quantum risk.<br><span>In clear view.</span></h1>
+      <p class="lede">Find quantum-vulnerable cryptography on your public endpoints. Then give your security team and board a plan to replace it.</p>
+      <div class="actions">
+        <a class="btn" href="https://scan.securegrc.io" data-cta="hero-launch">Launch Scanner</a>
+        <a class="text-link" href="https://scan.securegrc.io" data-cta="hero-demo">Explore Demo <span aria-hidden="true">›</span></a>
       </div>
     </div>
+    <div class="art"><img src="/assets/brand/shield.webp" width="1440" height="1440" alt="" fetchpriority="high"></div>
   </div>
-</div>
-</div>
-
-<!-- PROBLEM -->
-<section id="problem">
-<div class="container">
-  <div class="problem-grid">
-    <div>
-      <div class="section-eyebrow">The problem</div>
-      <h2 class="section-title">Compliance tools manage paperwork. They don't verify your models.</h2>
-      <p class="section-desc">Vanta, Drata, and OneTrust handle IT compliance well. But ISO 42001 has 36 AI-specific controls that require model-level data no existing platform collects.</p>
-    </div>
-    <div class="problem-cards">
-      <div class="problem-card">
-        <h3>Every model treated the same</h3>
-        <p>A text-generation model faces prompt injection. An image classifier doesn't. If your compliance tool can't tell the difference, your risk assessment is wrong.</p>
-      </div>
-      <div class="problem-card">
-        <h3>No model inventory</h3>
-        <p>ISO 42001 requires a documented inventory of every AI system. Most companies can't list what models they run, let alone their training data, dependencies, and lineage.</p>
-      </div>
-      <div class="problem-card">
-        <h3>Evidence won't last</h3>
-        <p>Every compliance artifact signed with RSA or ECDSA today becomes unverifiable when quantum computers arrive. Your audit trail has an expiry date.</p>
-      </div>
-    </div>
-  </div>
-</div>
 </section>
 
-<!-- STATS -->
-<section class="alt">
-<div class="container">
-  <div class="stats reveal">
-    <div class="stat"><div class="stat-num">6-18mo</div><div class="stat-label">To certify ISO 42001 manually</div></div>
-    <div class="stat"><div class="stat-num">£650K</div><div class="stat-label">Enterprise assessment cost</div></div>
-    <div class="stat"><div class="stat-num">Aug '26</div><div class="stat-label">EU AI Act deadline</div></div>
-    <div class="stat"><div class="stat-num">~50</div><div class="stat-label">Companies ISO 42001 certified</div></div>
+<section class="preview" aria-label="Product preview">
+  <div class="wrap">
+    <figure class="shot"><picture><source media="(max-width: 640px)" srcset="/assets/product/dashboard-mobile.webp" width="860" height="1480"><img src="/assets/product/dashboard.webp" width="2160" height="1358" alt="PQC Readiness Dashboard showing key exchange readiness, signature readiness, coverage, a Crypto-Agility score of 79, three critical risks and a risk heat map." loading="lazy" decoding="async"></picture><figcaption>PQC Readiness Dashboard in Endpoint Discovery. Example data; Example Bank Ltd is fictional.</figcaption></figure>
   </div>
-</div>
 </section>
 
-<!-- PILLARS -->
-<section id="platform">
-<div class="container">
-  <div class="section-eyebrow">AI trust infrastructure</div>
-  <h2 class="section-title">Three pillars. One trust layer.</h2>
-  <p class="section-desc">SecureGRC doesn't manage paperwork. It verifies your actual AI models and creates a cryptographic chain of trust.</p>
-  <div class="pillars reveal">
-    <div class="pillar">
-      <div class="pillar-icon">T</div>
-      <h3>Transparency — ML-BOM</h3>
-      <p>Automated 67-field inventory of every AI model. Identity, architecture, training data lineage, framework dependencies, and known vulnerabilities. The ingredients label for AI.</p>
+<section class="section" id="discovery" aria-labelledby="discovery-title">
+  <div class="wrap split">
+    <div class="intro">
+      <h2 id="discovery-title">Start with what anyone can already see.</h2>
+      <p>Enter a domain you are authorised to assess. Passive discovery builds an inventory from public records, with no credentials and no agents. It does not connect to the hosts it finds.</p>
+      <p><a class="text-link" href="https://scan.securegrc.io" data-cta="discovery">Try Endpoint Discovery <span aria-hidden="true">›</span></a></p>
     </div>
-    <div class="pillar">
-      <div class="pillar-icon">V</div>
-      <h3>Verification — TCCE Engine</h3>
-      <p>13 threat vectors mapped to exact ISO 42001 Annex A controls with task-aware filtering. Different model types get different assessments. Every weight has documented rationale.</p>
+    <dl class="evidence">
+      <div><dt>TLS certificates</dt><dd>Certificate Transparency logs reveal hostnames, issuers and the signature algorithms on issued certificates.</dd></div>
+      <div><dt>DNSSEC</dt><dd>Published DNS records show whether the zone is signed, and with which algorithms.</dd></div>
+      <div><dt>DKIM</dt><dd>Known selectors are checked in DNS for the public keys that sign your email.</dd></div>
+      <div><dt>MTA-STS</dt><dd>If you opt in, one request reads the public policy for encrypted mail delivery.</dd></div>
+      <div><dt>Cryptographic posture</dt><dd>Key exchange and signatures are graded separately. Anything without evidence stays marked unknown.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section navy" id="offline" aria-labelledby="offline-title">
+  <div class="wrap split">
+    <div class="intro">
+      <h2 id="offline-title">Works where the internet doesn’t.</h2>
+      <p>For restricted and air-gapped networks, Endpoint Discovery also runs as a static, browser-only build. Bring the JSON your team already has. Files are read in browser memory and never uploaded.</p>
+      <p>There is no agent and no <code>.sh</code> script from us to install on your infrastructure.</p>
+      <p><a class="text-link" href="mailto:clinton@securegrc.io?subject=Offline%20build" data-cta="offline">Ask for the offline build <span aria-hidden="true">›</span></a></p>
     </div>
-    <div class="pillar">
-      <div class="pillar-icon">C</div>
-      <h3>Continuity — Quantum-safe</h3>
-      <p>Every artifact signed with FIPS 204 (CRYSTALS-Dilithium) and anchored in a FIPS 202 (SHA-3) Merkle tree. Evidence remains independently verifiable for decades.</p>
+    <div class="imports">
+      <h3>Import existing results</h3>
+      <ul>
+        <li><code>testssl.sh</code><span>TLS and mail endpoint results</span></li>
+        <li><code>SSLyze</code><span>TLS, SMTP and FTPS results</span></li>
+        <li><code>ssh-audit</code><span>SSH endpoint results</span></li>
+        <li><code>CycloneDX CBOM</code><span>Inventory of internal cryptography</span></li>
+      </ul>
+      <p>Download your report before you close the tab. Nothing is kept after that.</p>
     </div>
   </div>
-</div>
 </section>
 
-<!-- HOW IT WORKS -->
-<section class="alt" id="how">
-<div class="container">
-  <div class="section-eyebrow">How it works</div>
-  <h2 class="section-title">From model to signed compliance proof.</h2>
-  <p class="section-desc">No access to model weights or production environment. Metadata only. Approved in one security review.</p>
-  <div class="steps reveal">
-    <div class="step"><div class="step-num">01</div><div><h3>Connect your AI models</h3><p>Point at HuggingFace, SageMaker, or provide model details directly. We extract metadata only — your weights, training data, and IP never enter our system.</p></div></div>
-    <div class="step"><div class="step-num">02</div><div><h3>Automated threat and compliance assessment</h3><p>The TCCE engine identifies AI-specific risks with task-aware filtering, maps to 36 ISO 42001 Annex A controls, and produces a four-dimension risk score.</p></div></div>
-    <div class="step"><div class="step-num">03</div><div><h3>Quantum-safe cryptographic signing</h3><p>Every artifact — ML-BOM, compliance report, evidence record — is signed with CRYSTALS-Dilithium and anchored in a Merkle provenance tree.</p></div></div>
-    <div class="step"><div class="step-num">04</div><div><h3>Enforce, report, remediate</h3><p>CI/CD enforcement gate blocks non-compliant models. Auditor-ready PDFs generated automatically. Prioritised remediation plans with ISO 42001 templates.</p></div></div>
-  </div>
-</div>
-</section>
-
-<!-- COMPARE -->
-<section id="compare">
-<div class="container">
-  <div class="section-eyebrow">Why SecureGRC</div>
-  <h2 class="section-title">Built for AI models. Not bolted onto IT compliance.</h2>
-  <div class="table-wrap reveal">
-    <table>
-      <thead><tr><th>Capability</th><th>SecureGRC</th><th>Vanta</th><th>Drata</th><th>Credo AI</th></tr></thead>
-      <tbody>
-        <tr><td>ISO 42001 Annex A model-level assessment</td><td class="check">36 controls</td><td class="dash">Programme only</td><td class="dash">—</td><td class="dash">Governance only</td></tr>
-        <tr><td>Post-quantum cryptographic signatures</td><td class="check">FIPS 204</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
-        <tr><td>Automated AI model inventory (ML-BOM)</td><td class="check">67-field</td><td class="dash">—</td><td class="dash">—</td><td class="dash">Manual</td></tr>
-        <tr><td>No access to model weights or IP</td><td class="check">Metadata-only</td><td class="dash">Agent-based</td><td class="dash">Agent-based</td><td class="dash">Varies</td></tr>
-        <tr><td>Task-aware threat intelligence</td><td class="check">MITRE ATLAS</td><td class="dash">—</td><td class="dash">—</td><td class="dash">Generic</td></tr>
-        <tr><td>CI/CD deployment enforcement</td><td class="check">7 policies</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-</section>
-
-<!-- PRESS -->
-<section class="alt">
-<div class="container">
-  <div class="section-eyebrow">Recognition</div>
-  <h2 class="section-title" style="margin-bottom:32px">In the press.</h2>
-  <div class="press-grid reveal">
-    <a href="https://techcabal.com/2026/01/26/securegrc-clinton-abadaike/" class="press-item" target="_blank">
-      <div class="press-source">TechCabal</div>
-      <h3>SecureGRC is solving the White House $7.1B threat for AI startups</h3>
-      <p>Building quantum-resistant compliance infrastructure for the next generation of AI companies.</p>
-    </a>
-    <a href="https://www.linkedin.com/posts/plexalcyber_seems-like-only-last-week-we-welcomed-our-activity-7407706329655488512-gglb" class="press-item" target="_blank">
-      <div class="press-source">DISH Accelerator</div>
-      <h3>Selected for Cohort 6 — Barclays × Plexal</h3>
-      <p>Fast-tracking digital startup growth in the UK cybersecurity ecosystem.</p>
-    </a>
-    <div class="press-item">
-      <div class="press-source">Academic Research</div>
-      <h3>Post-Quantum Cryptographic Verification for AI Supply Chain Security</h3>
-      <p>IEEE paper — CRYSTALS-Dilithium, Merkle tree provenance, TCCE framework validation.</p>
+<section class="section" id="decisions" aria-labelledby="decisions-title">
+  <div class="wrap">
+    <h2 class="centre" id="decisions-title">Turn findings into board decisions.</h2>
+    <div class="feature">
+      <div><h3>How quickly could we change?</h3><p>Crypto-Agility scoring rates protocol support, certificate rotation, cipher flexibility and dependence on legacy algorithms. Evidence coverage sits beside every score.</p></div>
+      <figure class="shot"><img src="/assets/product/agility.webp" width="1800" height="593" alt="Crypto-Agility Readiness Score of 79 out of 100 with 60% evidence coverage and four component scores." loading="lazy" decoding="async"><figcaption>Example data. Example Bank Ltd is fictional.</figcaption></figure>
+    </div>
+    <div class="feature flip">
+      <div><h3>How much time do we have?</h3><p>The Mosca calculator compares how long your data must stay secret, plus migration time, with when a quantum computer might arrive. It models “harvest now, decrypt later” (HNDL) exposure as a scenario, not a forecast.</p></div>
+      <figure class="shot"><img src="/assets/product/mosca.webp" width="1236" height="1264" alt="Mosca timing calculator: 10 years of data shelf life plus 5 years of migration exceeds a 10-year quantum horizon by 5 years." loading="lazy" decoding="async"><figcaption>Example data. Example Bank Ltd is fictional.</figcaption></figure>
+    </div>
+    <div class="feature">
+      <div><h3>What comes first, and who owns it?</h3><p>The Risk Register ranks each gap by severity, maps it to an NCSC milestone and records an owner and target date. Export it as CSV.</p></div>
+      <figure class="shot"><img src="/assets/product/register.webp" width="1800" height="900" alt="Risk Register with severity counts, filters and rows showing the asset, crypto gap, recommended action, owner and target date." loading="lazy" decoding="async"><figcaption>Example data. Example Bank Ltd is fictional.</figcaption></figure>
+    </div>
+    <div class="feature flip">
+      <div><h3>What do we tell the board?</h3><p>Download a self-contained HTML board report that opens without a network connection. Engineers can take the same inventory as a CycloneDX CBOM.</p></div>
+      <figure class="shot"><img src="/assets/product/board-report.webp" width="1800" height="1075" alt="Board report cover titled Bi-Annual Executive and Board Report: Post-Quantum Readiness (External), followed by an executive summary." loading="lazy" decoding="async"><figcaption>Example data. Example Bank Ltd is fictional.</figcaption></figure>
     </div>
   </div>
-</div>
 </section>
 
-<!-- RESOURCES -->
-<section id="resources">
-<div class="container">
-  <div class="section-eyebrow">Resources</div>
-  <h2 class="section-title">Learn the standards before you buy the tooling.</h2>
-  <p class="section-desc" style="margin-bottom:32px">Reference guides on ISO/IEC 42001, ML-BOMs and post-quantum evidence — written to be useful whether or not you ever use SecureGRC.</p>
-  <div class="press-grid reveal">
-    <a href="/iso-42001-explained/" class="press-item">
-      <div class="press-source">Guide</div>
-      <h3>ISO/IEC 42001 explained</h3>
-      <p>The first certifiable AI management system standard: its structure, Annex A controls, the certification route, and how it fits the EU AI Act.</p>
-    </a>
-    <a href="/what-is-ml-bom/" class="press-item">
-      <div class="press-source">Guide</div>
-      <h3>What is an ML-BOM?</h3>
-      <p>What a machine learning bill of materials contains, CycloneDX vs SPDX, how it differs from an SBOM, and how to generate one.</p>
-    </a>
-    <a href="/quantum-safe-compliance/" class="press-item">
-      <div class="press-source">Guide</div>
-      <h3>Quantum-safe compliance</h3>
-      <p>Harvest-now-decrypt-later risk, FIPS 204 ML-DSA (CRYSTALS-Dilithium) signatures, and Merkle-anchored audit evidence.</p>
-    </a>
-    <a href="/iso-42001-vs-mitre-atlas/" class="press-item">
-      <div class="press-source">Crosswalk</div>
-      <h3>ISO 42001 ↔ MITRE ATLAS</h3>
-      <p>Mapping MITRE ATLAS adversarial tactics onto ISO 42001 control themes, with a worked model-poisoning example.</p>
-    </a>
-    <a href="/vs/" class="press-item">
-      <div class="press-source">Comparisons</div>
-      <h3>SecureGRC vs the alternatives</h3>
-      <p>Honest side-by-side comparisons against Credo AI, Holistic AI and OneTrust — what each does well before where SecureGRC differs.</p>
-    </a>
-    <a href="/glossary/" class="press-item">
-      <div class="press-source">Glossary</div>
-      <h3>AI compliance glossary</h3>
-      <p>Plain-English definitions of ML-BOM, TCCE, MITRE ATLAS, CRYSTALS-Dilithium and the rest of the vocabulary.</p>
-    </a>
-    <a href="/blog/" class="press-item">
-      <div class="press-source">Blog</div>
-      <h3>Writing on evidence integrity</h3>
-      <p>Longer-form arguments, starting with why metadata-only compliance works without ever touching model weights.</p>
-    </a>
-    <a href="/faq/" class="press-item">
-      <div class="press-source">FAQ</div>
-      <h3>Frequently asked questions</h3>
-      <p>Seventeen direct answers on what SecureGRC sees, what it does not, and how ISO 42001 certification actually works.</p>
-    </a>
-    <a href="https://app.securegrc.io" class="press-item" target="_blank">
-      <div class="press-source">Platform</div>
-      <h3>Open the platform</h3>
-      <p>Early access opens in 2026. Sign in or request a demo to see an ML-BOM and a signed evidence bundle for your own system.</p>
-    </a>
+<section class="section tint" id="timelines" aria-labelledby="timelines-title">
+  <div class="wrap">
+    <div class="intro wide">
+      <h2 id="timelines-title">The deadlines run from 2028 to 2035.</h2>
+      <p>Endpoint Discovery shows progress against NCSC milestones and the early phases of the G7 roadmap, so discovery work lands in a plan your board can follow.</p>
+    </div>
+    <div class="timeline">
+      <div class="years" aria-hidden="true"><span>2026</span><span>2027</span><span>2028</span><span>2029</span><span>2030</span><span>2031</span><span>2032</span><span>2033</span><span>2034</span><span>2035</span></div>
+      <h3>NCSC</h3>
+      <ol><li class="t1" style="grid-column:1/4"><strong>By 2028</strong> <span>Complete discovery and an initial plan</span></li><li class="t2" style="grid-column:4/7"><strong>By 2031</strong> <span>Migrate the highest priorities</span></li><li class="t3" style="grid-column:7/11"><strong>By 2035</strong> <span>Complete migration</span></li></ol>
+      <h3>G7</h3>
+      <ol><li class="t1" style="grid-column:1/5"><strong>From 2026</strong> <span>Raise awareness, build an inventory and plan</span></li><li class="t2" style="grid-column:5/8"><strong>2030–2032</strong> <span>Critical systems, as an example range</span></li><li class="t3" style="grid-column:8/11"><strong>By 2035</strong> <span>Overall target</span></li></ol>
+      <h3>NIST</h3>
+      <ol><li class="t1" style="grid-column:1/6"><strong>Until 2030</strong> <span>112-bit RSA and elliptic curve, before deprecation</span></li><li class="t3" style="grid-column:6/11"><strong>After 2030</strong> <span>112-bit keys deprecated. All RSA and elliptic curve disallowed after 2035</span></li></ol>
+    </div>
+    <p class="note">Sources: <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener">NCSC migration timelines</a>; <a href="https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf" target="_blank" rel="noopener">G7 Cyber Expert Group roadmap</a>, January 2026, for the financial sector and not prescriptive; <a href="https://csrc.nist.gov/pubs/ir/8547/ipd" target="_blank" rel="noopener">NIST IR 8547</a>, initial public draft. The 2026 G7 start is the roadmap’s publication year. Citing these documents does not imply endorsement.</p>
+    <h3 class="standards-title">The standards you will migrate to</h3>
+    <ul class="standards">
+      <li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">FIPS 203</a><strong>ML-KEM</strong><span>Key establishment, replacing RSA and elliptic curve key exchange</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener">FIPS 204</a><strong>ML-DSA</strong><span>Digital signatures based on lattices</span></li>
+      <li><a href="https://csrc.nist.gov/pubs/fips/205/final" target="_blank" rel="noopener">FIPS 205</a><strong>SLH-DSA</strong><span>Digital signatures based on hash functions</span></li>
+    </ul>
   </div>
-  <p class="section-desc" style="margin-top:28px;font-size:14px">
-    Straight to a page:
-    <a href="/vs/credo-ai/" style="color:var(--teal)">vs Credo AI</a> ·
-    <a href="/vs/holistic-ai/" style="color:var(--teal)">vs Holistic AI</a> ·
-    <a href="/vs/onetrust/" style="color:var(--teal)">vs OneTrust</a> ·
-    <a href="/glossary/tcce/" style="color:var(--teal)">the TCCE framework</a> ·
-    <a href="/blog/metadata-only-compliance/" style="color:var(--teal)">metadata-only compliance</a>
-  </p>
-</div>
 </section>
 
-<!-- CTA -->
-<section>
-<div class="container">
-  <div class="cta-section">
-    <div class="section-eyebrow">Get started</div>
-    <h2 class="section-title">Find out what's actually in your AI models.</h2>
-    <p class="section-desc">Free compliance assessment. We'll analyse your AI models and show you the gaps. No model access required.</p>
-    <div class="cta-actions">
-      <a href="mailto:hello@securegrc.io?subject=Free%20AI%20Compliance%20Assessment" class="btn-white">Get a free assessment</a>
-      <a href="mailto:hello@securegrc.io?subject=Request%20a%20Demo" class="btn-ghost">Request a demo →</a>
+<section class="section" aria-labelledby="limits-title">
+  <div class="wrap split">
+    <h2 id="limits-title">What an outside view can’t tell you.</h2>
+    <div class="prose">
+      <p>Public data is a starting point, not a full quantum readiness assessment. A clean external view does not mean an organisation is ready.</p>
+      <p>Internal systems, key stores and supplier dependencies need evidence from inside. You can import scanner results and CBOMs to fill those gaps, and unknowns never count as passes.</p>
+      <p><a class="text-link" href="/faq/">Read the FAQ <span aria-hidden="true">›</span></a></p>
     </div>
   </div>
-</div>
 </section>
 
-<!-- FOOTER -->
-<div class="container">
-<footer>
-  <div class="footer-left">
-    <strong>SecureGRC Ltd</strong> · London, United Kingdom<br>
-    © 2026 SecureGRC Ltd. All rights reserved.
+<section class="closing">
+  <div class="wrap">
+    <h2>See it with example data first.</h2>
+    <p>Choose “Explore demo” on the scanner page to open a fictional bank. You don’t need an account or a domain.</p>
+    <div class="actions">
+      <a class="btn" href="https://scan.securegrc.io" data-cta="closing-demo">Explore Demo</a>
+      <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+    </div>
   </div>
-  <div class="footer-links">
-    <a href="mailto:hello@securegrc.io">Contact</a>
-    <a href="https://www.linkedin.com/company/securegrc" target="_blank">LinkedIn</a>
-    <a href="https://app.securegrc.io" target="_blank">Platform</a>
-    <a href="/what-is-ml-bom/">ML-BOM Guide</a>
-    <a href="/iso-42001-explained/">ISO 42001</a>
-    <a href="/faq/">FAQ</a>
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
   </div>
 </footer>
-</div>
-
-<script>
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') })
-}, {threshold:0.1})
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
-</script>
 </body>
 </html>
