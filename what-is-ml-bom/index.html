@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML-BOM Explained: Machine Learning Bill of Materials</title>
+<meta name="description" content="What an ML-BOM (machine learning bill of materials) is, what it contains, CycloneDX vs SPDX formats, how it differs from an SBOM, and how to generate one.">
+<meta property="og:title" content="ML-BOM Explained: Machine Learning Bill of Materials">
+<meta property="og:description" content="What an ML-BOM (machine learning bill of materials) is, what it contains, CycloneDX vs SPDX formats, how it differs from an SBOM, and how to generate one.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/what-is-ml-bom/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.securegrc.io/what-is-ml-bom/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.securegrc.io/what-is-ml-bom/#article",
+      "headline": "What Is an ML-BOM? Machine Learning Bill of Materials Explained",
+      "description": "What an ML-BOM (machine learning bill of materials) is, what it contains, CycloneDX vs SPDX formats, how it differs from an SBOM, and how to generate one.",
+      "url": "https://www.securegrc.io/what-is-ml-bom/",
+      "mainEntityOfPage": "https://www.securegrc.io/what-is-ml-bom/",
+      "datePublished": "2026-07-17",
+      "dateModified": "2026-10-24",
+      "author": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.securegrc.io/what-is-ml-bom/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an ML-BOM the same as an AI-BOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The terms are used interchangeably in practice. AI-BOM is sometimes used as the broader umbrella covering any AI system, while ML-BOM refers specifically to machine learning models and their training pipelines. Both describe the same idea: a structured inventory of an AI system's components, data lineage, dependencies, and licenses. CycloneDX and SPDX, the two main standards, support both usages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the EU AI Act require an ML-BOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by name. The EU AI Act, which entered into force in August 2024 with staged obligations, requires providers of high-risk AI systems to maintain detailed technical documentation covering the system's development, training data, and performance. An ML-BOM is one of the most practical ways to produce and maintain that documentation in a machine-readable, verifiable form, but the regulation does not mandate a specific format."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I generate an ML-BOM without sharing my model weights?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. An ML-BOM describes a model's components and lineage — it does not include weights, training data, or source code. Metadata-only platforms such as SecureGRC generate ML-BOMs entirely from extracted metadata, so proprietary IP never leaves your environment. The resulting document contains identifiers, hashes, license references, and evaluation summaries rather than the assets themselves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use CycloneDX or SPDX for my ML-BOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CycloneDX has supported ML-BOMs since version 1.5 through its machine-learning-model component type and embedded model card object, and is generally the more mature option for security-focused workflows. SPDX 3.0 added an AI profile and remains strongest for license compliance. Many organizations emit both from the same metadata, since the formats are complementary rather than competing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should an ML-BOM be updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every time the model changes: retraining, fine-tuning, a new dataset version, a dependency upgrade, or a change in deployment configuration. Because models change more often than traditional software, automated generation from pipeline metadata is the only approach that keeps an ML-BOM accurate over time. Each version should be signed and timestamped so auditors can reconstruct the model's history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between an ML-BOM and a model card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A model card is a human-readable summary of a model's intended use, performance, and limitations, written for people. An ML-BOM is a machine-readable inventory built for tooling, automation, and audit. They overlap — CycloneDX embeds a modelCard object inside its ML-BOM format — but an ML-BOM adds dependency graphs, license data, hashes, and signatures that a standalone model card does not carry."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/what-is-ml-bom/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What Is an ML-BOM?",
+          "item": "https://www.securegrc.io/what-is-ml-bom/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="wrap article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>What Is an ML-BOM?</span>
+  </nav>
+  <article>
+      <header class="page-hero">
+        <p class="kicker">Guide · ML-BOM</p>
+        <h1>What Is an ML-BOM? Machine Learning Bill of Materials Explained</h1>
+        <p class="subtitle">The canonical guide to ML-BOMs: what they contain, the CycloneDX and SPDX standards behind them, and how they become verifiable audit evidence.</p>
+      </header>
+
+      <p class="lead">A <strong>machine learning bill of materials (ML-BOM)</strong> is a structured, machine-readable inventory of every component that goes into an AI model: the model's identity and version, its architecture family, the datasets it was trained and evaluated on, its software dependencies, licenses, evaluation results, and the cryptographic signatures that prove none of it has been altered. Just as a software bill of materials (SBOM) lists the packages inside an application, an ML-BOM documents the full supply chain of a machine learning system — so security teams, auditors, and regulators can see exactly what a model is made of without needing access to the model itself.</p>
+
+      <p>The term <strong>AI-BOM</strong> is often used interchangeably with ML-BOM. Both describe the same artifact class: a transparency document for AI systems, standardized primarily through CycloneDX (which added ML-BOM support in version 1.5) and the SPDX AI profile. This guide covers what an ML-BOM contains, how the two standards compare, how ML-BOMs differ from SBOMs, and how they are generated and signed in practice.</p>
+
+      <h2>Why do ML-BOMs exist?</h2>
+      <p>ML-BOMs emerged because three pressures converged on AI teams at roughly the same time: supply chain risk, regulation, and management-system standards.</p>
+
+      <h3>AI supply chain risk</h3>
+      <p>Modern models are rarely built from scratch. They are fine-tuned from pretrained checkpoints, trained on third-party or scraped datasets, and assembled from open-source frameworks and libraries. Every one of those inputs is an attack surface. <strong>MITRE ATLAS</strong>, the adversarial-threat knowledge base for AI systems, catalogs techniques that target exactly this supply chain — poisoned training data, backdoored pretrained models, and compromised ML dependencies. Without an inventory of what went into a model, you cannot answer the most basic incident-response question: <em>are we affected?</em> When a dataset is found to be poisoned or a model repository is compromised, an ML-BOM lets you query your entire model estate for exposure in minutes rather than weeks. (For how ATLAS threat categories map to management controls, see our <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 to MITRE ATLAS crosswalk</a>.)</p>
+
+      <h3>EU AI Act transparency obligations</h3>
+      <p>The <strong>EU AI Act</strong> entered into force in August 2024, with obligations phasing in over the following years. Providers of high-risk AI systems must maintain technical documentation describing how the system was developed, what data it was trained on, and how it performs — and keep that documentation current across the system's lifecycle. The Act does not name a file format, but a machine-readable, versioned ML-BOM is the most defensible way to demonstrate that this documentation exists, is complete, and has not been edited after the fact.</p>
+
+      <h3>ISO/IEC 42001 documentation duties</h3>
+      <p><strong>ISO/IEC 42001:2023</strong>, published in December 2023, is the first certifiable management system standard for AI. Its Annex A controls cover themes such as AI system documentation, data provenance and quality, impact assessment, and supplier management. Auditors assessing an AI management system need evidence that the organization actually knows what its models are made of. An ML-BOM is that evidence in its most concrete form. Our <a href="/iso-42001-explained/">ISO/IEC 42001 explainer</a> walks through the standard's structure in detail.</p>
+
+      <h2>What does an ML-BOM contain?</h2>
+      <p>A complete ML-BOM records seven categories of information. The exact field names differ between CycloneDX and SPDX, but the substance is the same:</p>
+
+      <table>
+        <thead>
+          <tr><th>Category</th><th>What it records</th><th>Why auditors care</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Model identity</td><td>Name, version, unique identifier (bom-ref / SPDX ID), hashes of the model artifact</td><td>Ties every claim in the document to one specific, verifiable model build</td></tr>
+          <tr><td>Architecture family</td><td>Model type and task — e.g. transformer, gradient-boosted trees, binary classification</td><td>Determines applicable threat classes and evaluation expectations</td></tr>
+          <tr><td>Training-data lineage</td><td>Dataset names, versions, sources, classifications, and sensitivity metadata — not the data itself</td><td>Answers provenance questions under the EU AI Act and ISO 42001 without exposing the data</td></tr>
+          <tr><td>Dependencies</td><td>Frameworks, libraries, base models, and their versions</td><td>Enables vulnerability and supply chain exposure queries across the model estate</td></tr>
+          <tr><td>Licenses</td><td>License identifiers for models, datasets, and dependencies</td><td>Surfaces restrictions on commercial use, redistribution, and derivative models</td></tr>
+          <tr><td>Evaluation results</td><td>Performance metrics, test slices, robustness and bias evaluations</td><td>Documents that claimed performance was actually measured, and on what</td></tr>
+          <tr><td>Signatures</td><td>Cryptographic signatures and timestamps over the document</td><td>Makes the ML-BOM tamper-evident — the difference between a claim and evidence</td></tr>
+        </tbody>
+      </table>
+
+      <p>A crucial point: an ML-BOM contains <strong>metadata about</strong> these components, not the components themselves. Model weights, training records, and source code never need to appear in the document. That is what makes ML-BOMs shareable with auditors, customers, and regulators without leaking intellectual property — and it is the principle behind <a href="/blog/metadata-only-compliance/">metadata-only compliance</a> architectures.</p>
+
+      <h2>CycloneDX vs SPDX: which ML-BOM standard should you use?</h2>
+      <p>Two open standards dominate the space. <strong>CycloneDX</strong>, an OWASP flagship project, added first-class ML-BOM support in version 1.5 (2023) with a <code>machine-learning-model</code> component type, a <code>data</code> component type for datasets, and an embedded model card structure. <strong>SPDX</strong>, a Linux Foundation project and ISO-published SBOM standard, introduced an AI profile and a dataset profile in SPDX 3.0 (2024).</p>
+
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>CycloneDX ML-BOM (v1.5+)</th><th>SPDX AI Profile (3.0)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Steward</td><td>OWASP</td><td>Linux Foundation</td></tr>
+          <tr><td>ML support since</td><td>v1.5 (2023)</td><td>SPDX 3.0 (2024)</td></tr>
+          <tr><td>Model representation</td><td><code>machine-learning-model</code> component with embedded <code>modelCard</code></td><td>AI package element with dedicated AI profile fields</td></tr>
+          <tr><td>Dataset representation</td><td><code>data</code> component type with classification and sensitivity fields</td><td>Dataset profile elements linked to the AI package</td></tr>
+          <tr><td>Primary heritage</td><td>Security and supply chain tooling</td><td>License and IP compliance</td></tr>
+          <tr><td>Evaluation metrics</td><td class="yes">Yes — quantitative analysis in the model card</td><td class="warn">Partial — captured via profile properties</td></tr>
+          <tr><td>Typical consumers</td><td>Security teams, vulnerability tooling, GRC platforms</td><td>Legal, OSPO, and license-compliance tooling</td></tr>
+          <tr><td>Serialization</td><td>JSON, XML, Protocol Buffers</td><td>JSON-LD</td></tr>
+        </tbody>
+      </table>
+
+      <p>The pragmatic answer for most organizations is <strong>both</strong>. The two formats are complementary — CycloneDX is stronger for security-driven workflows, SPDX for license governance — and because both are generated from the same underlying metadata, tooling can emit the two in parallel. SecureGRC's ML-BOM generation aligns with both CycloneDX and SPDX for exactly this reason.</p>
+
+      <h2>What does a real CycloneDX ML-BOM look like?</h2>
+      <p>Below is a realistic, minimal CycloneDX 1.5 ML-BOM for a fraud-detection classifier. It records the model, its training dataset (as metadata only), and one library dependency with its license:</p>
+
+      <pre><code>{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-07-17T09:00:00Z",
+    "component": {
+      "type": "machine-learning-model",
+      "name": "fraud-detection-classifier",
+      "version": "2.4.1"
+    }
+  },
+  "components": [
+    {
+      "type": "machine-learning-model",
+      "bom-ref": "model-fraud-detection-2.4.1",
+      "name": "fraud-detection-classifier",
+      "version": "2.4.1",
+      "modelCard": {
+        "modelParameters": {
+          "task": "binary-classification",
+          "architectureFamily": "gradient-boosted-trees",
+          "datasets": [
+            { "ref": "dataset-transactions-2025q4" }
+          ]
+        },
+        "quantitativeAnalysis": {
+          "performanceMetrics": [
+            { "type": "AUC-ROC", "value": "0.94", "slice": "holdout-test" }
+          ]
+        }
+      }
+    },
+    {
+      "type": "data",
+      "bom-ref": "dataset-transactions-2025q4",
+      "name": "transactions-2025q4",
+      "data": [
+        {
+          "type": "dataset",
+          "classification": "internal",
+          "sensitiveData": ["pseudonymized transaction records"]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xgboost",
+      "version": "2.0.3",
+      "licenses": [
+        { "license": { "id": "Apache-2.0" } }
+      ]
+    }
+  ]
+}</code></pre>
+
+      <p>Notice what is <em>absent</em>: no weights, no training rows, no feature code. The dataset entry describes classification and sensitivity, and the model entry describes architecture and measured performance. Everything a reviewer needs; nothing an attacker or competitor could exploit.</p>
+
+      <h2>How is an ML-BOM different from an SBOM?</h2>
+      <p>An ML-BOM extends the SBOM idea, but the two documents answer different questions and change at different rhythms. An SBOM asks "what packages are in this build?"; an ML-BOM asks "what model is this, what shaped its behavior, and can you prove it?"</p>
+
+      <table>
+        <thead>
+          <tr><th>Aspect</th><th>SBOM</th><th>ML-BOM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Subject</td><td>A software application or container</td><td>A machine learning model or AI system</td></tr>
+          <tr><td>Core components</td><td>Packages, libraries, container layers</td><td>Models, datasets, pipelines — plus their software dependencies</td></tr>
+          <tr><td>Data lineage</td><td class="no">Not applicable</td><td class="yes">Central — dataset versions, sources, sensitivity</td></tr>
+          <tr><td>Behavioral evidence</td><td class="no">None — behavior is fully code-defined</td><td class="yes">Evaluation metrics, test slices, bias and robustness results</td></tr>
+          <tr><td>Change trigger</td><td>New build or dependency bump</td><td>Retraining, fine-tuning, new data version, drift remediation</td></tr>
+          <tr><td>Dominant risks</td><td>Known CVEs, license conflicts</td><td>Data poisoning, model backdoors, adversarial manipulation (per MITRE ATLAS)</td></tr>
+          <tr><td>Key standards</td><td>CycloneDX, SPDX</td><td>CycloneDX v1.5+ ML-BOM, SPDX 3.0 AI profile</td></tr>
+        </tbody>
+      </table>
+
+      <p>The practical consequence of the "change trigger" row is easy to underestimate. Software rebuilds when engineers ship; models retrain on schedules, on drift alerts, and on new data drops. An ML-BOM maintained by hand is therefore stale almost immediately — which leads directly to the generation question.</p>
+
+      <h2>How are ML-BOMs generated?</h2>
+      <p>There are two approaches, and the gap between them is where most AI transparency programs fail.</p>
+
+      <h3>Manual assembly</h3>
+      <p>Teams document models in spreadsheets, wikis, or hand-written model cards, then transcribe the results into CycloneDX or SPDX. This works for a demo and fails in production: fields go stale after the first retrain, human transcription introduces errors, and nothing links the document back to the actual model artifact. A manually assembled ML-BOM is a statement of intent, not evidence.</p>
+
+      <h3>Automated extraction</h3>
+      <p>The sustainable approach is to extract metadata programmatically — from training pipelines, model registries, experiment trackers, and dependency manifests — and generate the ML-BOM as a build artifact, versioned and regenerated on every model change. Automation keeps the document synchronized with reality and makes every field traceable to a source.</p>
+      <p>This is the approach SecureGRC takes, with one architectural constraint that matters for IP-sensitive teams: the platform is <strong>metadata-only</strong>. Model weights, training data, and proprietary code never enter SecureGRC; the analysis pipeline operates exclusively on extracted metadata, as described in our <a href="/blog/metadata-only-compliance/">metadata-only compliance deep dive</a>. That metadata then flows through the <a href="/glossary/tcce/">TCCE engine</a> — threat assessment, control mapping, compliance evaluation, and evidence linking as a sequential, independently auditable pipeline — so the generated ML-BOM arrives already connected to MITRE ATLAS threat profiles and ISO/IEC 42001 control gaps, and browsable in a dedicated ML-BOM Explorer. SecureGRC is a purpose-built, early-stage platform in early access — a deliberate contrast to retrofitting AI inventories onto broad GRC suites, as our <a href="/vs/onetrust/">SecureGRC vs OneTrust comparison</a> discusses.</p>
+
+      <div class="callout">
+        <p class="label">Key principle</p>
+        <p>An ML-BOM should be generated <em>from</em> the system of record, never typed <em>into</em> one. If a human can edit a field without the underlying model changing, the document is an inventory. If every field is extracted and signed, it is evidence.</p>
+      </div>
+
+      <h2>Why sign an ML-BOM with post-quantum signatures?</h2>
+      <p>An unsigned ML-BOM is a claim; a signed one is audit evidence. A cryptographic signature over the document proves two things: <strong>integrity</strong> (no field was altered after generation) and <strong>origin</strong> (it was produced by the stated system at the stated time). For regulators and auditors, that distinction is the difference between "trust our spreadsheet" and independently verifiable proof.</p>
+      <p>The quantum dimension comes from timescales. Compliance evidence for AI systems must remain verifiable for years — through audits, certifications, incidents, and litigation. Classical signature schemes based on RSA and elliptic curves are exactly what a future cryptographically relevant quantum computer would break, meaning evidence signed today with classical algorithms could become repudiable within its own retention window. NIST addressed this by standardizing post-quantum algorithms, including <strong>FIPS 204 (ML-DSA, derived from CRYSTALS-Dilithium)</strong>, finalized in August 2024.</p>
+      <p>SecureGRC applies this end to end: every generated artifact — ML-BOMs included — is signed with ML-DSA, hashed with SHA-3, and anchored in a Merkle tree, forming a cryptographically verified audit trail. Verification requires only public keys, so an auditor or regulator can independently confirm that an ML-BOM is authentic and unmodified without any access to SecureGRC's systems — or yours. The full rationale is covered in our <a href="/quantum-safe-compliance/">quantum-safe compliance guide</a>.</p>
+
+      <div class="callout quantum">
+        <p class="label">Quantum-safe by default</p>
+        <p>A signed, Merkle-anchored ML-BOM is tamper-evident in both directions: no one can alter a historical document without breaking the tree, and no one can deny having produced it. With post-quantum signatures, that property is designed to survive the arrival of quantum computing.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <p>Quick answers to the ML-BOM questions we hear most. More general questions live on the <a href="/faq/">SecureGRC FAQ</a>.</p>
+
+      <details class="faq-item">
+        <summary>Is an ML-BOM the same as an AI-BOM?</summary>
+        <div class="faq-body"><p>The terms are used interchangeably in practice. AI-BOM is sometimes used as the broader umbrella covering any AI system, while ML-BOM refers specifically to machine learning models and their training pipelines. Both describe the same idea: a structured inventory of an AI system's components, data lineage, dependencies, and licenses. CycloneDX and SPDX, the two main standards, support both usages.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does the EU AI Act require an ML-BOM?</summary>
+        <div class="faq-body"><p>Not by name. The EU AI Act, which entered into force in August 2024 with staged obligations, requires providers of high-risk AI systems to maintain detailed technical documentation covering the system's development, training data, and performance. An ML-BOM is one of the most practical ways to produce and maintain that documentation in a machine-readable, verifiable form, but the regulation does not mandate a specific format.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can I generate an ML-BOM without sharing my model weights?</summary>
+        <div class="faq-body"><p>Yes. An ML-BOM describes a model's components and lineage — it does not include weights, training data, or source code. Metadata-only platforms such as SecureGRC generate ML-BOMs entirely from extracted metadata, so proprietary IP never leaves your environment. The resulting document contains identifiers, hashes, license references, and evaluation summaries rather than the assets themselves.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Should I use CycloneDX or SPDX for my ML-BOM?</summary>
+        <div class="faq-body"><p>CycloneDX has supported ML-BOMs since version 1.5 through its machine-learning-model component type and embedded model card object, and is generally the more mature option for security-focused workflows. SPDX 3.0 added an AI profile and remains strongest for license compliance. Many organizations emit both from the same metadata, since the formats are complementary rather than competing.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How often should an ML-BOM be updated?</summary>
+        <div class="faq-body"><p>Every time the model changes: retraining, fine-tuning, a new dataset version, a dependency upgrade, or a change in deployment configuration. Because models change more often than traditional software, automated generation from pipeline metadata is the only approach that keeps an ML-BOM accurate over time. Each version should be signed and timestamped so auditors can reconstruct the model's history.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is the difference between an ML-BOM and a model card?</summary>
+        <div class="faq-body"><p>A model card is a human-readable summary of a model's intended use, performance, and limitations, written for people. An ML-BOM is a machine-readable inventory built for tooling, automation, and audit. They overlap — CycloneDX embeds a modelCard object inside its ML-BOM format — but an ML-BOM adds dependency graphs, license data, hashes, and signatures that a standalone model card does not carry.</p></div>
+      </details>
+
+      <aside class="cta">
+        <h2>See Endpoint Discovery</h2>
+        <p>Launch the scanner to inventory quantum-vulnerable cryptography on public endpoints, then plan the move to post-quantum standards.</p>
+        <div class="actions">
+          <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
+          <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+    </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/blog/">Blog</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

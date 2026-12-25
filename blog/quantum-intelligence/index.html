@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Intelligence: post-quantum migration without another scanner</title>
+<meta name="description" content="Why post-quantum migration matters now: harvest now, decrypt later; NIST FIPS 203, 204 and 205; the NCSC milestones; the G7 Cyber Expert Group statement. What SecureGRC Quantum Intelligence does, in early access.">
+<meta property="og:title" content="Quantum Intelligence: post-quantum migration without another scanner">
+<meta property="og:description" content="Why post-quantum migration matters now, and what SecureGRC Quantum Intelligence does. Early access, offered first as a fixed-scope PQC readiness assessment.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/blog/quantum-intelligence/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.securegrc.io/blog/quantum-intelligence/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.securegrc.io/blog/quantum-intelligence/#article",
+      "headline": "Quantum Intelligence: post-quantum migration without another scanner",
+      "description": "Why post-quantum migration matters now: harvest now, decrypt later; NIST FIPS 203, 204 and 205; the NCSC milestones; the G7 Cyber Expert Group statement. What SecureGRC Quantum Intelligence does, in early access.",
+      "url": "https://www.securegrc.io/blog/quantum-intelligence/",
+      "mainEntityOfPage": "https://www.securegrc.io/blog/quantum-intelligence/",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.securegrc.io/blog/quantum-intelligence/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Quantum Intelligence another cryptographic scanner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Quantum Intelligence does not scan networks, endpoints or source code, and it does not replace the discovery tools you already run. It ingests open CycloneDX CBOM inventories, including inventories those tools export, and it is vendor-neutral."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is offered today?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quantum Intelligence is in early access. It is offered first as a fixed-scope PQC readiness assessment, delivered through the platform. The assessment calculates explainable quantum risk, prioritises migration and keeps auditable evidence. Wider in-platform workflow, beyond that assessment, is in development."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NIST, the NCSC or the G7 endorse SecureGRC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This post cites their public documents as context for why post-quantum migration is being planned now. SecureGRC is not a NIST, NCSC or G7 partner, and none of those bodies has certified or endorsed the product."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Quantum Intelligence replace SecureGRC's GRC and AI governance product?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The original SecureGRC platform covers GRC, risk intelligence, evidence, compliance and AI governance, including ISO/IEC 42001, AI risk and the Threat-Control Correlation Engine. It stands on its own. Quantum Intelligence is a second product line and also stands on its own. Both use one shared intelligence layer: metadata, a deterministic policy engine, evidence provenance and auditability."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/blog/quantum-intelligence/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.securegrc.io/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Quantum Intelligence",
+          "item": "https://www.securegrc.io/blog/quantum-intelligence/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="wrap article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>Quantum Intelligence</span>
+  </nav>
+  <article>
+      <header class="page-hero">
+        <p class="kicker">Announcement · 3 December 2026</p>
+        <h1>Quantum Intelligence: post-quantum migration without another scanner</h1>
+        <p class="subtitle">Why harvest now, decrypt later is a present problem, what NIST, the NCSC and the G7 have actually published, and what SecureGRC Quantum Intelligence does. It is in early access. It is not a scanner.</p>
+      </header>
+
+      <p class="lead"><strong>Quantum Intelligence</strong> is a second SecureGRC product line. It governs cryptographic inventory, post-quantum risk and migration. The original SecureGRC platform, GRC and AI governance, stays a product in its own right. The two share one intelligence layer. This post is the announcement. It also says what we are not claiming.</p>
+
+      <h2>What stays the same</h2>
+      <p>SecureGRC, the original product, covers GRC, risk intelligence, evidence, compliance and AI governance. Inside that product, AI Security covers ISO/IEC 42001, AI risk, and TCCE (the Threat-Control Correlation Engine). You can use it without Quantum Intelligence. It is in early access. The <a href="/blog/metadata-only-compliance/">metadata-only compliance</a> essay still describes how that product works: model weights and training data do not enter the platform.</p>
+      <p>Quantum Intelligence does not replace that product, and it does not depend on it. A team that only needs post-quantum migration governance can start with Quantum Intelligence. A team that only needs AI governance can ignore it.</p>
+      <p>Both products use the same intelligence layer:</p>
+      <ul>
+        <li><strong>Metadata.</strong> Decisions run on descriptions and inventories, not on model weights or private keys.</li>
+        <li><strong>A deterministic policy engine.</strong> The same inputs and the same rules produce the same result, and a finding points back to the rule that fired.</li>
+        <li><strong>Evidence provenance.</strong> Records are hashed, signed and anchored.</li>
+        <li><strong>Auditability.</strong> An auditor can follow a conclusion to the metadata and the rule behind it.</li>
+      </ul>
+      <p>Signing audit evidence with ML-DSA, so the record stays verifiable, is part of that shared layer. It is explained on the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page. Quantum Intelligence is a different job: the cryptographic estate, and the migration off quantum-vulnerable public-key cryptography. Do not read one as the other.</p>
+
+      <h2>Why post-quantum cryptography matters now</h2>
+      <p>A cryptographically relevant quantum computer, one large enough to run Shor's algorithm against today's public-key cryptography, does not have a known arrival date. That uncertainty is not a reason to wait, because of an attack that does not need the computer to exist yet.</p>
+      <p><strong>Harvest now, decrypt later</strong> (also called store now, decrypt later) is straightforward. Someone records encrypted traffic or stored ciphertext today, while it is still protected by RSA or elliptic-curve key establishment. They keep it. When a quantum computer can break that cryptography, they decrypt what they stored. Data with a long confidentiality life, health records, identity documents, financial data, trade secrets, is already inside that window if it is protected only by quantum-vulnerable public-key cryptography.</p>
+      <p>There is a related problem for integrity, which is the subject of the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> guide. Signatures made with RSA or ECDSA do not age out one record at a time. Once those algorithms can be forged, a historical signature stops being proof. Harvest now, decrypt later is about confidentiality. Forgery later is about whether an old signature still means anything. Migration planning has to deal with both, and they are not the same control.</p>
+      <p>The practical point is Mosca's inequality, used as a planning test rather than a prediction: if the time you need the data to stay confidential, plus the time the migration will take, is longer than the time until a cryptographically relevant quantum computer, you are already late. Nobody can fill in the last number with confidence. The first two numbers, for a lot of enterprises, are already long.</p>
+
+      <h2>What NIST finalised in August 2024</h2>
+      <p>On 13 August 2024, NIST announced that it had finalised the first three post-quantum cryptography standards from its standardisation project. The Federal Register notice, published on 14 August 2024, states that FIPS 203, FIPS 204 and FIPS 205 are effective on 14 August 2024. NIST described them as ready for immediate use, and encouraged system administrators to start integrating them because a full migration takes time.</p>
+      <p>The three standards do different jobs:</p>
+      <table>
+        <thead>
+          <tr><th>Standard</th><th>Algorithm</th><th>Derived from</th><th>Job</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FIPS 203</td><td>ML-KEM</td><td>CRYSTALS-Kyber</td><td>Key encapsulation: establishing a shared secret</td></tr>
+          <tr><td>FIPS 204</td><td>ML-DSA</td><td>CRYSTALS-Dilithium</td><td>Digital signatures, the primary general-purpose scheme</td></tr>
+          <tr><td>FIPS 205</td><td>SLH-DSA</td><td>SPHINCS+</td><td>Digital signatures, a stateless hash-based alternative</td></tr>
+        </tbody>
+      </table>
+      <p>Sources: <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST's 13 August 2024 announcement</a>, and the <a href="https://www.federalregister.gov/documents/2024/08/14/2024-17956/announcing-issuance-of-federal-information-processing-standards-fips-fips-203-module-lattice-based">Federal Register notice of 14 August 2024</a>. A further signature standard, based on Falcon, was not in this set.</p>
+      <p>Citing those standards is not a claim that NIST has evaluated, certified or endorsed SecureGRC. It has not. SecureGRC is not a NIST partner. The original platform signs its own evidence artifacts with ML-DSA, as specified in FIPS 204. That is our implementation choice for evidence integrity. It is not a NIST approval of the product.</p>
+
+      <h2>The NCSC migration milestones</h2>
+      <p>On 20 March 2025 the UK National Cyber Security Centre published <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">Timelines for migration to post-quantum cryptography</a>. The dates are indicative timelines for UK industry, government and regulators. The guidance is aimed in particular at technical decision-makers in large organisations, operators of critical national infrastructure (including industrial control systems), and companies with bespoke IT. The NCSC notes that a small set of rarely used technologies may be harder to migrate by 2035, and that organisations should still work towards the dates.</p>
+      <p>The key milestones, in the NCSC's own terms, are:</p>
+      <table>
+        <thead>
+          <tr><th>By</th><th>What the NCSC asks for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2028</td><td>Define migration goals. Carry out a full discovery exercise, to see which services and infrastructure that depend on cryptography need to be upgraded to PQC. Build an initial plan for migration.</td></tr>
+          <tr><td>2031</td><td>Carry out the early, highest-priority PQC migration activities. Refine the plan so there is a thorough roadmap for completing migration. The guidance also describes completing highest-priority migration for the most critical assets, and readying infrastructure for a PQC future.</td></tr>
+          <tr><td>2035</td><td>Complete migration to PQC of all systems, services and products.</td></tr>
+        </tbody>
+      </table>
+      <p>These are NCSC planning dates. They are not a SecureGRC deadline, and they are not a certification. The NCSC has not reviewed or endorsed Quantum Intelligence. For many organisations the 2028 work is discovery and a plan, not a finished migration. That is why an inventory, and a way to explain risk from that inventory, matters before anyone starts swapping algorithms at random.</p>
+
+      <h2>The G7 Cyber Expert Group statement of September 2024</h2>
+      <p>On 25 September 2024 the G7 Cyber Expert Group released its statement on planning for the opportunities and risks of quantum computing. The group advises G7 finance ministers and central bank governors. It is chaired by the U.S. Department of the Treasury and the Bank of England. The <a href="https://home.treasury.gov/news/press-releases/jy2609">Treasury press release of that day</a> and the <a href="https://home.treasury.gov/system/files/136/G7-CYBER-EXPERT-GROUP-STATEMENT-PLANNING-OPPORTUNITIES-RISKS-QUANTUM-COMPUTING.pdf">statement itself</a> (dated September 2024) are the sources for what follows.</p>
+      <p>The statement is about the financial system. It describes harvest now, decrypt later in plain terms: threat actors may intercept confidential data now, intending to decrypt it once quantum computers are capable. It notes that the exact timeline is uncertain, that such capabilities could emerge within a decade, and that the lead time for quantum-resilient technology is long enough that planning has to start before the computers arrive. It also notes that NIST had released an initial set of quantum-resilient standards the previous month, and that organisations need the agility to adopt new standards as they appear, including where they depend on vendors to implement them.</p>
+      <p>The Treasury release summarises the steps the group encourages financial authorities and institutions to begin:</p>
+      <ol>
+        <li>Develop a better understanding of the issue, the risks, and strategies for mitigating those risks.</li>
+        <li>Assess quantum computing risks in their areas of responsibility.</li>
+        <li>Develop a plan for mitigating quantum computing risks.</li>
+      </ol>
+      <p>That is a public-sector and financial-sector planning statement. It does not procure a product, and it does not mention SecureGRC. We are not a G7 partner, and we do not claim the statement as an endorsement.</p>
+
+      <div class="callout quantum">
+        <p class="label">What these documents have in common</p>
+        <p>NIST published the algorithms. The NCSC published a migration timetable, starting with discovery and a plan. The G7 Cyber Expert Group told the financial system to understand the risk, assess it, and plan. None of them is a vendor shortlist.</p>
+      </div>
+
+      <h2>What Quantum Intelligence does</h2>
+      <p>Quantum Intelligence is in early access. It is offered first as a <strong>fixed-scope PQC readiness assessment</strong>, delivered through the platform. Wider in-platform workflow, beyond that assessment, is in development.</p>
+      <p>The assessment is vendor-neutral, and it is not another scanner.</p>
+      <ul>
+        <li>It does not scan networks, endpoints or source repositories, and it does not replace the discovery tools you already run.</li>
+        <li>It ingests open <a href="https://cyclonedx.org/">CycloneDX</a> CBOM inventories, including a CBOM those tools export. A CBOM is a cryptography bill of materials: an inventory of cryptographic assets, not a copy of your keys.</li>
+        <li>It calculates explainable quantum risk from that inventory. A finding names the inventory item and the rule that produced it. The policy engine is deterministic: the same inventory and the same rules produce the same result.</li>
+        <li>It prioritises migration, so the highest-priority items are visible first. You can hold that order next to the NCSC milestones. The milestones remain the NCSC's, not ours.</li>
+        <li>It keeps auditable evidence on the shared intelligence layer, so the assessment can be checked later. It does not collect private keys or plaintext.</li>
+      </ul>
+      <p>If you do not yet have a CBOM, the assessment does not invent one by scanning you. Discovery remains your existing tools, or the discovery work the NCSC describes as part of the plan to 2028. Quantum Intelligence starts once there is an inventory to govern.</p>
+
+      <h2>What we are not saying</h2>
+      <ul>
+        <li>We do not have, and we do not imply, a NIST, NCSC or G7 endorsement, partnership or certification.</li>
+        <li>We do not claim customers, revenue or completed migrations.</li>
+        <li>We do not claim that a cryptographically relevant quantum computer exists today, or that we know the year it will.</li>
+        <li>The original platform's ML-DSA signatures are evidence integrity. They are not a migration of your estate to ML-KEM or ML-DSA.</li>
+        <li>Quantum Intelligence is not generally available. The current offer is the fixed-scope assessment. The rest is in development.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>Is Quantum Intelligence another cryptographic scanner?</summary>
+        <div class="faq-body"><p>No. It does not scan networks, endpoints or source code, and it does not replace the discovery tools you already run. It ingests open CycloneDX CBOM inventories, including inventories those tools export, and it is vendor-neutral.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is offered today?</summary>
+        <div class="faq-body"><p>Quantum Intelligence is in early access. It is offered first as a fixed-scope PQC readiness assessment, delivered through the platform. The assessment calculates explainable quantum risk, prioritises migration and keeps auditable evidence. Wider in-platform workflow, beyond that assessment, is in development.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does NIST, the NCSC or the G7 endorse SecureGRC?</summary>
+        <div class="faq-body"><p>No. This post cites their public documents as context for why post-quantum migration is being planned now. SecureGRC is not a NIST, NCSC or G7 partner, and none of those bodies has certified or endorsed the product.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does Quantum Intelligence replace the GRC and AI governance product?</summary>
+        <div class="faq-body"><p>No. The original SecureGRC platform covers GRC, risk intelligence, evidence, compliance and AI governance, including ISO/IEC 42001, AI risk and the Threat-Control Correlation Engine. It stands on its own. Quantum Intelligence is a second product line and also stands on its own. Both use one shared intelligence layer: metadata, a deterministic policy engine, evidence provenance and auditability. Evidence signing is described on the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page.</p></div>
+      </details>
+
+      <aside class="cta">
+        <h2>See Endpoint Discovery</h2>
+        <p>Launch the scanner to inventory quantum-vulnerable cryptography on public endpoints, then plan the move to post-quantum standards.</p>
+        <div class="actions">
+          <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
+          <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+    </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/blog/">Blog</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
