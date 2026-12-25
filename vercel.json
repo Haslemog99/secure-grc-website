@@ -14,8 +14,6 @@
       "destination": "https://www.securegrc.io/$1",
       "permanent": true
     },
-    { "source": "/(quantum-safe-compliance|blog/quantum-intelligence)(/?)", "destination": "/#timelines", "permanent": true },
-    { "source": "/(blog|glossary|vs|iso-42001-explained|iso-42001-vs-mitre-atlas|what-is-ml-bom)(/.*)?", "destination": "/", "permanent": true },
     { "source": "/app", "destination": "/", "permanent": false },
     { "source": "/app/", "destination": "/", "permanent": false },
     { "source": "/login", "destination": "/", "permanent": false },

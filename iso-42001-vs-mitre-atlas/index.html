@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MITRE ATLAS to ISO 42001 Mapping: AI Threat Crosswalk</title>
+<meta name="description" content="Crosswalk mapping MITRE ATLAS tactics to ISO/IEC 42001 control themes, with a worked model-poisoning example and how to automate threat-to-control mapping.">
+<meta property="og:title" content="MITRE ATLAS to ISO 42001 Mapping: AI Threat Crosswalk">
+<meta property="og:description" content="Crosswalk mapping MITRE ATLAS tactics to ISO/IEC 42001 control themes, with a worked model-poisoning example and how to automate threat-to-control mapping.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/iso-42001-vs-mitre-atlas/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.securegrc.io/iso-42001-vs-mitre-atlas/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.securegrc.io/iso-42001-vs-mitre-atlas/#article",
+      "headline": "ISO 42001 & MITRE ATLAS: Mapping AI Threats to Controls",
+      "description": "A practical crosswalk mapping MITRE ATLAS adversarial tactics to ISO/IEC 42001 control themes, with a worked model-poisoning example and guidance on automating AI threat-to-control mapping.",
+      "url": "https://www.securegrc.io/iso-42001-vs-mitre-atlas/",
+      "mainEntityOfPage": "https://www.securegrc.io/iso-42001-vs-mitre-atlas/",
+      "datePublished": "2026-07-17",
+      "dateModified": "2026-10-24",
+      "author": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.securegrc.io/iso-42001-vs-mitre-atlas/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is MITRE ATLAS a compliance framework?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. MITRE ATLAS is a knowledge base of adversarial tactics and techniques against AI systems, modeled after MITRE ATT&CK. It describes how AI systems are attacked, not how organizations must govern them. It carries no certification, audit, or legal obligation. Its value in compliance work is as a threat model that gives risk-driven meaning to the controls a standard like ISO/IEC 42001 requires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ISO/IEC 42001 require the use of MITRE ATLAS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. ISO/IEC 42001 requires organizations to assess AI risks and treat them with appropriate controls, but it does not mandate any particular threat catalog. MITRE ATLAS is simply the most established public knowledge base of AI-specific adversarial threats, which makes it a natural evidence source for the risk assessment an ISO/IEC 42001 management system must perform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between MITRE ATLAS and MITRE ATT&CK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MITRE ATT&CK catalogs adversary behavior against traditional enterprise IT — networks, endpoints, cloud. MITRE ATLAS applies the same tactic-and-technique structure to AI systems specifically, covering attacks such as prompt injection, model poisoning, model extraction, and adversarial evasion that have no direct equivalent in ATT&CK. ATLAS reuses familiar tactic names like Reconnaissance and Exfiltration while adding AI-specific ones such as ML Model Access and ML Attack Staging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an ATLAS-to-ISO-42001 crosswalk help with EU AI Act compliance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Indirectly, yes. The EU AI Act, in force since August 2024 with staged obligations, expects providers of high-risk AI systems to manage risks, ensure robustness, and maintain technical documentation. A crosswalk that ties concrete ATLAS threats to ISO/IEC 42001 control themes produces exactly the kind of risk-driven, evidence-backed documentation those obligations favor, and ISO/IEC 42001 is widely viewed as a strong organizational foundation for AI Act readiness."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should a threat-to-control mapping be updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whenever either side changes. MITRE ATLAS is a living knowledge base that adds techniques as new attack classes emerge, and your AI inventory changes every time a model, dataset, or dependency is added or retrained. In practice that means the mapping should be re-run per release rather than per annual audit, which is only realistic when it is automated rather than maintained by hand in a spreadsheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SecureGRC need access to model weights to map threats to controls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SecureGRC's analysis is metadata-only: model weights, training data, and proprietary IP never enter the platform. Threat profiling, control mapping, and gap analysis run on extracted metadata — architecture descriptors, dataset provenance, dependency and deployment context — captured in an ML-BOM. Every resulting artifact is signed with ML-DSA (NIST FIPS 204), so third parties can verify evidence using public keys alone."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/iso-42001-vs-mitre-atlas/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ISO 42001 ↔ MITRE ATLAS",
+          "item": "https://www.securegrc.io/iso-42001-vs-mitre-atlas/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="wrap article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>ISO 42001 ↔ MITRE ATLAS</span>
+  </nav>
+  <article>
+      <header class="page-hero">
+        <p class="kicker">Resource · Crosswalk</p>
+        <h1>ISO 42001 &amp; MITRE ATLAS: Mapping AI Threats to Controls</h1>
+        <p class="subtitle">A practical crosswalk between the adversarial threat landscape for AI and the AI management system standard — the mapping resource that connects "how AI gets attacked" to "how AI must be governed."</p>
+      </header>
+
+      <p class="lead"><strong>MITRE ATLAS</strong> (Adversarial Threat Landscape for Artificial-Intelligence Systems) is MITRE's open knowledge base of adversary tactics and techniques targeting AI systems — attacks like prompt injection, model poisoning, model extraction, and adversarial evasion. <strong>ISO/IEC 42001:2023</strong> is the international standard for AI management systems, published in December 2023, defining the governance requirements and Annex A controls an organization needs to run AI responsibly. One framework describes threats; the other prescribes controls. This page maps them to each other: ATLAS tactic by ATLAS tactic, matched to the ISO/IEC 42001 control themes that counter it, with a worked example showing how a single threat travels from identification to auditable evidence.</p>
+
+      <h2>What is MITRE ATLAS?</h2>
+      <p>MITRE ATLAS is a curated, continuously updated knowledge base of adversarial tactics, techniques, and real-world case studies for attacks on AI-enabled systems. It is deliberately modeled after MITRE ATT&amp;CK, the de facto reference for enterprise cyber threats, and it reuses ATT&amp;CK's core structure: <strong>tactics</strong> describe the adversary's goal at each stage of an attack (the "why"), and <strong>techniques</strong> describe the concrete methods used to achieve that goal (the "how").</p>
+      <p>What makes ATLAS distinct is its AI-specific coverage. Alongside familiar tactic categories shared with ATT&amp;CK — Reconnaissance, Resource Development, Initial Access, Exfiltration, Impact — ATLAS adds tactics that only make sense for machine learning systems, most notably <strong>ML Model Access</strong> (gaining some level of access to a model, from a public inference API to full weights) and <strong>ML Attack Staging</strong> (preparing AI-specific attacks such as crafting adversarial examples, poisoning datasets, or training proxy models). The techniques cataloged under these tactics include the attack classes security teams now encounter in production:</p>
+      <ul>
+        <li><strong>Prompt injection</strong> — embedding adversarial instructions in inputs so an LLM-backed system executes the attacker's intent instead of the operator's.</li>
+        <li><strong>Model poisoning / data poisoning</strong> — corrupting training data or checkpoints so the trained model carries hidden backdoors or degraded behavior.</li>
+        <li><strong>Model extraction</strong> — systematically querying a model to reconstruct a functional copy of proprietary weights or decision boundaries.</li>
+        <li><strong>Evasion</strong> — crafting inputs that cause a deployed model to misclassify or bypass a safety filter while appearing benign.</li>
+      </ul>
+      <p>Because ATLAS entries are grounded in observed incidents and published research rather than hypotheticals, the knowledge base functions as the closest thing the industry has to a shared, named vocabulary for AI threats — which is exactly what a compliance program needs to anchor its risk assessments.</p>
+
+      <h2>What is ISO/IEC 42001 and what does it cover?</h2>
+      <p>ISO/IEC 42001:2023 is the first certifiable international management system standard for artificial intelligence, published in December 2023. Like ISO/IEC 27001 for information security, it defines requirements for establishing, implementing, maintaining, and continually improving a management system — here, an AI management system (AIMS) — plus an Annex A catalog of controls covering themes such as AI policy and governance, roles and responsibilities, AI system impact assessment, lifecycle management, data governance and provenance, third-party and supplier management, transparency and documentation, and incident response. We cover the standard in depth in our guide to <a href="/iso-42001-explained/">ISO/IEC 42001 explained</a>.</p>
+      <p>Crucially, ISO/IEC 42001 is risk-driven: it requires organizations to identify AI risks and select controls proportionate to them. It does not, however, tell you <em>what the threats are</em>. That is the gap ATLAS fills.</p>
+
+      <h2>Why does a compliance standard need a threat model?</h2>
+      <p>Controls without threats are paperwork. An organization can adopt every control theme in ISO/IEC 42001, write policies for each, and still be defenseless — because a control that isn't aimed at a concrete, named adversary behavior is a filing exercise, not a defense. The reverse failure is just as common: security teams track ATLAS techniques in isolation, with no management system to assign ownership, verify implementation, or produce evidence an auditor can trust.</p>
+      <p>The two frameworks are complementary precisely because they answer different questions:</p>
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>ISO/IEC 42001</th><th>MITRE ATLAS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>What it is</td><td>Certifiable AI management system standard (published Dec 2023)</td><td>Open knowledge base of adversarial AI tactics and techniques</td></tr>
+          <tr><td>Question answered</td><td>"Is our AI governed responsibly?"</td><td>"How will our AI systems be attacked?"</td></tr>
+          <tr><td>Unit of content</td><td>Management requirements and Annex A control themes</td><td>Tactics, techniques, case studies, mitigations</td></tr>
+          <tr><td>Orientation</td><td>Organizational and process-oriented</td><td>Adversarial and technical</td></tr>
+          <tr><td>Certification</td><td class="yes">Yes — auditable and certifiable</td><td class="no">No — reference knowledge base</td></tr>
+          <tr><td>Update cadence</td><td>Formal standards cycle</td><td>Living, continuously updated</td></tr>
+          <tr><td>Modeled after</td><td>ISO management system standards (e.g. ISO/IEC 27001)</td><td>MITRE ATT&amp;CK</td></tr>
+        </tbody>
+      </table>
+      <p>A threat-to-control crosswalk turns "we implemented the controls" into "we implemented these controls <em>because</em> they counter these named adversary behaviors, and here is the evidence." That sentence is what regulators increasingly expect — the EU AI Act, in force since August 2024 with staged obligations, frames provider duties for high-risk systems around exactly this kind of risk-driven, documented justification.</p>
+
+      <h2>How do MITRE ATLAS tactics map to ISO 42001 controls?</h2>
+      <p>The crosswalk below maps ATLAS tactic categories to ISO/IEC 42001 control <em>themes</em>. Two honesty notes before you read it. First, this is a many-to-many mapping: one tactic is typically countered by several control themes, and one control theme counters several tactics — the table shows the strongest pairings, not the only ones. Second, we describe Annex A controls by theme rather than by clause number, because theme-level mapping survives standard revisions and avoids false precision. Neither MITRE nor ISO publishes an official crosswalk; this is an interpretive mapping intended as a working starting point.</p>
+      <table>
+        <thead>
+          <tr><th>ATLAS tactic</th><th>Adversary goal</th><th>ISO/IEC 42001 control theme</th><th>Why it maps</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reconnaissance</td>
+            <td>Research the target's AI systems, publications, model cards, and public endpoints</td>
+            <td>AI system inventory, documentation, and transparency management</td>
+            <td>Controlling what you disclose — and knowing precisely what you have deployed — limits what an adversary can learn from the outside.</td>
+          </tr>
+          <tr>
+            <td>Resource Development</td>
+            <td>Acquire or build attack capabilities: datasets, proxy models, accounts, tooling</td>
+            <td>Supplier and third-party management; provenance of acquired data and models</td>
+            <td>Vetting the components you ingest — pre-trained models, datasets, dependencies — cuts off the attacker resources most likely to reach you: poisoned ones in your own supply chain.</td>
+          </tr>
+          <tr>
+            <td>Initial Access</td>
+            <td>Get a first foothold in the ML pipeline via exposed APIs, compromised dependencies, or stolen credentials</td>
+            <td>Secure AI system lifecycle and development practices</td>
+            <td>Hardening the entry points to training and deployment infrastructure is the direct counter to pipeline compromise.</td>
+          </tr>
+          <tr>
+            <td>ML Model Access</td>
+            <td>Obtain a level of access to the model itself — inference API, artifacts, or full weights</td>
+            <td>Access control and documentation of AI system resources</td>
+            <td>Deciding, recording, and enforcing who and what may query, download, or modify each model bounds the blast radius of every downstream tactic.</td>
+          </tr>
+          <tr>
+            <td>Execution</td>
+            <td>Run adversary-controlled instructions inside the AI system, e.g. prompt injection driving tool use</td>
+            <td>Operational planning, defined operating criteria, and human oversight</td>
+            <td>Constraining what a deployed AI system is permitted to do — and keeping humans in the loop for consequential actions — limits what injected instructions can achieve.</td>
+          </tr>
+          <tr>
+            <td>Persistence</td>
+            <td>Maintain a foothold via backdoored models, poisoned checkpoints, or tampered pipelines</td>
+            <td>AI system lifecycle, change management, and artifact integrity verification</td>
+            <td>Versioned, integrity-verified artifacts make an implanted backdoor detectable at rebuild, retraining, or re-validation time.</td>
+          </tr>
+          <tr>
+            <td>Defense Evasion</td>
+            <td>Avoid detection with inputs crafted to slip past filters, monitors, and classifiers</td>
+            <td>Monitoring, logging, and performance evaluation of AI systems in operation</td>
+            <td>Continuous behavioral monitoring against defined baselines is the control that notices when evasion is succeeding.</td>
+          </tr>
+          <tr>
+            <td>ML Attack Staging</td>
+            <td>Prepare AI-specific attacks: craft adversarial examples, poison datasets, train proxy models against the target</td>
+            <td>AI system impact assessment and risk treatment</td>
+            <td>Impact assessment obliges you to model these staged attacks — and their consequences — before an adversary runs them, so treatments exist in advance.</td>
+          </tr>
+          <tr>
+            <td>Exfiltration</td>
+            <td>Steal model weights, training data, or sensitive information via extraction or inference attacks</td>
+            <td>Data governance, data protection, and intellectual property safeguards</td>
+            <td>Controls over where data and models live, how they are protected, and how access is rate-limited and logged directly counter theft of the assets ATLAS says attackers target.</td>
+          </tr>
+          <tr>
+            <td>Impact</td>
+            <td>Degrade, disrupt, or manipulate the AI system's outputs and the decisions built on them</td>
+            <td>Incident response, impact assessment, and continual improvement</td>
+            <td>When an attack lands, response procedures plus a pre-existing impact assessment determine whether the result is a contained incident or an ungoverned failure.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Read column three as a checklist generator: for each AI system in your inventory, each row asks "which of our implemented controls counters this tactic, and where is the evidence?" Rows with no answer are your genuine gap analysis — a far sharper instrument than a generic control checklist. For how the two frameworks' roles differ at the program level, see also our comparison pages against incumbent GRC suites such as <a href="/vs/onetrust/">SecureGRC vs OneTrust</a>, where breadth-first control libraries meet threat-first AI coverage.</p>
+
+      <h2>Worked example: model poisoning from threat to evidence</h2>
+      <p>Abstract mappings become concrete when you walk a single threat through a full pipeline. Here is model poisoning — an ATLAS-cataloged attack in which an adversary corrupts training data or checkpoints so the resulting model misbehaves on demand — traced through the four stages of SecureGRC's <a href="/glossary/tcce/">TCCE engine</a>: Threat assessment → Control mapping → Compliance evaluation → Evidence linking. Each stage is independently testable and auditable.</p>
+      <h3>Stage 1 — Threat assessment</h3>
+      <p>The system builds a threat profile for the AI system from its metadata: model family, training approach, data sources, and dependencies. A model fine-tuned on externally sourced data matches poisoning-related ATLAS techniques staged under Resource Development and ML Attack Staging. The output is a named, ATLAS-mapped threat: <em>training data poisoning via third-party dataset</em>.</p>
+      <h3>Stage 2 — Control mapping</h3>
+      <p>The named threat is mapped to the ISO/IEC 42001 control themes that counter it — data governance and provenance controls (do we know where every training dataset came from, and is its integrity verified?) and supplier management controls (was the dataset provider assessed?). This is the crosswalk table above, executed programmatically for one threat.</p>
+      <h3>Stage 3 — Compliance evaluation</h3>
+      <p>Each mapped control is evaluated against what the organization has actually implemented. If dataset provenance is recorded and integrity-checked, the control is satisfied; if the fine-tuning dataset has no recorded origin, a gap is raised with the specific threat that makes it dangerous attached. Gap analysis output feeds the overall compliance posture report.</p>
+      <h3>Stage 4 — Evidence linking</h3>
+      <p>Finally, every satisfied control is linked to verifiable evidence: the dataset's provenance entry and hash in the system's <a href="/what-is-ml-bom/">ML-BOM</a> (aligned with CycloneDX, which has supported ML-BOMs since v1.5, and SPDX), the supplier assessment record, the evaluation result itself. Each artifact is hashed with SHA-3, signed with ML-DSA (NIST FIPS 204), and anchored in a Merkle tree, so an auditor can verify the chain with public keys alone — no access to your models or data required.</p>
+      <div class="callout quantum">
+        <p class="label">Why this matters</p>
+        <p>The end state is a sentence an auditor can verify cryptographically: "This system faces ATLAS-mapped poisoning threats; these ISO/IEC 42001 controls counter them; here is signed, timestamped evidence that the controls are real." Threat, control, compliance, and evidence — connected, not siloed.</p>
+      </div>
+
+      <h2>How does automated threat-to-control mapping work in practice?</h2>
+      <p>Manual crosswalks decay. ATLAS is a living knowledge base, models are retrained, datasets are swapped, and dependencies are updated — a spreadsheet mapping maintained by hand is stale within a quarter. Automation changes the economics in three ways.</p>
+      <p><strong>Metadata-only analysis.</strong> Automated mapping does not require access to model internals. SecureGRC's <a href="/blog/metadata-only-compliance/">metadata-only architecture</a> means model weights, training data, and proprietary IP never enter the platform; threat profiling and control mapping run entirely on extracted metadata — architecture descriptors, dataset provenance, dependency and deployment context. That removes the single biggest blocker to adopting a compliance tool: shipping your most sensitive assets to a third party.</p>
+      <p><strong>The ML-BOM as the unit of analysis.</strong> A Machine Learning Bill of Materials gives the mapping engine a standardized, machine-readable inventory of every component in an AI system. Because the ML-BOM regenerates whenever the system changes, the threat profile and control mapping regenerate with it — per release, not per annual audit.</p>
+      <p><strong>Cryptographically verifiable output.</strong> Every mapping result is signed and Merkle-anchored using post-quantum cryptography, so the evidence trail remains verifiable — and resistant to harvest-now-decrypt-later attacks — over the multi-year retention windows compliance demands. Our guide to <a href="/quantum-safe-compliance/">quantum-safe compliance</a> covers why signature longevity matters for audit evidence specifically.</p>
+      <p>SecureGRC is early-stage and purpose-built for exactly this workflow — an MVP in early access, not a decade-old GRC suite retrofitted with an AI module. The trade-off is honest: incumbents offer breadth across every compliance domain; SecureGRC offers a pipeline designed from the first commit around AI threats, AI controls, and cryptographically verifiable AI evidence. More common questions are answered in our <a href="/faq/">FAQ</a>.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>Is MITRE ATLAS a compliance framework?</summary>
+        <div class="faq-body">
+          <p>No. MITRE ATLAS is a knowledge base of adversarial tactics and techniques against AI systems, modeled after MITRE ATT&amp;CK. It describes how AI systems are attacked, not how organizations must govern them. It carries no certification, audit, or legal obligation. Its value in compliance work is as a threat model that gives risk-driven meaning to the controls a standard like ISO/IEC 42001 requires.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does ISO/IEC 42001 require the use of MITRE ATLAS?</summary>
+        <div class="faq-body">
+          <p>No. ISO/IEC 42001 requires organizations to assess AI risks and treat them with appropriate controls, but it does not mandate any particular threat catalog. MITRE ATLAS is simply the most established public knowledge base of AI-specific adversarial threats, which makes it a natural evidence source for the risk assessment an ISO/IEC 42001 management system must perform.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What is the difference between MITRE ATLAS and MITRE ATT&amp;CK?</summary>
+        <div class="faq-body">
+          <p>MITRE ATT&amp;CK catalogs adversary behavior against traditional enterprise IT — networks, endpoints, cloud. MITRE ATLAS applies the same tactic-and-technique structure to AI systems specifically, covering attacks such as prompt injection, model poisoning, model extraction, and adversarial evasion that have no direct equivalent in ATT&amp;CK. ATLAS reuses familiar tactic names like Reconnaissance and Exfiltration while adding AI-specific ones such as ML Model Access and ML Attack Staging.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can an ATLAS-to-ISO-42001 crosswalk help with EU AI Act compliance?</summary>
+        <div class="faq-body">
+          <p>Indirectly, yes. The EU AI Act, in force since August 2024 with staged obligations, expects providers of high-risk AI systems to manage risks, ensure robustness, and maintain technical documentation. A crosswalk that ties concrete ATLAS threats to ISO/IEC 42001 control themes produces exactly the kind of risk-driven, evidence-backed documentation those obligations favor, and ISO/IEC 42001 is widely viewed as a strong organizational foundation for AI Act readiness.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How often should a threat-to-control mapping be updated?</summary>
+        <div class="faq-body">
+          <p>Whenever either side changes. MITRE ATLAS is a living knowledge base that adds techniques as new attack classes emerge, and your AI inventory changes every time a model, dataset, or dependency is added or retrained. In practice that means the mapping should be re-run per release rather than per annual audit, which is only realistic when it is automated rather than maintained by hand in a spreadsheet.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does SecureGRC need access to model weights to map threats to controls?</summary>
+        <div class="faq-body">
+          <p>No. SecureGRC's analysis is metadata-only: model weights, training data, and proprietary IP never enter the platform. Threat profiling, control mapping, and gap analysis run on extracted metadata — architecture descriptors, dataset provenance, dependency and deployment context — captured in an ML-BOM. Every resulting artifact is signed with ML-DSA (NIST FIPS 204), so third parties can verify evidence using public keys alone.</p>
+        </div>
+      </details>
+
+      <aside class="cta">
+        <h2>See Endpoint Discovery</h2>
+        <p>Launch the scanner to inventory quantum-vulnerable cryptography on public endpoints, then plan the move to post-quantum standards.</p>
+        <div class="actions">
+          <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
+          <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+    </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/blog/">Blog</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
