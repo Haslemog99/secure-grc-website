@@ -207,6 +207,8 @@ a { color: var(--link); text-underline-offset: 3px; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .site-footer nav a { padding-block: 6px; color: var(--ink); text-decoration: none; }
 .site-footer nav a:hover { color: var(--link); text-decoration: underline; }
+.footer-guides { margin-top: 20px; }
+.footer-guides-label { padding-block: 6px; color: var(--slate); font-weight: 600; letter-spacing: -.015em; }
 .footer-meta { margin-top: 28px; color: var(--slate); font-size: .875rem; }
 
 @media (max-width: 960px) {
