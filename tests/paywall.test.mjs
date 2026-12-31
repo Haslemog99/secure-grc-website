@@ -367,6 +367,7 @@ test("content load failure returns 503", async () => {
   const harness = resetHarness();
   await harness.store.setNx(`redeem:${sid}`, JSON.stringify({ eid: "entc", accessExp: null }), 1000);
   const signed = signAccessCookie({ sid, eid: "entc" });
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid) } }));
   setContentLoaderForTests(async () => {
     throw new Error("missing");
   });
@@ -407,4 +408,341 @@ test("logs do not include secrets or buyer emails", async () => {
   const joined = lines.join("\n");
   assert.equal(joined.includes("buyer@example.com"), false);
   assert.equal(joined.includes(SECRET), false);
+});
+
+test("purchase confirmation email is sent once and does not block access if it fails", async () => {
+  const { emails } = resetHarness();
+  const sid = "cs_test_confirmxxxxx";
+  const binding = "bindtokenbindtokenbind";
+  const { createHash } = await import("node:crypto");
+  const hash = createHash("sha256").update(binding).digest("hex");
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid, { binding: hash }) } }));
+  const res = await handlePaywallRequest(
+    req(`/api/checkout/success?session_id=${sid}`, { headers: { cookie: `__Host-securegrc_checkout=${binding}` } }),
+  );
+  assert.equal(res.status, 303);
+  assert.equal(emails.length, 1);
+  assert.match(emails[0].text, /Premium post-quantum guides bundle/);
+  assert.match(emails[0].text, /Access for 365 days/);
+  assert.match(emails[0].text, /lose the 14-day cancellation right/);
+  assert.match(emails[0].text, /\/terms/);
+  assert.match(emails[0].text, /\/guides\/restore\//);
+  const again = await handlePaywallRequest(
+    req(`/api/checkout/success?session_id=${sid}`, { headers: { cookie: `__Host-securegrc_checkout=${binding}` } }),
+  );
+  assert.equal(again.status, 303);
+  assert.equal(emails.length, 1);
+
+  const failed = resetHarness();
+  const { setEmailAdapterForTests } = await import("../lib/paywall/email.js");
+  setEmailAdapterForTests(async () => {
+    throw new Error("send_failed");
+  });
+  const sid2 = "cs_test_confirmfailxx";
+  setStripeForTests(fakeStripe({ sessions: { [sid2]: paidSession(sid2, { binding: hash }) } }));
+  const lines = [];
+  const original = console.error;
+  console.error = (...args) => lines.push(args.join(" "));
+  const granted = await handlePaywallRequest(
+    req(`/api/checkout/success?session_id=${sid2}`, { headers: { cookie: `__Host-securegrc_checkout=${binding}` } }),
+  );
+  console.error = original;
+  assert.equal(granted.status, 303);
+  assert.match(granted.headers.get("set-cookie") || "", /__Host-securegrc_guides=/);
+  assert.equal(lines.join("\n").includes("buyer@example.com"), false);
+  assert.ok(failed.store);
+});
+
+test("missing amount_total is rejected at redemption", async () => {
+  resetHarness();
+  const sid = "cs_test_noamountxxxx";
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid, { session: { amount_total: null } }) } }));
+  const res = await handlePaywallRequest(req(`/api/checkout/success?session_id=${sid}`));
+  assert.equal(res.status, 402);
+});
+
+test("price change does not lock out an existing buyer", async () => {
+  const { store } = resetHarness();
+  const sid = "cs_test_pricechangex";
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid) } }));
+  await store.setNx(`redeem:${sid}`, JSON.stringify({ eid: "entp", accessExp: null }), 1000);
+  const signed = signAccessCookie({ sid, eid: "entp" });
+  process.env.STRIPE_PRICE_ID = "price_changed";
+  process.env.PAYWALL_EXPECTED_AMOUNT = "4900";
+  const res = await handlePaywallRequest(
+    req("/guides/premium/what-is-a-cbom/", { headers: { cookie: `__Host-securegrc_guides=${signed.token}` } }),
+  );
+  assert.equal(res.status, 200);
+  assert.equal(await store.get(`revoke:${sid}`), null);
+});
+
+test("refund webhook immediately denies later premium views", async () => {
+  const { store } = resetHarness();
+  const sid = "cs_test_refundviewxx";
+  const stripe = fakeStripe({ sessions: { [sid]: { ...paidSession(sid), payment_intent_id: "pi_refund" } } });
+  setStripeForTests(stripe);
+  await store.setNx(`redeem:${sid}`, JSON.stringify({ eid: "entr", accessExp: null }), 1000);
+  const signed = signAccessCookie({ sid, eid: "entr" });
+  const before = await handlePaywallRequest(
+    req("/guides/premium/what-is-a-cbom/", { headers: { cookie: `__Host-securegrc_guides=${signed.token}` } }),
+  );
+  assert.equal(before.status, 200);
+  const event = {
+    id: "evt_refund_view",
+    livemode: false,
+    type: "charge.refunded",
+    data: { object: { payment_intent: "pi_refund" } },
+  };
+  const hook = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": "valid" }, body: JSON.stringify(event) }),
+  );
+  assert.equal(hook.status, 200);
+  const after = await handlePaywallRequest(
+    req("/guides/premium/what-is-a-cbom/", { headers: { cookie: `__Host-securegrc_guides=${signed.token}` } }),
+  );
+  assert.equal(after.status, 401);
+});
+
+test("duplicate successful webhook stays idempotent", async () => {
+  const { store } = resetHarness();
+  const sid = "cs_test_duphookxxxxx";
+  setStripeForTests(fakeStripe({ sessions: { [sid]: { ...paidSession(sid), payment_intent_id: "pi_dup" } } }));
+  const event = {
+    id: "evt_dup",
+    livemode: false,
+    type: "charge.refunded",
+    data: { object: { payment_intent: "pi_dup" } },
+  };
+  const first = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": "valid" }, body: JSON.stringify(event) }),
+  );
+  const second = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": "valid" }, body: JSON.stringify(event) }),
+  );
+  assert.equal(first.status, 200);
+  assert.equal(second.status, 200);
+  assert.equal(JSON.parse(await second.text()).duplicate, true);
+  assert.ok(await store.get(`revoke:${sid}`));
+});
+
+test("dispute webhook revokes access", async () => {
+  const { store } = resetHarness();
+  const sid = "cs_test_disputhookxx";
+  setStripeForTests(fakeStripe({ sessions: { [sid]: { ...paidSession(sid), payment_intent_id: "pi_dispute" } } }));
+  const event = {
+    id: "evt_dispute",
+    livemode: false,
+    type: "charge.dispute.created",
+    data: { object: { payment_intent: "pi_dispute" } },
+  };
+  const res = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": "valid" }, body: JSON.stringify(event) }),
+  );
+  assert.equal(res.status, 200);
+  assert.ok(await store.get(`revoke:${sid}`));
+});
+
+test("real Stripe constructEvent rejects a raw-body mismatch and a stale timestamp", async () => {
+  resetHarness();
+  const Stripe = (await import("stripe")).default;
+  const stripe = new Stripe("sk_test_dummy");
+  setStripeForTests(stripe);
+  const payload = JSON.stringify({
+    id: "evt_real",
+    object: "event",
+    livemode: false,
+    type: "ping",
+    data: { object: {} },
+  });
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  const header = stripe.webhooks.generateTestHeaderString({ payload, secret });
+  const ok = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": header }, body: payload }),
+  );
+  assert.equal(ok.status, 200);
+  const mismatch = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": header }, body: `${payload} ` }),
+  );
+  assert.equal(mismatch.status, 400);
+  const stale = stripe.webhooks.generateTestHeaderString({
+    payload,
+    secret,
+    timestamp: Math.floor(Date.now() / 1000) - 400,
+  });
+  const staleRes = await handlePaywallRequest(
+    req("/api/webhook", { method: "POST", headers: { "stripe-signature": stale }, body: payload }),
+  );
+  assert.equal(staleRes.status, 400);
+});
+
+test("concurrent magic-link use grants access once", async () => {
+  const { store } = resetHarness();
+  const sid = "cs_test_magicconcxxx";
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid) } }));
+  await store.setNx(`redeem:${sid}`, JSON.stringify({ eid: "entmc", accessExp: null }), 1000);
+  const token = "B".repeat(43);
+  const { createHash } = await import("node:crypto");
+  await store.setNx(`magic:${createHash("sha256").update(token).digest("hex")}`, JSON.stringify({ sid }), 900);
+  const csrf = issueCsrf();
+  const headers = {
+    origin: "https://www.securegrc.io",
+    "content-type": "application/x-www-form-urlencoded",
+    cookie: `__Host-securegrc_csrf=${csrf}`,
+  };
+  const [a, b] = await Promise.all([
+    handlePaywallRequest(req("/api/restore/verify", { method: "POST", headers, body: `csrf=${csrf}&token=${token}` })),
+    handlePaywallRequest(req("/api/restore/verify", { method: "POST", headers, body: `csrf=${csrf}&token=${token}` })),
+  ]);
+  const statuses = [a.status, b.status].sort();
+  assert.deepEqual(statuses, [303, 400]);
+});
+
+test("a new restore email invalidates the previous unused link", async () => {
+  const sid = "cs_test_magicrotatex";
+  const { emails } = resetHarness(fakeStripe({ sessions: { [sid]: paidSession(sid) } }));
+  const csrf = issueCsrf();
+  const headers = {
+    origin: "https://www.securegrc.io",
+    "content-type": "application/x-www-form-urlencoded",
+    cookie: `__Host-securegrc_csrf=${csrf}`,
+  };
+  await handlePaywallRequest(req("/api/restore", { method: "POST", headers, body: `csrf=${csrf}&email=buyer@example.com` }));
+  const firstUrl = emails[0].url;
+  await handlePaywallRequest(req("/api/restore", { method: "POST", headers, body: `csrf=${csrf}&email=buyer@example.com` }));
+  const firstToken = new URL(firstUrl).searchParams.get("token");
+  const verify = await handlePaywallRequest(
+    req("/api/restore/verify", { method: "POST", headers, body: `csrf=${csrf}&token=${firstToken}` }),
+  );
+  assert.equal(verify.status, 400);
+});
+
+test("restore after refund is denied", async () => {
+  const { store } = resetHarness();
+  const sid = "cs_test_restorerefund";
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid, { refunded: true }) } }));
+  await store.setNx(`redeem:${sid}`, JSON.stringify({ eid: "entrr", accessExp: null }), 1000);
+  const token = "C".repeat(43);
+  const { createHash } = await import("node:crypto");
+  await store.setNx(`magic:${createHash("sha256").update(token).digest("hex")}`, JSON.stringify({ sid }), 900);
+  const csrf = issueCsrf();
+  const res = await handlePaywallRequest(
+    req("/api/restore/verify", {
+      method: "POST",
+      headers: {
+        origin: "https://www.securegrc.io",
+        "content-type": "application/x-www-form-urlencoded",
+        cookie: `__Host-securegrc_csrf=${csrf}`,
+      },
+      body: `csrf=${csrf}&token=${token}`,
+    }),
+  );
+  assert.equal(res.status, 400);
+});
+
+test("restore rate limits keep a uniform response", async () => {
+  const sid = "cs_test_restorelimit";
+  const { emails } = resetHarness(fakeStripe({ sessions: { [sid]: paidSession(sid) } }));
+  const csrf = issueCsrf();
+  const headers = {
+    origin: "https://www.securegrc.io",
+    "content-type": "application/x-www-form-urlencoded",
+    cookie: `__Host-securegrc_csrf=${csrf}`,
+  };
+  let last;
+  for (let i = 0; i < 4; i += 1) {
+    last = await handlePaywallRequest(
+      req("/api/restore", { method: "POST", headers, body: `csrf=${csrf}&email=buyer@example.com` }),
+    );
+    assert.equal(last.status, 200);
+  }
+  assert.equal(emails.length, 3);
+  for (let i = 0; i < 11; i += 1) {
+    last = await handlePaywallRequest(
+      req("/api/restore", {
+        method: "POST",
+        headers: { ...headers, "x-forwarded-for": "203.0.113.9" },
+        body: `csrf=${csrf}&email=other@example.com`,
+      }),
+    );
+  }
+  assert.equal(last.status, 200);
+  assert.match(await last.text(), /If that email has a purchase/);
+});
+
+test("preview checkout and restore links use the preview origin", async () => {
+  const sid = "cs_test_previewlinkx";
+  const stripe = fakeStripe({ sessions: { [sid]: paidSession(sid) } });
+  const { emails } = resetHarness(stripe);
+  process.env.VERCEL_ENV = "preview";
+  process.env.VERCEL_URL = "securegrcwebsite-preview.vercel.app";
+  const csrf = issueCsrf();
+  const checkout = await handlePaywallRequest(
+    req("/api/checkout", {
+      method: "POST",
+      headers: {
+        origin: "https://securegrcwebsite-preview.vercel.app",
+        "content-type": "application/x-www-form-urlencoded",
+        cookie: `__Host-securegrc_csrf=${csrf}`,
+      },
+      body: `csrf=${csrf}&consent=yes&guide=what-is-a-cbom`,
+    }),
+  );
+  assert.equal(checkout.status, 303);
+  assert.match(stripe.lastCreate.success_url, /^https:\/\/securegrcwebsite-preview\.vercel\.app\//);
+  assert.match(stripe.lastCreate.cancel_url, /^https:\/\/securegrcwebsite-preview\.vercel\.app\//);
+  await handlePaywallRequest(
+    req("/api/restore", {
+      method: "POST",
+      headers: {
+        origin: "https://securegrcwebsite-preview.vercel.app",
+        "content-type": "application/x-www-form-urlencoded",
+        cookie: `__Host-securegrc_csrf=${csrf}`,
+      },
+      body: `csrf=${csrf}&email=buyer@example.com`,
+    }),
+  );
+  assert.match(emails[0].url, /^https:\/\/securegrcwebsite-preview\.vercel\.app\/api\/restore\/verify/);
+});
+
+test("live placeholder content blocks checkout and the offer flag", async () => {
+  resetHarness();
+  process.env.PAYWALL_STRIPE_LIVEMODE = "true";
+  setContentLoaderForTests(async () => "PREMIUM_EDITION_PLACEHOLDER");
+  const csrf = issueCsrf();
+  const checkout = await handlePaywallRequest(
+    req("/api/checkout", {
+      method: "POST",
+      headers: {
+        origin: "https://www.securegrc.io",
+        "content-type": "application/x-www-form-urlencoded",
+        cookie: `__Host-securegrc_csrf=${csrf}`,
+      },
+      body: `csrf=${csrf}&consent=yes&guide=what-is-a-cbom`,
+    }),
+  );
+  assert.equal(checkout.status, 503);
+  const offer = await handlePaywallRequest(req("/api/offer"));
+  assert.equal(JSON.parse(await offer.text()).salesEnabled, false);
+});
+
+test("Buy form is present and enabled when sales are on", async () => {
+  const { applyBuyState } = await import("../scripts/apply-buy-state.mjs");
+  const source = await readFile(new URL("../what-is-a-cbom/index.html", import.meta.url), "utf8");
+  const enabled = applyBuyState(source, true);
+  assert.match(enabled, /<form method="post" action="\/api\/checkout" class="paywall-form" data-buy>/);
+  assert.equal(enabled.includes('data-buy hidden'), false);
+  assert.match(enabled, /<button class="btn" type="submit">Buy the four-guide bundle<\/button>/);
+  assert.equal(enabled.includes('type="submit" disabled'), false);
+  const disabled = applyBuyState(source, false);
+  assert.match(disabled, /Coming soon/);
+  assert.match(disabled, /<button class="btn" type="submit" disabled>Buy the four-guide bundle<\/button>/);
+});
+
+test("CSP allows Stripe Checkout form posts and gated responses stay no-store", async () => {
+  const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  const csp = vercel.headers[0].headers.find((header) => header.key === "Content-Security-Policy").value;
+  assert.match(csp, /form-action 'self' https:\/\/checkout\.stripe\.com/);
+  resetHarness();
+  const res = await handlePaywallRequest(req("/guides/premium/what-is-a-cbom/"));
+  assert.match(res.headers.get("cache-control"), /private, no-store/);
 });

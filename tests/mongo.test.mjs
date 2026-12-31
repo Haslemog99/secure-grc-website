@@ -43,3 +43,17 @@ test("getdel rejects an expired magic link", async () => {
   await new Promise((resolve) => setTimeout(resolve, 1100));
   assert.equal(await store.getdel("magic:expired"), null);
 });
+
+test("webhook complete and release require the claim token", async () => {
+  const store = getStore();
+  await store.ping();
+  const claim = await store.claimEvent("evt_token", 60);
+  assert.equal(claim.status, "claimed");
+  assert.equal(await store.completeEvent("evt_token", "wrong-token"), false);
+  await store.releaseEvent("evt_token", "wrong-token");
+  const busy = await store.claimEvent("evt_token", 60);
+  assert.equal(busy.status, "busy");
+  assert.equal(await store.completeEvent("evt_token", claim.token), true);
+  const done = await store.claimEvent("evt_token", 60);
+  assert.equal(done.status, "done");
+});

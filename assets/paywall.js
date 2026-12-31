@@ -21,14 +21,16 @@
       document.querySelectorAll("[data-access]").forEach(function (node) {
         node.textContent = data.accessLabel || "";
       });
-      if (!data.salesEnabled) {
-        document.querySelectorAll("[data-buy]").forEach(function (node) {
-          node.hidden = true;
+      var salesOn = Boolean(data.salesEnabled);
+      document.querySelectorAll("[data-buy]").forEach(function (node) {
+        node.hidden = !salesOn;
+        node.querySelectorAll("button, input[name='consent']").forEach(function (control) {
+          control.disabled = !salesOn;
         });
-        document.querySelectorAll("[data-coming-soon]").forEach(function (node) {
-          node.hidden = false;
-        });
-      }
+      });
+      document.querySelectorAll("[data-coming-soon]").forEach(function (node) {
+        node.hidden = salesOn;
+      });
     })
     .catch(function () {});
 })();

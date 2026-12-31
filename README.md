@@ -15,7 +15,7 @@ Premium editions are gated at `/guides/premium/<slug>/`.
 
 `private/premium/<slug>.html` currently holds placeholders only. Do not commit real premium content while this repository is public. `PAYWALL_CONTENT_SOURCE=bundled` is refused unless `PAYWALL_REPO_PRIVATE_CONFIRMED=true`. The alternative is `blob`.
 
-Sales stay off until `PAYWALL_SALES_ENABLED=true`. Turning sales on with live Stripe mode is refused while the placeholder marker remains.
+Sales stay off until `PAYWALL_SALES_ENABLED=true`. The free-guide Buy form is rendered at build time from that flag, and the page does not need JavaScript to show it. Turning sales on with live Stripe mode is refused while the placeholder marker remains.
 
 ## Local checks
 

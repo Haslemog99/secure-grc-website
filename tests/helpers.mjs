@@ -118,9 +118,12 @@ export function fakeStripe(overrides = {}) {
 export function resetHarness(stripe = fakeStripe()) {
   applyEnv();
   const store = createMemoryStore();
+  const emails = [];
   setStoreForTests(store);
   setContentLoaderForTests(async () => `<html><body>${BODY}</body></html>`);
   setStripeForTests(stripe);
-  setEmailAdapterForTests(async () => {});
-  return { store, stripe };
+  setEmailAdapterForTests(async (payload) => {
+    emails.push(payload);
+  });
+  return { store, stripe, emails };
 }

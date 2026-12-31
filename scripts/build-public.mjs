@@ -1,5 +1,6 @@
-import { cp, mkdir, rm, readdir, stat } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { applyBuyState, salesEnabledAtBuild } from "./apply-buy-state.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DIST = path.join(ROOT, "dist");
@@ -39,6 +40,20 @@ async function copyPublic(from, to) {
 
 await rm(DIST, { recursive: true, force: true });
 await copyPublic(ROOT, DIST);
+
+const salesOn = salesEnabledAtBuild();
+const guides = [
+  "ncsc-pqc-migration-timeline",
+  "what-is-a-cbom",
+  "cryptographic-inventory-guide",
+  "pqc-supplier-questions",
+];
+for (const slug of guides) {
+  const file = path.join(DIST, slug, "index.html");
+  const html = await readFile(file, "utf8");
+  await writeFile(file, applyBuyState(html, salesOn));
+}
+
 const marker = await stat(DIST);
 if (!marker.isDirectory()) throw new Error("dist missing");
 console.log("Wrote public static output to dist/");
