@@ -139,6 +139,7 @@
 }
 </script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/paywall.js" defer></script>
 </head>
 <body>
 
@@ -315,6 +316,21 @@
           <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
           <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
         </div>
+      </aside>
+
+  
+      <aside class="callout paywall-upsell" id="paywall-upsell">
+        <p class="label">Premium edition</p>
+        <h2>Premium edition</h2>
+        <p>An expanded paid edition of this guide is sold as a four-guide bundle for <span data-price>£29</span>. <span data-access>Access for 365 days.</span></p>
+        <p data-coming-soon>Coming soon</p>
+        <form method="post" action="/api/checkout" class="paywall-form" data-buy>
+          <input type="hidden" name="csrf" value="">
+          <input type="hidden" name="guide" value="cryptographic-inventory-guide">
+          <label><input type="checkbox" name="consent" value="yes" required disabled> I agree to immediate access to the premium guides and acknowledge that I lose the 14-day cancellation right once that access is supplied.</label>
+          <button class="btn" type="submit" disabled>Buy the four-guide bundle</button>
+        </form>
+        <p><a href="/guides/restore/">Restore access</a> · <a href="/terms">Terms</a></p>
       </aside>
 
   </article>

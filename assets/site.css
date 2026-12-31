@@ -200,6 +200,10 @@ a { color: var(--link); text-underline-offset: 3px; }
 .article .cta { margin-top: 48px; padding: 28px; border-radius: 20px; background: linear-gradient(130deg, #f1f5ff 32%, #dbe7ff 80%, #d7f4ff); }
 .article .cta h2 { margin: 0 0 10px; }
 .article .cta p { margin-bottom: 18px; }
+.paywall-form { display: grid; gap: 12px; max-width: 28rem; margin: 20px 0; }
+.paywall-form label { color: var(--navy); font-weight: 600; }
+.paywall-form input[type="email"] { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; }
+.paywall-price { margin: 16px 0; }
 
 /* Footer */
 .site-footer { padding-block: 44px; border-top: 1px solid var(--line); font-size: .94rem; }
