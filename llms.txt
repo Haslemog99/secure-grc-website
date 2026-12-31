@@ -1,0 +1,36 @@
+# SecureGRC
+
+> SecureGRC is a UK company building post-quantum cryptography readiness tools. It has two product lines, both in early access: SecureGRC for GRC and AI governance, and Quantum Intelligence for CBOM, post-quantum risk and migration governance.
+
+Base URL: https://www.securegrc.io/
+
+SecureGRC Ltd is based in London. The public site describes Endpoint Discovery, an outside-in view of cryptography on public endpoints, and publishes practical guides on post-quantum migration. NCSC, NIST and other public bodies do not endorse SecureGRC. The site does not claim customers, certifications or partnerships.
+
+## Product and company
+
+- [Home](https://www.securegrc.io/): Post-quantum readiness and endpoint discovery overview.
+- [FAQ](https://www.securegrc.io/faq/): How Endpoint Discovery works, what it connects to, and the limits of an outside-in view.
+- [Security](https://www.securegrc.io/security/): How the website and Endpoint Discovery handle data, and what SecureGRC does not claim.
+- [Quantum Intelligence](https://www.securegrc.io/blog/quantum-intelligence/): Second product line for CBOM, post-quantum risk and migration governance, in early access.
+- [Blog](https://www.securegrc.io/blog/): Longer writing on compliance evidence and Quantum Intelligence.
+
+## Post-quantum guides
+
+- [NCSC PQC migration timeline](https://www.securegrc.io/ncsc-pqc-migration-timeline/): UK milestones for 2028, 2031 and 2035, plus December 2026 NCSC statements and NIST’s US federal schedule.
+- [What is a CBOM?](https://www.securegrc.io/what-is-a-cbom/): Cryptography Bill of Materials in CycloneDX, and how it relates to SBOM and ML-BOM.
+- [Cryptographic inventory guide](https://www.securegrc.io/cryptographic-inventory-guide/): How to start discovery across public endpoints, internal systems and suppliers.
+- [PQC supplier questions](https://www.securegrc.io/pqc-supplier-questions/): Questions to ask suppliers and cloud providers about roadmaps, hybrid TLS, CBOM and contracts.
+- [Quantum-safe compliance](https://www.securegrc.io/quantum-safe-compliance/): Why long-lived compliance evidence needs post-quantum signatures.
+
+## AI governance guides
+
+- [What is an ML-BOM?](https://www.securegrc.io/what-is-ml-bom/): Machine learning bill of materials, CycloneDX and SPDX.
+- [ISO 42001 explained](https://www.securegrc.io/iso-42001-explained/): The AI management system standard.
+- [ISO 42001 vs MITRE ATLAS](https://www.securegrc.io/iso-42001-vs-mitre-atlas/): Mapping AI threats to ISO 42001 control themes.
+- [Glossary](https://www.securegrc.io/glossary/): Short definitions of ML-BOM, TCCE, ISO 42001 and related terms.
+
+## Optional
+
+- [Privacy](https://www.securegrc.io/privacy): Personal data, retention and UK rights.
+- [Terms](https://www.securegrc.io/terms): Terms for the website and Endpoint Discovery.
+- [Fuller site summary](https://www.securegrc.io/llms-full.txt): Expanded notes for agents that want more context.

@@ -1,0 +1,57 @@
+# SecureGRC
+
+> SecureGRC is a UK company building post-quantum cryptography readiness tools. It has two product lines, both in early access: SecureGRC for GRC and AI governance, and Quantum Intelligence for CBOM, post-quantum risk and migration governance.
+
+Base URL: https://www.securegrc.io/
+
+This file expands the short summary in /llms.txt. It describes public pages only. It does not describe internal implementation, customers or unpublished product behaviour.
+
+## What SecureGRC is
+
+SecureGRC Ltd is a London company. The public site is a marketing and guidance site for post-quantum readiness.
+
+There are two product lines, both in early access:
+
+- SecureGRC covers GRC and AI governance, including work such as ML-BOMs and independently verifiable evidence.
+- Quantum Intelligence covers CBOM, post-quantum risk and migration governance. Public copy describes it as working from open CycloneDX CBOM inventories rather than as a replacement for existing discovery tools.
+
+Endpoint Discovery, linked from the site, is an outside-in view of cryptography on public endpoints. An outside-in view is a starting point. It does not describe internal PKI, HSMs or supplier-operated systems.
+
+SecureGRC does not currently claim third-party security certification. NCSC, NIST and the G7 do not endorse SecureGRC.
+
+## UK and US planning context used on this site
+
+The NCSC migration timeline asks organisations to define goals, carry out discovery and build an initial plan by 2028; complete early, highest-priority migration and refine the roadmap by 2031; and complete migration by 2035. NCSC statements on 2 December 2026 and 30 December 2026 put particular focus on completing the highest-priority actions by 1 January 2031.
+
+NIST’s 30 December 2026 algorithm-transition schedule is US federal guidance, not a UK legal requirement. It deprecates P-256 and Ed25519 now, disallows them for new use after 31 December 2027 except for legacy use, deprecates RSA and P-384 or larger curves after 31 December 2028, and plans to disallow quantum-vulnerable public-key algorithms generally after 31 December 2032. The target algorithms named by the NCSC are ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).
+
+## Key pages
+
+- [Home](https://www.securegrc.io/): Overview of post-quantum readiness and Endpoint Discovery.
+- [FAQ](https://www.securegrc.io/faq/): Product questions on discovery, imports, offline use and limits.
+- [Security](https://www.securegrc.io/security/): Data handling, website loading, and claims SecureGRC does not make.
+- [Privacy](https://www.securegrc.io/privacy): Personal data collected, purposes, retention and UK rights.
+- [Terms](https://www.securegrc.io/terms): Terms for using the website and Endpoint Discovery.
+- [Quantum Intelligence](https://www.securegrc.io/blog/quantum-intelligence/): Early-access product line for CBOM and migration governance.
+- [NCSC PQC migration timeline](https://www.securegrc.io/ncsc-pqc-migration-timeline/): Explanation of the NCSC dates and how they differ from NIST’s US schedule.
+- [What is a CBOM?](https://www.securegrc.io/what-is-a-cbom/): CycloneDX CBOM, cryptographic-asset types, and the relationship to SBOM and ML-BOM.
+- [Cryptographic inventory guide](https://www.securegrc.io/cryptographic-inventory-guide/): Scope, outside-in checks, internal systems, suppliers, prioritisation and CBOM recording.
+- [PQC supplier questions](https://www.securegrc.io/pqc-supplier-questions/): Roadmaps, hybrid TLS such as X25519MLKEM768, CBOM, crypto-agility, HSMs and contracts.
+- [Quantum-safe compliance](https://www.securegrc.io/quantum-safe-compliance/): Harvest-now-decrypt-later risk and post-quantum signatures for long-lived evidence.
+- [What is an ML-BOM?](https://www.securegrc.io/what-is-ml-bom/): Machine learning bill of materials.
+- [ISO 42001 explained](https://www.securegrc.io/iso-42001-explained/): AI management system standard.
+- [ISO 42001 vs MITRE ATLAS](https://www.securegrc.io/iso-42001-vs-mitre-atlas/): Threat-to-control crosswalk.
+- [Glossary](https://www.securegrc.io/glossary/): Short definitions used across the site.
+- [Blog](https://www.securegrc.io/blog/): Index of longer articles.
+
+## Primary sources cited in the PQC guides
+
+- https://www.ncsc.gov.uk/guidance/pqc-migration-timelines
+- https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration
+- https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+- https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data
+- https://csrc.nist.gov/projects/crypto-transitions
+- https://csrc.nist.gov/projects/crypto-transitions/timelines
+- https://www.nist.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography
+- https://cyclonedx.org/capabilities/cbom/
+- https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-quantum-computing

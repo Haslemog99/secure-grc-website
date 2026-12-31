@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is a CBOM? Cryptography Bill of Materials</title>
+<meta name="description" content="What a Cryptography Bill of Materials is in CycloneDX, why it matters for PQC migration, and how it relates to SBOM and ML-BOM.">
+<meta property="og:title" content="What Is a CBOM? Cryptography Bill of Materials">
+<meta property="og:description" content="What a Cryptography Bill of Materials is in CycloneDX, why it matters for PQC migration, and how it relates to SBOM and ML-BOM.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/what-is-a-cbom/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is a CBOM? Cryptography Bill of Materials">
+<meta name="twitter:description" content="What a Cryptography Bill of Materials is in CycloneDX, why it matters for PQC migration, and how it relates to SBOM and ML-BOM.">
+<meta name="twitter:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
+<meta name="twitter:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<link rel="canonical" href="https://www.securegrc.io/what-is-a-cbom/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.securegrc.io/what-is-a-cbom/#article",
+      "headline": "What is a CBOM? Cryptography Bill of Materials explained",
+      "description": "What a Cryptography Bill of Materials is in CycloneDX, why it matters for PQC migration, and how it relates to SBOM and ML-BOM.",
+      "url": "https://www.securegrc.io/what-is-a-cbom/",
+      "mainEntityOfPage": "https://www.securegrc.io/what-is-a-cbom/",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.securegrc.io/what-is-a-cbom/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "When did CycloneDX add CBOM support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CycloneDX v1.6, announced on 9 April 2024, introduced Cryptographic Bill of Materials support. The Authoritative Guide to CBOM states that support for CBOM is included in CycloneDX v1.6 and higher. The current CycloneDX specification version is 1.7."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which cryptographic assets can a CycloneDX CBOM describe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CycloneDX uses the cryptographic-asset component type. The schema’s asset types are algorithm, certificate, protocol and related-crypto-material. Keys, tokens and secrets are described as related cryptographic material. The CBOM capability page also refers to algorithms, keys and certificates, and to relationships with software components."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a CBOM the same as an SBOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An SBOM inventories software components. A CBOM inventories cryptographic assets and their dependencies. CycloneDX can hold both in the same standard, and a CBOM can be embedded in an existing BOM or kept as a separate document linked to an SBOM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a CBOM complete the NCSC 2028 discovery milestone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A CBOM can hold part of the discovery record. The NCSC’s 2028 milestone also asks organisations to define migration goals and build an initial plan, including supplier dependencies, investment needs and long-lived hardware roots of trust. An inventory is necessary for that work. It is not the whole of it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a CBOM relate to an ML-BOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An ML-BOM describes a machine-learning system’s components and lineage. A CBOM describes cryptographic assets. A model inventory does not show which TLS configuration, certificates or signing keys protect the systems that serve or store the model. Organisations that need both views keep both inventories."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/what-is-a-cbom/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What is a CBOM?",
+          "item": "https://www.securegrc.io/what-is-a-cbom/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="wrap article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>What is a CBOM?</span>
+  </nav>
+  <article>
+      <header class="page-hero">
+        <p class="kicker">Guide · CBOM</p>
+        <h1>What is a CBOM? Cryptography Bill of Materials explained</h1>
+        <p class="subtitle">How CycloneDX records cryptographic assets, why that inventory matters for post-quantum migration, and how a CBOM relates to an SBOM and an ML-BOM.</p>
+      </header>
+
+      <p class="lead">A <strong>Cryptography Bill of Materials (CBOM)</strong> is a structured inventory of cryptographic assets and their dependencies. In CycloneDX, CBOM support has been included since version 1.6. Cryptographic assets are modelled with the <code>cryptographic-asset</code> component type, covering algorithms, certificates, protocols and related cryptographic material such as keys. The point of the document is to make cryptography visible enough to assess, including deprecated algorithms, expired certificates and dependencies that will need to change during a post-quantum migration.</p>
+
+      <p>This guide explains what CycloneDX records, why a CBOM is useful for post-quantum migration, and how it sits beside an SBOM and an ML-BOM. Practical inventory steps are in the <a href="/cryptographic-inventory-guide/">cryptographic inventory guide</a>. UK planning dates are in the <a href="/ncsc-pqc-migration-timeline/">NCSC PQC migration timeline</a>.</p>
+
+      <p>Last reviewed: 31 December 2026.</p>
+
+      <h2>Why does cryptography need its own bill of materials?</h2>
+      <p>The CycloneDX Authoritative Guide to CBOM describes a CBOM as an object model for cryptographic assets and their dependencies. Support for CBOM is included in CycloneDX v1.6 and higher. CycloneDX announced v1.6 on 9 April 2024. The second edition of the CBOM guide, dated 21 October 2025, was updated for CycloneDX v1.7, which the specification overview lists as the current version.</p>
+      <p>The guide’s starting point is practical. Discovering, managing and reporting on cryptographic assets is necessary as the first step towards quantum-safe systems. Cryptography is typically buried deep within the components used to build systems. A CBOM reuses supply-chain inventory concepts so those assets can be described in a structured, machine-readable form.</p>
+      <p>CycloneDX’s CBOM capability page says CycloneDX can represent algorithms, keys and certificates, and their relationships to software components. That lets organisations assess implementations and address weaknesses such as deprecated algorithms or expired certificates. A CBOM is an inventory format. Later decisions, including which systems to change first, can then be based on a record of what is in use.</p>
+
+      <h2>What does CycloneDX record in a CBOM?</h2>
+      <p>CycloneDX v1.6 introduced the component type <code>cryptographic-asset</code>. The JSON schema describes that type as a cryptographic asset including algorithms, protocols, certificates, keys, tokens and secrets. A cryptographic asset can carry <code>cryptoProperties</code>, and when that object is present its required field is <code>assetType</code>.</p>
+      <p>The schema defines four asset types:</p>
+      <table>
+        <thead>
+          <tr><th>Asset type</th><th>What it describes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>algorithm</code></td><td>A mathematical function commonly used for encryption, authentication and digital signatures.</td></tr>
+          <tr><td><code>certificate</code></td><td>An electronic document used to provide identity or validate a public key.</td></tr>
+          <tr><td><code>protocol</code></td><td>A set of rules that govern behaviour and communication.</td></tr>
+          <tr><td><code>related-crypto-material</code></td><td>Other cryptographic assets related to algorithms, certificates and protocols, such as keys and tokens.</td></tr>
+        </tbody>
+      </table>
+      <p>Keys are therefore recorded as related cryptographic material, not as a fifth top-level asset type. The Authoritative Guide to CBOM likewise describes cryptographic assets as occurring in several forms: algorithms and protocols, which are often implemented in libraries or hardcoded in software, and certificates and related material such as keys, tokens, secrets or passwords.</p>
+      <p>The schema captures the variant that matters. Knowing that a system uses AES is less useful than knowing the instantiation, such as AES-128-GCM, because the security level and the primitive are defined by the variant.</p>
+      <p>CycloneDX also records dependencies. The CBOM guide distinguishes <code>provides</code> and <code>uses</code> dependencies: a library may implement an algorithm, while an application uses that algorithm from the library. In the schema these are recorded with the <code>provides</code> and <code>dependsOn</code> fields. CBOM data can sit inside an existing CycloneDX BOM or be externalised into a dedicated CBOM, including a BOM-Link from an SBOM.</p>
+
+      <div class="callout">
+        <p class="label">What a CBOM is for</p>
+        <p>A CBOM records cryptographic assets and how components depend on them. It does not replace the systems that issue certificates, store keys or terminate TLS. Those systems remain the places where change is made. The CBOM is the record that makes the change plannable.</p>
+      </div>
+
+      <h2>Why does a CBOM matter for post-quantum migration?</h2>
+      <p>The NCSC’s migration guidance says any technical system migration needs to start with a clear understanding of the current estate, including key services, data lifetime, and how data is protected in transit and at rest. A CBOM is one way to keep that understanding in a standard format. CycloneDX’s v1.6 announcement said CBOM simplifies discovery, management and reporting of cryptographic assets and lays groundwork for quantum-safe migration.</p>
+      <p>The UK timeline makes the inventory work time-bound: discovery and an initial plan by 2028, highest-priority migration by 2031, and completion by 2035. A CBOM does not meet those milestones on its own. It keeps the discovery record current while the plan is executed.</p>
+      <p>NIST’s 30 December 2026 algorithm-transition pages add a second reason to record algorithm variants, not just product names. NIST currently deprecates elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, and says those curves are disallowed after 31 December 2027 except for legacy use. RSA and P-384 or larger curves are deprecated after 31 December 2028, and quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 December 2032. Those dates are US federal guidance. A CBOM that records the actual curve, key size and protocol lets a UK organisation see where its estate sits against that schedule and against the NCSC dates.</p>
+      <p>The target algorithms named by the NCSC are ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). A useful CBOM can record both quantum-vulnerable algorithms still in use and any post-quantum or hybrid algorithms already deployed, including TLS 1.3 hybrid key exchange such as X25519MLKEM768.</p>
+
+      <h2>How does a CBOM relate to an SBOM and an ML-BOM?</h2>
+      <p>An SBOM inventories software components, versions and dependencies. A CBOM inventories cryptographic assets and the relationships that show which components provide or use them. CycloneDX treats CBOM as native to the same standard, which is why the CBOM guide describes high compatibility with SBOM tooling.</p>
+      <p>The two documents answer different questions. An SBOM can show that a service includes a TLS library. A CBOM can show which protocol versions, certificates and algorithms that service actually uses. During migration, the SBOM helps locate software that must be updated. The CBOM helps decide whether the cryptography inside that software still meets current guidance.</p>
+      <p>An <a href="/what-is-ml-bom/">ML-BOM</a> is a third inventory, for machine-learning systems. CycloneDX added AI transparency support in version 1.5. An ML-BOM describes model identity, datasets, dependencies and related metadata. If a model-serving endpoint terminates TLS, signs artefacts or stores keys, those cryptographic assets still need a CBOM. SecureGRC’s original product line covers GRC and AI governance, including ML-BOM work. Quantum Intelligence is a separate product line for CBOM, post-quantum risk and migration governance. Both are in early access.</p>
+
+      <table>
+        <thead>
+          <tr><th>Inventory</th><th>Main subject</th><th>Typical question</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SBOM</td><td>Software components and dependencies</td><td>Which packages are in this build?</td></tr>
+          <tr><td>ML-BOM</td><td>Machine-learning models, datasets and related metadata</td><td>What is this model made of?</td></tr>
+          <tr><td>CBOM</td><td>Algorithms, certificates, protocols and related cryptographic material</td><td>Which cryptography is in use, and where?</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What should a first CBOM contain?</h2>
+      <p>A first CBOM does not need to describe every laptop. The NCSC’s discovery guidance says the early stage is not intended to be a formal asset register. A useful first CBOM concentrates on cryptographic assets that protect important services:</p>
+      <ul>
+        <li>public TLS certificates and the signature algorithms on them</li>
+        <li>TLS protocol versions and key-exchange groups on internet-facing services</li>
+        <li>internal PKI roots and the certificates they issue</li>
+        <li>keys held in hardware security modules, where those keys protect important data or authentication</li>
+        <li>VPN, IKE and SSH configurations that still depend on quantum-vulnerable public-key algorithms</li>
+        <li>code-signing and document-signing keys whose signatures must remain trustworthy for years</li>
+      </ul>
+      <p>Each entry should record enough properties to support a later decision: the algorithm or protocol variant, the system that uses it, the data or service it protects, and whether a supplier operates that system. Unknowns should stay marked as unknown. An incomplete CBOM that is honest about gaps is more useful than a complete-looking spreadsheet that cannot be checked.</p>
+      <p>The inventory should be updated when certificates are reissued, libraries are upgraded, suppliers change cryptographic defaults, or a migration activity lands. The joint PRA, FCA and Bank of England effective practices of 19 November 2026 describe keeping a cryptographic inventory current. Those practices are not the regulators’ formal expectations. They still show that inventory work does not end with the first document.</p>
+
+      <h2>How should a CBOM be used after it exists?</h2>
+      <p>Once a CBOM exists, it can support the decisions the NCSC timeline requires. Highest-priority systems can be identified from quantum-vulnerable algorithms, long-lived or sensitive data, and exposure. Supplier dependencies can be listed so procurement conversations are specific. Progress can be measured by counting which assets have moved to the target algorithms.</p>
+      <p>The NCSC advises organisations to seek cryptographic agility: the ability to support alternative algorithm suites and to decide when traditional algorithms can be turned off. A CBOM helps that work because it shows where algorithms are configured, which components provide them, and which services still use them.</p>
+      <p>If a structured starting point would help, SecureGRC offers a fixed-scope NCSC 2028 readiness baseline.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>When did CycloneDX add CBOM support?</summary>
+        <div class="faq-body"><p>CycloneDX v1.6, announced on 9 April 2024, introduced Cryptographic Bill of Materials support. The Authoritative Guide to CBOM states that support for CBOM is included in CycloneDX v1.6 and higher. The current CycloneDX specification version is 1.7.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Which cryptographic assets can a CycloneDX CBOM describe?</summary>
+        <div class="faq-body"><p>CycloneDX uses the cryptographic-asset component type. The schema’s asset types are algorithm, certificate, protocol and related-crypto-material. Keys, tokens and secrets are described as related cryptographic material. The CBOM capability page also refers to algorithms, keys and certificates, and to relationships with software components.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Is a CBOM the same as an SBOM?</summary>
+        <div class="faq-body"><p>No. An SBOM inventories software components. A CBOM inventories cryptographic assets and their dependencies. CycloneDX can hold both in the same standard, and a CBOM can be embedded in an existing BOM or kept as a separate document linked to an SBOM.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Does a CBOM complete the NCSC 2028 discovery milestone?</summary>
+        <div class="faq-body"><p>A CBOM can hold part of the discovery record. The NCSC’s 2028 milestone also asks organisations to define migration goals and build an initial plan, including supplier dependencies, investment needs and long-lived hardware roots of trust. An inventory is necessary for that work. It is not the whole of it.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How does a CBOM relate to an ML-BOM?</summary>
+        <div class="faq-body"><p>An ML-BOM describes a machine-learning system’s components and lineage. A CBOM describes cryptographic assets. A model inventory does not show which TLS configuration, certificates or signing keys protect the systems that serve or store the model. Organisations that need both views keep both inventories.</p></div>
+      </details>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://cyclonedx.org/capabilities/cbom/" target="_blank" rel="noopener">CycloneDX: Cryptography Bill of Materials (CBOM)</a></li>
+        <li><a href="https://cyclonedx.org/news/cyclonedx-v1.6-released/" target="_blank" rel="noopener">CycloneDX v1.6 release announcement, 9 April 2024</a></li>
+        <li><a href="https://cyclonedx.org/docs/1.6/json/" target="_blank" rel="noopener">CycloneDX v1.6 JSON schema reference</a></li>
+        <li><a href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener">CycloneDX specification overview</a></li>
+        <li><a href="https://cyclonedx.org/guides/OWASP_CycloneDX-Authoritative-Guide-to-CBOM-en.pdf" target="_blank" rel="noopener">CycloneDX Authoritative Guide to CBOM</a></li>
+        <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener">NCSC: Timelines for migration to post-quantum cryptography</a></li>
+        <li><a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data" target="_blank" rel="noopener">NCSC: Using TLS to protect data</a></li>
+        <li><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener">NIST: Cryptographic Algorithm Transitions</a></li>
+        <li><a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-quantum-computing" target="_blank" rel="noopener">Bank of England, PRA and FCA: Effective practices relating to quantum computing, 19 November 2026</a></li>
+      </ul>
+
+      <aside class="cta">
+        <h2>See Endpoint Discovery</h2>
+        <p>Launch the scanner to inventory quantum-vulnerable cryptography on public endpoints, then plan the move to post-quantum standards.</p>
+        <div class="actions">
+          <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
+          <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/blog/">Blog</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <nav class="footer-guides" aria-label="Guides">
+      <span class="footer-guides-label">Guides</span>
+      <a href="/quantum-safe-compliance/">Quantum-Safe Compliance</a>
+      <a href="/what-is-ml-bom/">What is ML-BOM?</a>
+      <a href="/iso-42001-explained/">ISO 42001 Explained</a>
+      <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
+      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/vs/">Comparisons</a>
+    </nav>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

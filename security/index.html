@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Security | SecureGRC.io</title>
+<title>SecureGRC Security: data handling and claims</title>
 <meta name="description" content="How Endpoint Discovery handles your data, what this website loads, and what we do not claim.">
-<meta property="og:title" content="Security | SecureGRC.io">
+<meta property="og:title" content="SecureGRC Security: data handling and claims">
 <meta property="og:description" content="How Endpoint Discovery handles your data, what this website loads, and what we do not claim.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecureGRC.io">
@@ -16,6 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SecureGRC Security: data handling and claims">
+<meta name="twitter:description" content="How Endpoint Discovery handles your data, what this website loads, and what we do not claim.">
 <meta name="twitter:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
 <meta name="twitter:image:alt" content="SecureGRC. Quantum risk. In clear view.">
 <link rel="canonical" href="https://www.securegrc.io/security/">
@@ -33,6 +35,61 @@
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.securegrc.io/security/#webpage",
+      "url": "https://www.securegrc.io/security/",
+      "name": "SecureGRC Security: data handling and claims",
+      "description": "How Endpoint Discovery handles your data, what this website loads, and what we do not claim.",
+      "isPartOf": {
+        "@id": "https://www.securegrc.io/#website"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/security/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Security",
+          "item": "https://www.securegrc.io/security/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -88,6 +145,18 @@
         <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
+    <nav class="footer-guides" aria-label="Guides">
+      <span class="footer-guides-label">Guides</span>
+      <a href="/quantum-safe-compliance/">Quantum-Safe Compliance</a>
+      <a href="/what-is-ml-bom/">What is ML-BOM?</a>
+      <a href="/iso-42001-explained/">ISO 42001 Explained</a>
+      <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
+      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/vs/">Comparisons</a>
+    </nav>
     <div class="footer-meta">
       <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
       <span>Outside-in public cryptography snapshot, not a penetration test.</span>
