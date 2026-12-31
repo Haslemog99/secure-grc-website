@@ -782,6 +782,20 @@ test("no rendered public page contains a founder marker", async () => {
     }
   }
   await walk(root);
+  const { spawnSync } = await import("node:child_process");
+  const built = spawnSync(process.execPath, ["scripts/build-public.mjs"], { cwd: root, encoding: "utf8" });
+  assert.equal(built.status, 0, built.stderr);
+  async function walkDist(dir) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) await walkDist(full);
+      else if (/\.(html|txt|xml|js)$/.test(entry.name)) {
+        const text = await readFile(full, "utf8");
+        if (text.includes("FOUNDER TO CONFIRM")) hits.push(path.relative(root, full));
+      }
+    }
+  }
+  await walkDist(path.join(root, "dist"));
   assert.deepEqual(hits, []);
 });
 
@@ -935,6 +949,132 @@ test("restore resends a missing purchase confirmation", async () => {
   assert.equal(res.status, 303);
   assert.equal(emails.some((email) => String(email.subject || "").includes("purchase")), true);
   assert.equal(JSON.parse(await store.get(`confirm:${sid}`)).status, "sent");
+});
+
+test("restore still works after the catalogue price changes", async () => {
+  const sid = "cs_test_restorepriceA";
+  const { store } = resetHarness(fakeStripe({ sessions: { [sid]: paidSession(sid) } }));
+  const binding = "bindtokenbindtokenbind";
+  const { createHash } = await import("node:crypto");
+  const hash = createHash("sha256").update(binding).digest("hex");
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid, { binding: hash }) } }));
+  const bought = await handlePaywallRequest(
+    req(`/api/checkout/success?session_id=${sid}`, { headers: { cookie: `__Host-securegrc_checkout=${binding}` } }),
+  );
+  assert.equal(bought.status, 303);
+  const recorded = JSON.parse(await store.get(`redeem:${sid}`));
+  assert.equal(recorded.priceId, "price_test_guides");
+  process.env.STRIPE_PRICE_ID = "price_new_guides";
+  process.env.PAYWALL_EXPECTED_AMOUNT = "4900";
+  const token = "F".repeat(43);
+  await store.setNx(`magic:${createHash("sha256").update(token).digest("hex")}`, JSON.stringify({ sid }), 900);
+  const csrf = issueCsrf();
+  const restored = await handlePaywallRequest(
+    req("/api/restore/verify", {
+      method: "POST",
+      headers: {
+        origin: "https://www.securegrc.io",
+        "content-type": "application/x-www-form-urlencoded",
+        cookie: `__Host-securegrc_csrf=${csrf}`,
+      },
+      body: `csrf=${csrf}&token=${token}`,
+    }),
+  );
+  assert.equal(restored.status, 303);
+  assert.match(restored.headers.get("set-cookie") || "", /__Host-securegrc_guides=/);
+});
+
+test("Stripe grace hours are capped at 72", async () => {
+  const { store } = resetHarness();
+  process.env.PAYWALL_STRIPE_GRACE_HOURS = "100";
+  const sid = "cs_test_gracecapxxxx";
+  await store.setNx(`redeem:${sid}`, JSON.stringify({ eid: "entcap", accessExp: null }), 1000);
+  await store.set(
+    `paycache:${sid}`,
+    JSON.stringify({ revoked: false, checkedAt: Math.floor(Date.now() / 1000) - 80 * 3600 }),
+    90000,
+  );
+  const stripe = fakeStripe({ sessions: { [sid]: paidSession(sid) } });
+  stripe.checkout.sessions.retrieve = async () => {
+    throw new Error("stripe_down");
+  };
+  setStripeForTests(stripe);
+  const signed = signAccessCookie({ sid, eid: "entcap" });
+  const lines = [];
+  const original = console.error;
+  console.error = (...args) => lines.push(args.join(" "));
+  const res = await handlePaywallRequest(
+    req("/guides/premium/what-is-a-cbom/", { headers: { cookie: `__Host-securegrc_guides=${signed.token}` } }),
+  );
+  console.error = original;
+  assert.equal(res.status, 503);
+  assert.equal(lines.join("\n").includes("paywall_stripe_grace_hours_clamped"), true);
+  assert.equal(lines.join("\n").includes("buyer@example.com"), false);
+});
+
+test("concurrent confirmation sends happen once", async () => {
+  const { emails } = resetHarness();
+  const sid = "cs_test_confirmrace";
+  const binding = "bindtokenbindtokenbind";
+  const { createHash } = await import("node:crypto");
+  const hash = createHash("sha256").update(binding).digest("hex");
+  setStripeForTests(fakeStripe({ sessions: { [sid]: paidSession(sid, { binding: hash }) } }));
+  const cookie = `__Host-securegrc_checkout=${binding}`;
+  await Promise.all([
+    handlePaywallRequest(req(`/api/checkout/success?session_id=${sid}`, { headers: { cookie } })),
+    handlePaywallRequest(req(`/api/checkout/success?session_id=${sid}`, { headers: { cookie } })),
+  ]);
+  assert.equal(emails.filter((email) => String(email.subject || "").includes("purchase")).length, 1);
+});
+
+test("checkout CSRF rejects Origin null, bad Referer and cross-site fetches", async () => {
+  resetHarness();
+  const body = "consent=yes&guide=what-is-a-cbom";
+  const nullOrigin = await handlePaywallRequest(
+    req("/api/checkout", {
+      method: "POST",
+      headers: { origin: "null", "content-type": "application/x-www-form-urlencoded" },
+      body,
+    }),
+  );
+  assert.equal(nullOrigin.status, 403);
+  const refererOk = await handlePaywallRequest(
+    req("/api/checkout", {
+      method: "POST",
+      headers: {
+        referer: "https://www.securegrc.io/what-is-a-cbom/",
+        "content-type": "application/x-www-form-urlencoded",
+      },
+      body,
+    }),
+  );
+  assert.equal(refererOk.status, 303);
+  assert.match(refererOk.headers.get("location"), /^https:\/\/checkout\.stripe\.com\//);
+  const badReferer = await handlePaywallRequest(
+    req("/api/checkout", {
+      method: "POST",
+      headers: {
+        referer: "https://evil.example/checkout",
+        "content-type": "application/x-www-form-urlencoded",
+      },
+      body,
+    }),
+  );
+  assert.equal(badReferer.status, 403);
+  const crossSite = await handlePaywallRequest(
+    req("/api/checkout", {
+      method: "POST",
+      headers: {
+        origin: "https://www.securegrc.io",
+        "sec-fetch-site": "cross-site",
+        "content-type": "application/x-www-form-urlencoded",
+      },
+      body,
+    }),
+  );
+  assert.equal(crossSite.status, 403);
+  const get = await handlePaywallRequest(req("/api/checkout"));
+  assert.equal(get.status, 405);
 });
 
 test("CSP allows Stripe Checkout form posts and gated responses stay no-store", async () => {
