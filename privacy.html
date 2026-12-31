@@ -116,6 +116,7 @@
 <p>SecureGRC Ltd ("SecureGRC", "we", "us", "our") is committed to protecting the privacy of visitors to our website (securegrc.io) and users of Endpoint Discovery (scan.securegrc.io). This policy explains what personal data we collect, why we collect it, how we use it, and your rights under UK data protection law.</p>
 
 <p>SecureGRC Ltd is the data controller. We are registered in England and Wales and operate from Eagle Labs Barclays, London.</p>
+<p>Founder to confirm before live payments: registered company number [COMPANY NUMBER]; registered office [REGISTERED OFFICE ADDRESS]; privacy contact [PRIVACY CONTACT EMAIL]; ICO registration [ICO REGISTRATION NUMBER].</p>
 
 <h2>1. What data we collect</h2>
 
@@ -125,9 +126,10 @@
 <tr><td>Website analytics</td><td>Pages visited, time on site, referral source, device type, approximate location (country/city level)</td><td>Google Analytics (with your cookie consent)</td></tr>
 <tr><td>Cookie preferences</td><td>Your consent choices</td><td>Cookiebot consent management</td></tr>
 <tr><td>Endpoint Discovery requests</td><td>The domain you enter, your IP address (used to limit request rates) and the public records returned for that domain</td><td>When you run a discovery at scan.securegrc.io</td></tr>
+<tr><td>Paid guide purchases</td><td>Buyer email address and Stripe Checkout Session ID. We do not collect or store card numbers.</td><td>When you buy the guide bundle through Stripe Checkout, or ask to restore access</td></tr>
 </table>
 
-<p>We do not collect sensitive personal data (health, ethnicity, political opinions, biometric data). We do not collect payment card information directly — any future payment processing will be handled by a PCI-compliant third-party processor.</p>
+<p>We do not collect sensitive personal data (health, ethnicity, political opinions, biometric data). Card details are entered only on Stripe-hosted Checkout. We do not receive full card numbers.</p>
 
 <h2>2. What we do not collect</h2>
 
@@ -139,13 +141,16 @@
 <tr><th>Purpose</th><th>Lawful basis (UK GDPR)</th></tr>
 <tr><td>Responding to your enquiry or demo request</td><td>Legitimate interest (Article 6(1)(f)) — you contacted us</td></tr>
 <tr><td>Providing Endpoint Discovery</td><td>Contract performance (Article 6(1)(b)) — delivering the service you signed up for</td></tr>
+<tr><td>Delivering paid guide access and sending restore emails</td><td>Contract performance (Article 6(1)(b))</td></tr>
+<tr><td>Keeping payment and tax records</td><td>Legal obligation (Article 6(1)(c))</td></tr>
+<tr><td>Rate-limiting checkout, restore and abuse prevention</td><td>Legitimate interests (Article 6(1)(f))</td></tr>
 <tr><td>Website analytics (understanding how visitors use our site)</td><td>Consent (Article 6(1)(a)) — via Cookiebot cookie banner</td></tr>
 <tr><td>Sending you relevant product updates</td><td>Legitimate interest (Article 6(1)(f)) — you can opt out at any time</td></tr>
 </table>
 
 <h2>4. How we use your data</h2>
 
-<p>We use your data to respond to your enquiries, deliver Endpoint Discovery, improve our website and product, and send you relevant information about post-quantum readiness and our services. We will never sell your data to third parties. We will never share your data with third parties for their marketing purposes.</p>
+<p>We use your data to respond to your enquiries, deliver Endpoint Discovery, deliver paid guide access, restore that access, improve our website and product, and send you relevant information about post-quantum readiness and our services. We will never sell your data to third parties. We will never share your data with third parties for their marketing purposes. We do not send marketing email about the guides unless you give separate, unticked consent. Purchase and restore emails are transactional.</p>
 
 <h2>5. Who we share data with</h2>
 
@@ -156,6 +161,10 @@
 <li>Cookiebot (Cybot A/S) — cookie consent management (EU)</li>
 <li>Vercel — website and Endpoint Discovery hosting (USA)</li>
 <li>Google Workspace — email and documents (USA, EU SCCs in place)</li>
+<li>Stripe — payment processing for guide purchases. Stripe receives payment data as needed to take payment. Stripe acts as a processor and, for some activities such as fraud prevention, as an independent controller. See Stripe’s privacy materials and DPA.</li>
+<li>MongoDB Atlas — stores redemption records keyed by Checkout Session ID, hashed magic-link tokens, buyer-email records, webhook event IDs and rate-limit counters</li>
+<li>Resend — sends transactional restore-access emails when configured</li>
+<li>Vercel Blob — optional private storage for paid guide files if the blob content source is enabled</li>
 </ul>
 
 <p>For transfers to the USA, we rely on EU Standard Contractual Clauses and the UK International Data Transfer Agreement (IDTA) where applicable. We do not transfer data to any country without adequate safeguards.</p>
@@ -168,6 +177,11 @@
 <tr><td>Platform account data</td><td>Duration of service agreement plus 12 months</td></tr>
 <tr><td>Website analytics</td><td>26 months (Google Analytics default)</td></tr>
 <tr><td>Cookie consent records</td><td>12 months (then re-consent required)</td></tr>
+<tr><td>Paid-guide buyer email and Checkout Session ID</td><td>Stripe remains the purchase source of truth. MongoDB keeps a buyer-email record and redemption record for the access period plus 12 months, or up to 10 years if access is lifetime, then deletes them.</td></tr>
+<tr><td>Restore magic-link hashes</td><td>15 minutes, or sooner when used</td></tr>
+<tr><td>Rate-limit counters</td><td>Up to 24 hours</td></tr>
+<tr><td>Webhook event IDs</td><td>30 days</td></tr>
+<tr><td>Payment and accounting records</td><td>Retained by Stripe and the business for the UK tax period, generally 6 years</td></tr>
 </table>
 
 <h2>7. Cookies</h2>
@@ -175,7 +189,7 @@
 <p>We use cookies on securegrc.io. When you first visit, our cookie banner (powered by Cookiebot) asks for your consent before setting any non-essential cookies.</p>
 
 <h3>Essential cookies</h3>
-<p>Required for the website to function. These do not require consent. They include Cookiebot's consent cookie which remembers your preference.</p>
+<p>Required for the website to function. These do not require consent. They include Cookiebot's consent cookie which remembers your preference, the signed paywall access cookie, and short-lived checkout and CSRF cookies used to complete a purchase or restore access.</p>
 
 <h3>Analytics cookies</h3>
 <p>Google Analytics cookies help us understand how visitors use our site. These are only set if you consent. You can withdraw consent at any time by clicking the cookie icon in the bottom corner of any page.</p>
@@ -245,10 +259,10 @@ Email: <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
       <a href="/what-is-ml-bom/">What is ML-BOM?</a>
       <a href="/iso-42001-explained/">ISO 42001 Explained</a>
       <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
-      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
-      <a href="/what-is-a-cbom/">What is a CBOM?</a>
-      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
-      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/guides/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/guides/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/guides/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/guides/pqc-supplier-questions/">PQC Supplier Questions</a>
       <a href="/vs/">Comparisons</a>
     </nav>
     <div class="footer-meta">

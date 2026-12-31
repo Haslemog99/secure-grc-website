@@ -1,0 +1,21 @@
+{
+  "name": "secure-grc-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-public.mjs && node scripts/check-paid-leaks.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:seo": "python3 scripts/check-seo.py",
+    "check:leaks": "node scripts/check-paid-leaks.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.0.0",
+    "@vercel/functions": "^2.2.13",
+    "mongodb": "^8.0.0",
+    "stripe": "^18.5.0"
+  }
+}

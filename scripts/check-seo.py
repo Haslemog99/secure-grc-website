@@ -15,7 +15,11 @@ DESC_MAX = 155
 
 def main() -> int:
     errors: list[str] = []
-    pages = sorted(ROOT.rglob("*.html"))
+    pages = sorted(
+        path
+        for path in ROOT.rglob("*.html")
+        if "private" not in path.parts and "dist" not in path.parts and "node_modules" not in path.parts
+    )
     for path in pages:
         rel = path.relative_to(ROOT)
         html = path.read_text()

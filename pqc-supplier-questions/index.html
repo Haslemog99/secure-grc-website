@@ -139,6 +139,7 @@
 }
 </script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/paywall.js" defer></script>
 </head>
 <body>
 
@@ -297,6 +298,19 @@
           <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
           <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
         </div>
+      </aside>
+
+  
+      <aside class="callout paywall-upsell">
+        <p class="label">Premium edition</p>
+        <h2>Premium edition</h2>
+        <p>An expanded paid edition of this guide is sold as a four-guide bundle for £29 VAT-inclusive.</p>
+        <form method="post" action="/api/checkout" class="paywall-form">
+          <input type="hidden" name="csrf" value="">
+          <input type="hidden" name="guide" value="pqc-supplier-questions">
+          <button class="btn" type="submit">Buy the four-guide bundle</button>
+        </form>
+        <p><a href="/guides/restore/">Restore access</a></p>
       </aside>
 
   </article>
