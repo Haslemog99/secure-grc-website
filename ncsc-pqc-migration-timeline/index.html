@@ -80,12 +80,12 @@
           "name": "Is the NCSC PQC timeline a legal deadline in the UK?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The NCSC presents the dates as target dates and recommended activities. The guidance is aimed mainly at technical decision-makers and risk owners. Organisations should treat the dates as the UK planning baseline the NCSC has set, and check any sector regulator’s own publications separately."
+            "text": "The NCSC presents the dates as indicative target dates and recommended activities. The guidance is aimed mainly at technical decision-makers and risk owners. Organisations should treat the dates as the UK planning baseline the NCSC has set, and check any sector regulator’s own publications separately."
           }
         },
         {
           "@type": "Question",
-          "name": "What must be finished by 2028?",
+          "name": "What does the NCSC ask organisations to finish by 2028?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Define migration goals, carry out discovery, and build an initial plan. The plan should cover highest-priority activities, supplier and infrastructure dependencies, investment, long-lived hardware roots of trust, and communication of needs to suppliers."
@@ -169,9 +169,9 @@
         <p class="subtitle">What the UK milestones for 2028, 2031 and 2035 ask organisations to do, how later NCSC statements sit alongside them, and how NIST’s US federal schedule differs.</p>
       </header>
 
-      <p class="lead">The <strong>NCSC PQC migration timeline</strong> is the UK National Cyber Security Centre’s published set of target dates for moving systems to post-quantum cryptography. It is guidance for planning, not a UK statute. The core dates are: by 2028, define migration goals, carry out discovery and build an initial plan; by 2031, complete early, highest-priority migration and refine the roadmap; by 2035, complete migration of systems, services and products. Later NCSC statements in December 2026 keep those dates and put particular weight on finishing the highest-priority actions by 1 January 2031.</p>
+      <p class="lead">The <strong>NCSC PQC migration timeline</strong> is the UK National Cyber Security Centre’s published set of indicative target dates for moving systems to post-quantum cryptography. It is guidance for planning, not a UK statute. The core dates are: by 2028, define migration goals, carry out discovery and build an initial plan; by 2031, complete early, highest-priority migration and refine the roadmap; by 2035, complete migration of systems, services and products. Later NCSC statements in December 2026 keep those dates and put particular weight on finishing the highest-priority actions by 1 January 2031.</p>
 
-      <p>This guide sets out the published milestones, the December 2026 NCSC statements, and NIST’s 30 December 2026 US federal schedule. Related practical work is covered in the <a href="/cryptographic-inventory-guide/">cryptographic inventory guide</a> and the <a href="/pqc-supplier-questions/">supplier questions guide</a>.</p>
+      <p>This guide sets out the published milestones, the December 2026 NCSC statements, and NIST’s 30 December 2026 US federal schedule. See also the <a href="/cryptographic-inventory-guide/">cryptographic inventory guide</a> and the <a href="/pqc-supplier-questions/">supplier questions guide</a>.</p>
 
       <p>Last reviewed: 31 December 2026.</p>
 
@@ -217,7 +217,7 @@
       <p>NIST’s Cryptographic Algorithm Transitions pages, last updated on 30 December 2026, set the current US status of algorithms and the dates when that status changes. NIST says those statuses and dates supersede SP 800-131A and NIST IR 8547. The published summary is:</p>
       <ul>
         <li><strong>Now:</strong> elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated. NIST recommends migrating off these curves now. Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed.</li>
-        <li><strong>After 31 December 2027:</strong> those elliptic curves are disallowed. The only exception is legacy use: verifying signatures and recomputing keys for information that is already protected.</li>
+        <li><strong>After 31 December 2027:</strong> those elliptic curves are disallowed. The only exception is legacy use: verifying signatures and recomputing keys for information that is already protected, if that protection was applied while the algorithm was acceptable or deprecated.</li>
         <li><strong>After 31 December 2028:</strong> other quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography on P-384 and larger curves, are deprecated.</li>
         <li><strong>After 31 December 2032:</strong> quantum-vulnerable public-key algorithms are planned to be generally disallowed.</li>
       </ul>
@@ -230,8 +230,8 @@
 
       <h2>Which algorithms are the migration targets?</h2>
       <p>The NCSC guidance states that the PQC algorithms that will be the most widely used were standardised by NIST in 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). These supplement two earlier algorithms with a more limited set of uses: LMS and XMSS, specified in NIST SP 800-208. NIST’s 30 December 2026 transitions page likewise describes an accelerated move from quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography, to ML-KEM, ML-DSA and SLH-DSA.</p>
-      <p>For TLS, the NCSC’s guidance <em>Using TLS to protect data</em>, published on 15 October 2026, says only TLS 1.3 provides protection against quantum attacks when configured correctly. RFC 10024 standardises three hybrid key agreement mechanisms in TLS 1.3: SecP256r1MLKEM768, SecP384r1MLKEM1024 and X25519MLKEM768. The NCSC recommends hybrid schemes as an interim measure. Post-quantum authentication in TLS and the wider Web PKI is still being standardised, so certificate migration follows a slower path than key exchange.</p>
-      <p>The NCSC also advises that, other than a very small number of companies that hire cryptography specialists, a migration plan should not involve the organisation, or most of its suppliers, producing their own PQC implementations. Certified implementations and trusted libraries are the expected route.</p>
+      <p>For TLS, the NCSC’s guidance <em>Using TLS to protect data</em>, published on 15 October 2026, says only TLS 1.3 provides protection against quantum attacks when configured correctly. RFC 10024 standardises three hybrid key agreement mechanisms in TLS 1.3: SecP256r1MLKEM768, SecP384r1MLKEM1024 and X25519MLKEM768. The NCSC recommends hybrid schemes as an interim measure. The NCSC also publishes a pure post-quantum TLS profile using MLKEM768. Post-quantum authentication in TLS and the wider Web PKI is still being standardised, so certificate migration follows a slower path than key exchange.</p>
+      <p>The NCSC advises that, other than a very small number of companies that hire cryptography specialists, organisations and most suppliers should not produce their own PQC implementations. Certified implementations and trusted libraries are the expected route.</p>
 
       <h2>How should a UK organisation use the timeline in practice?</h2>
       <p>A practical reading of the published material is sequential, even though the NCSC notes that the planning phases are interrelated:</p>
@@ -243,17 +243,17 @@
         <li><strong>Complete migration by 2035,</strong> while still working towards the published date if a small tail of rarely used technologies takes longer.</li>
       </ol>
       <p>The NCSC also recommends cryptographic agility: the ability to support alternative algorithm suites and to decide when traditional algorithms can be turned off. Traditional public-key cryptography and PQC are expected to co-exist for a period.</p>
-      <p>Financial firms can also read the joint PRA, FCA and Bank of England publication of 19 November 2026, <em>Effective practices: Cyber risk and resilience management relating to quantum computing</em>. The regulators state that those practices are not part of their formal expectations. The document describes identifying cryptographic methods, assets and third-party dependencies, and developing a prioritised migration plan. It does not replace the NCSC timeline.</p>
+      <p>Financial firms can also read the joint PRA, FCA and Bank of England publication of 19 November 2026, <em>Effective practices: Cyber risk and resilience management relating to quantum computing</em>. Those practices are not the regulators’ formal expectations, and they do not replace the NCSC timeline.</p>
 
       <h2>Frequently asked questions</h2>
 
       <details class="faq-item">
         <summary>Is the NCSC PQC timeline a legal deadline in the UK?</summary>
-        <div class="faq-body"><p>The NCSC presents the dates as target dates and recommended activities. The guidance is aimed mainly at technical decision-makers and risk owners. Organisations should treat the dates as the UK planning baseline the NCSC has set, and check any sector regulator’s own publications separately.</p></div>
+        <div class="faq-body"><p>The NCSC presents the dates as indicative target dates and recommended activities. The guidance is aimed mainly at technical decision-makers and risk owners. Organisations should treat the dates as the UK planning baseline the NCSC has set, and check any sector regulator’s own publications separately.</p></div>
       </details>
 
       <details class="faq-item">
-        <summary>What must be finished by 2028?</summary>
+        <summary>What does the NCSC ask organisations to finish by 2028?</summary>
         <div class="faq-body"><p>Define migration goals, carry out discovery, and build an initial plan. The plan should cover highest-priority activities, supplier and infrastructure dependencies, investment, long-lived hardware roots of trust, and communication of needs to suppliers.</p></div>
       </details>
 

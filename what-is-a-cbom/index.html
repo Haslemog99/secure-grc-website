@@ -181,7 +181,7 @@
       <p>CycloneDX’s CBOM capability page says CycloneDX can represent algorithms, keys and certificates, and their relationships to software components. That lets organisations assess implementations and address weaknesses such as deprecated algorithms or expired certificates. A CBOM is an inventory format. Later decisions, including which systems to change first, can then be based on a record of what is in use.</p>
 
       <h2>What does CycloneDX record in a CBOM?</h2>
-      <p>CycloneDX v1.6 introduced the component type <code>cryptographic-asset</code>. The JSON schema describes that type as a cryptographic asset including algorithms, protocols, certificates, keys, tokens and secrets. Each cryptographic asset carries <code>cryptoProperties</code>, and the required field inside that object is <code>assetType</code>.</p>
+      <p>CycloneDX v1.6 introduced the component type <code>cryptographic-asset</code>. The JSON schema describes that type as a cryptographic asset including algorithms, protocols, certificates, keys, tokens and secrets. A cryptographic asset can carry <code>cryptoProperties</code>, and when that object is present its required field is <code>assetType</code>.</p>
       <p>The schema defines four asset types:</p>
       <table>
         <thead>
@@ -196,7 +196,7 @@
       </table>
       <p>Keys are therefore recorded as related cryptographic material, not as a fifth top-level asset type. The Authoritative Guide to CBOM likewise describes cryptographic assets as occurring in several forms: algorithms and protocols, which are often implemented in libraries or hardcoded in software, and certificates and related material such as keys, tokens, secrets or passwords.</p>
       <p>The schema captures the variant that matters. Knowing that a system uses AES is less useful than knowing the instantiation, such as AES-128-GCM, because the security level and the primitive are defined by the variant.</p>
-      <p>CycloneDX also records dependencies. The CBOM guide distinguishes <code>provides</code> and <code>uses</code> relationships: a library may implement an algorithm, while an application uses that algorithm from the library. CBOM data can sit inside an existing CycloneDX BOM or be externalised into a dedicated CBOM, including a BOM-Link from an SBOM.</p>
+      <p>CycloneDX also records dependencies. The CBOM guide distinguishes <code>provides</code> and <code>uses</code> dependencies: a library may implement an algorithm, while an application uses that algorithm from the library. In the schema these are recorded with the <code>provides</code> and <code>dependsOn</code> fields. CBOM data can sit inside an existing CycloneDX BOM or be externalised into a dedicated CBOM, including a BOM-Link from an SBOM.</p>
 
       <div class="callout">
         <p class="label">What a CBOM is for</p>
@@ -211,7 +211,7 @@
 
       <h2>How does a CBOM relate to an SBOM and an ML-BOM?</h2>
       <p>An SBOM inventories software components, versions and dependencies. A CBOM inventories cryptographic assets and the relationships that show which components provide or use them. CycloneDX treats CBOM as native to the same standard, which is why the CBOM guide describes high compatibility with SBOM tooling.</p>
-      <p>The two documents answer different questions. An SBOM can show that a service includes a TLS library. A CBOM can show which protocol versions, certificates and algorithms that service actually uses. During migration, the SBOM helps locate software that must be updated. The CBOM helps decide whether the cryptography inside that software is still acceptable.</p>
+      <p>The two documents answer different questions. An SBOM can show that a service includes a TLS library. A CBOM can show which protocol versions, certificates and algorithms that service actually uses. During migration, the SBOM helps locate software that must be updated. The CBOM helps decide whether the cryptography inside that software still meets current guidance.</p>
       <p>An <a href="/what-is-ml-bom/">ML-BOM</a> is a third inventory, for machine-learning systems. CycloneDX added AI transparency support in version 1.5. An ML-BOM describes model identity, datasets, dependencies and related metadata. If a model-serving endpoint terminates TLS, signs artefacts or stores keys, those cryptographic assets still need a CBOM. SecureGRC’s original product line covers GRC and AI governance, including ML-BOM work. Quantum Intelligence is a separate product line for CBOM, post-quantum risk and migration governance. Both are in early access.</p>
 
       <table>

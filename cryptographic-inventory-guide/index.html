@@ -200,7 +200,7 @@
       <p>Where a managed service provider delivers most of the IT capability, the provider should be carrying out assessment activities for the services it provides. Scope therefore includes supplier-operated systems.</p>
 
       <h2>What can be learned from outside the organisation?</h2>
-      <p>Outside-in discovery uses information that is already public or observable without privileged access. The NCSC’s TLS guidance notes that external tests can identify common TLS problems. Those checks do not replace an assessment of internal systems.</p>
+      <p>Outside-in discovery uses information that is already public or observable without privileged access. The NCSC’s TLS guidance notes that external tests can identify common TLS configuration problems. Those checks do not replace an assessment of internal systems.</p>
       <p>A practical outside-in pass can include:</p>
       <ul>
         <li><strong>Public certificates.</strong> Certificate Transparency logs and live certificates show hostnames, issuers, validity periods and the signature algorithms on issued certificates.</li>
@@ -208,7 +208,7 @@
         <li><strong>Email signing and delivery.</strong> DKIM public keys published in DNS show which algorithms sign outbound mail. Mail TLS, MTA-STS and related records show how inbound delivery is protected.</li>
         <li><strong>DNSSEC,</strong> where the zone is signed, including the algorithms used.</li>
       </ul>
-      <p>Outside-in evidence is useful because it shows what a third party can already observe. It cannot see internal PKI, database encryption, HSM contents, code-signing keys that never appear on a public endpoint, or supplier systems that terminate cryptography on the organisation’s behalf. Those gaps belong in the next stage, not in a claim that the estate is understood.</p>
+      <p>Outside-in evidence shows what a third party can already observe. It cannot see internal PKI, database encryption, HSM contents, code-signing keys that never appear on a public endpoint, or supplier systems that terminate cryptography on the organisation’s behalf. Those gaps belong in the next stage.</p>
 
       <div class="callout">
         <p class="label">Outside-in is a first pass</p>
