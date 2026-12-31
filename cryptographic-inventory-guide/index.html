@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cryptographic Inventory Guide for PQC Migration</title>
+<meta name="description" content="How to start a cryptographic inventory: scope, outside-in checks, internal systems, suppliers, prioritisation and CycloneDX CBOM.">
+<meta property="og:title" content="Cryptographic Inventory Guide for PQC Migration">
+<meta property="og:description" content="How to start a cryptographic inventory: scope, outside-in checks, internal systems, suppliers, prioritisation and CycloneDX CBOM.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/cryptographic-inventory-guide/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cryptographic Inventory Guide for PQC Migration">
+<meta name="twitter:description" content="How to start a cryptographic inventory: scope, outside-in checks, internal systems, suppliers, prioritisation and CycloneDX CBOM.">
+<meta name="twitter:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
+<meta name="twitter:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<link rel="canonical" href="https://www.securegrc.io/cryptographic-inventory-guide/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.securegrc.io/cryptographic-inventory-guide/#article",
+      "headline": "How to start a cryptographic inventory",
+      "description": "How to start a cryptographic inventory: scope, outside-in checks, internal systems, suppliers, prioritisation and CycloneDX CBOM.",
+      "url": "https://www.securegrc.io/cryptographic-inventory-guide/",
+      "mainEntityOfPage": "https://www.securegrc.io/cryptographic-inventory-guide/",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.securegrc.io/cryptographic-inventory-guide/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is an outside-in scan enough for the NCSC 2028 discovery milestone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Outside-in evidence can show public certificates, TLS endpoints and email-signing records. NCSC discovery also covers internal systems, data lifetime, how systems are managed, and supplier dependencies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should be inventoried behind the firewall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At minimum, internal PKI, hardware security modules and other key stores, database and storage protection, code signing, VPN and IKE, and SSH. The NCSC specifically discusses enterprise PKI as a migration workstream of its own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which algorithms does the 30 December 2026 US joint statement flag as immediate priorities?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The statement, as published by NIST, says DSA, deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24, and pairing-based cryptography are the most vulnerable and should be mitigated immediately. It also lists prime-field elliptic curves other than P-384 or P-521, such as P-256 and Ed25519, for accelerated migration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should suppliers be part of the first inventory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The NCSC’s 2028 plan is expected to identify supplier dependencies, and organisations are asked to communicate their needs to suppliers. Where a managed service provider operates the service, the NCSC says the provider should be carrying out assessment activities for that service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why record the inventory as a CycloneDX CBOM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CycloneDX CBOM, supported since version 1.6, records cryptographic assets and their dependencies in a standard machine-readable format. That makes it easier to maintain the inventory, share a bounded view with suppliers or assessors, and track which assets have moved to post-quantum algorithms."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/cryptographic-inventory-guide/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cryptographic Inventory",
+          "item": "https://www.securegrc.io/cryptographic-inventory-guide/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="wrap article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>Cryptographic Inventory</span>
+  </nav>
+  <article>
+      <header class="page-hero">
+        <p class="kicker">Guide · Inventory</p>
+        <h1>How to start a cryptographic inventory</h1>
+        <p class="subtitle">A practical sequence for scoping discovery, combining outside-in evidence with internal systems, including suppliers, and recording the result in a CycloneDX CBOM.</p>
+      </header>
+
+      <p class="lead">A <strong>cryptographic inventory</strong> is a maintained record of the cryptographic methods and assets an organisation uses, and of the systems and suppliers that depend on them. The NCSC’s post-quantum migration guidance says any technical migration needs to start with a clear understanding of the current estate. By 2028, the NCSC asks organisations to carry out discovery and build an initial plan. This guide sets out a practical way to start that inventory.</p>
+
+      <p>The steps below follow published NCSC discovery advice, NIST’s current algorithm-transition pages, the 30 December 2026 US joint statement as published by NIST, and CycloneDX’s CBOM model. For the format itself, see <a href="/what-is-a-cbom/">what a CBOM is</a>. For the dates the inventory supports, see the <a href="/ncsc-pqc-migration-timeline/">NCSC PQC migration timeline</a>.</p>
+
+      <p>Last reviewed: 31 December 2026.</p>
+
+      <h2>What should the first inventory try to achieve?</h2>
+      <p>The NCSC describes discovery as building a clear understanding of the current estate: key services and applications, the data held and its expected lifetime, and how that data is protected in transit and at rest. Organisations also need to know whether systems are on-premises or in the cloud, and whether they are managed in-house or by a provider.</p>
+      <p>The NCSC says this stage is not intended to be a formal asset register. The aim is to understand each system well enough to draw up a plan, capturing version, patch level, scale and dependencies where available.</p>
+      <p>A useful first inventory therefore has four outputs:</p>
+      <ul>
+        <li>a scoped list of services and the data they protect</li>
+        <li>evidence of cryptography visible from outside the organisation</li>
+        <li>a first record of cryptography behind the firewall</li>
+        <li>a list of suppliers and cloud providers whose cryptography the organisation depends on</li>
+      </ul>
+      <p>Unknowns should remain visible. An inventory that marks a system as not yet assessed is more useful than one that treats missing evidence as a pass.</p>
+
+      <h2>How should scope be set?</h2>
+      <p>Start with services, not with tools. List the services that process business-sensitive or personally sensitive data, or that manage critical communications and systems. The NCSC’s 2035 guidance asks organisations to prioritise those systems. The same priority is a sensible way to bound the first inventory.</p>
+      <p>For each service, record:</p>
+      <ul>
+        <li>the data it holds or transmits, and how long that data must remain confidential or authentic</li>
+        <li>whether the service is internet-facing or internal</li>
+        <li>whether it runs on commodity IT, bespoke IT, operational technology or a supplier platform</li>
+        <li>who operates it</li>
+      </ul>
+      <p>The NCSC’s discovery list is broader than servers. It includes software, networking hardware such as VPNs and gateways, mobile devices, IoT and industrial control devices, end-user tokens, and fielded sensors. The first pass needs to know which of those categories protect priority services.</p>
+      <p>Where a managed service provider delivers most of the IT capability, the provider should be carrying out assessment activities for the services it provides. Scope therefore includes supplier-operated systems.</p>
+
+      <h2>What can be learned from outside the organisation?</h2>
+      <p>Outside-in discovery uses information that is already public or observable without privileged access. The NCSC’s TLS guidance notes that external tests can identify common TLS problems. Those checks do not replace an assessment of internal systems.</p>
+      <p>A practical outside-in pass can include:</p>
+      <ul>
+        <li><strong>Public certificates.</strong> Certificate Transparency logs and live certificates show hostnames, issuers, validity periods and the signature algorithms on issued certificates.</li>
+        <li><strong>TLS endpoints.</strong> Internet-facing services can be checked for protocol versions and key-exchange groups. The NCSC’s October 2026 TLS guidance says only TLS 1.3 provides protection against quantum attacks when configured correctly, and it recommends hybrid groups such as X25519MLKEM768 as an interim measure.</li>
+        <li><strong>Email signing and delivery.</strong> DKIM public keys published in DNS show which algorithms sign outbound mail. Mail TLS, MTA-STS and related records show how inbound delivery is protected.</li>
+        <li><strong>DNSSEC,</strong> where the zone is signed, including the algorithms used.</li>
+      </ul>
+      <p>Outside-in evidence is useful because it shows what a third party can already observe. It cannot see internal PKI, database encryption, HSM contents, code-signing keys that never appear on a public endpoint, or supplier systems that terminate cryptography on the organisation’s behalf. Those gaps belong in the next stage, not in a claim that the estate is understood.</p>
+
+      <div class="callout">
+        <p class="label">Outside-in is a first pass</p>
+        <p>Public certificates, TLS endpoints and email-signing records can start an inventory quickly. They do not describe internal PKI, HSMs, databases, code signing, VPN or SSH. Treat the outside view as evidence with a stated boundary.</p>
+      </div>
+
+      <h2>What sits behind the firewall?</h2>
+      <p>Internal discovery covers cryptography that public scans cannot see. The NCSC specifically discusses enterprise PKI: large IT estates typically include a privately hosted PKI that issues certificates for identity in network protocols. Migrating that PKI requires a new PQC root of trust and new certificates. Until that migration is complete, and traditional certificates have expired or been revoked, the NCSC says the system will not provide quantum-secure authentication.</p>
+      <p>A behind-the-firewall inventory commonly needs to cover:</p>
+      <ul>
+        <li><strong>Internal PKI and private certificate authorities,</strong> including roots, issuing CAs, certificate lifetimes and the algorithms used to sign certificates.</li>
+        <li><strong>Hardware security modules and other key stores,</strong> including which keys they hold and which applications depend on them.</li>
+        <li><strong>Databases and storage encryption,</strong> including whether protection relies on public-key wrapping or on symmetric algorithms such as AES, which NIST’s current transitions page still lists as acceptable.</li>
+        <li><strong>Code signing and software update,</strong> because signatures on software may need to remain verifiable for a long time.</li>
+        <li><strong>VPN and IKE,</strong> including the Diffie-Hellman groups in use.</li>
+        <li><strong>SSH,</strong> including host keys and user authentication algorithms.</li>
+      </ul>
+      <p>The joint PRA, FCA and Bank of England effective practices of 19 November 2026 list a similar estate view for financial firms: applications, databases, APIs, certificates, PKI, authentication, backups, networks and operational technology. Those practices are not the regulators’ formal expectations. They are a useful checklist of places cryptography is easy to overlook.</p>
+      <p>Internal discovery often needs configuration exports, PKI reports and HSM inventories. Record algorithms, certificates and protocols against the services they protect. Do not collect private keys into a shared document.</p>
+
+      <h2>How should suppliers and cloud providers be included?</h2>
+      <p>The NCSC’s 2028 plan is expected to identify dependencies on suppliers and physical infrastructure, and to communicate the organisation’s needs to suppliers. Discovery therefore includes asking providers which services they operate, which cryptographic algorithms those services use, and what their PQC plans are. The NCSC’s 2 December 2026 statement specifically lists understanding a cloud provider’s plans for PQC as an activity that can be done now.</p>
+      <p>For each material supplier, record:</p>
+      <ul>
+        <li>the service provided and the data it protects</li>
+        <li>whether the supplier terminates TLS, issues certificates, holds keys or signs software</li>
+        <li>what the supplier has said about PQC dates and hybrid TLS support</li>
+        <li>whether the supplier can provide a cryptographic inventory or CBOM</li>
+        <li>what remains unknown</li>
+      </ul>
+      <p>Questions to put to those suppliers are set out in the <a href="/pqc-supplier-questions/">PQC supplier questions guide</a>.</p>
+
+      <h2>How should findings be prioritised?</h2>
+      <p>Prioritisation should follow data lifetime and exposure. The NCSC asks organisations to identify priority services: those processing the most valuable or long-lived data. The 30 December 2026 US joint statement, as published by NIST, says high-value assets should be prioritised, and that prioritisation should also account for long-term confidentiality, trust-infrastructure keys, exposure, and time to transition.</p>
+      <p>The same joint statement flags a set of algorithms for accelerated migration when securing sensitive information: DSA; deprecated Diffie-Hellman groups, such as IKE groups 22, 23 and 24; elliptic-curve pairing-based cryptography; and cryptography based on prime-field elliptic curves other than P-384 or P-521, such as ECDH P-256, ECDSA P-256 or Ed25519. Of those, it says DSA, the deprecated Diffie-Hellman groups and pairing-based cryptography are the most vulnerable and should be mitigated immediately.</p>
+      <p>NIST’s algorithm-transition pages, updated on 30 December 2026, add the current US status dates: P-256 and Ed25519 are deprecated now and disallowed after 31 December 2027 except for legacy use; RSA and P-384 or larger curves are deprecated after 31 December 2028; quantum-vulnerable public-key algorithms are planned to be generally disallowed after 31 December 2032. Those dates are US federal guidance, not a UK legal requirement. They still help when sorting an inventory.</p>
+      <p>A practical priority order for a UK inventory is therefore:</p>
+      <ol>
+        <li>DSA, deprecated Diffie-Hellman groups such as IKE groups 22 to 24, and pairing-based cryptography, where they protect sensitive systems.</li>
+        <li>Internet-facing services that protect long-lived confidential data with quantum-vulnerable key exchange.</li>
+        <li>Trust infrastructure: PKI, certificate issuance, code signing and authentication keys.</li>
+        <li>Internal systems with long confidentiality lifetimes.</li>
+        <li>Remaining commodity IT that will move mainly through supplier updates.</li>
+      </ol>
+
+      <h2>How should the inventory be recorded in a CycloneDX CBOM?</h2>
+      <p>CycloneDX has supported CBOM since version 1.6. Cryptographic assets use the <code>cryptographic-asset</code> component type, with asset types for algorithms, certificates, protocols and related cryptographic material such as keys. Recording the inventory in that format keeps it machine-readable and lets it sit beside an SBOM. The <a href="/what-is-a-cbom/">CBOM guide</a> explains the model in more detail.</p>
+      <p>A first CBOM should record, for each priority service:</p>
+      <ul>
+        <li>the algorithms and protocol variants in use</li>
+        <li>certificates, including issuer, validity and signature algorithm</li>
+        <li>related key material as metadata, not as private keys</li>
+        <li>which component provides or uses each asset</li>
+        <li>whether the asset was observed from outside, reported internally, or declared by a supplier</li>
+        <li>gaps that remain unknown</li>
+      </ul>
+      <p>Update the inventory when certificates change, suppliers reply, or migration work lands. A CBOM is a living record for the 2028 plan and later migration.</p>
+      <p>If a structured starting point would help, SecureGRC offers a fixed-scope NCSC 2028 readiness baseline.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>Is an outside-in scan enough for the NCSC 2028 discovery milestone?</summary>
+        <div class="faq-body"><p>No. Outside-in evidence can show public certificates, TLS endpoints and email-signing records. NCSC discovery also covers internal systems, data lifetime, how systems are managed, and supplier dependencies.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What should be inventoried behind the firewall?</summary>
+        <div class="faq-body"><p>At minimum, internal PKI, hardware security modules and other key stores, database and storage protection, code signing, VPN and IKE, and SSH. The NCSC specifically discusses enterprise PKI as a migration workstream of its own.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Which algorithms does the 30 December 2026 US joint statement flag as immediate priorities?</summary>
+        <div class="faq-body"><p>The statement, as published by NIST, says DSA, deprecated Diffie-Hellman groups such as IKE groups 22, 23 and 24, and pairing-based cryptography are the most vulnerable and should be mitigated immediately. It also lists prime-field elliptic curves other than P-384 or P-521, such as P-256 and Ed25519, for accelerated migration.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Should suppliers be part of the first inventory?</summary>
+        <div class="faq-body"><p>Yes. The NCSC’s 2028 plan is expected to identify supplier dependencies, and organisations are asked to communicate their needs to suppliers. Where a managed service provider operates the service, the NCSC says the provider should be carrying out assessment activities for that service.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Why record the inventory as a CycloneDX CBOM?</summary>
+        <div class="faq-body"><p>CycloneDX CBOM, supported since version 1.6, records cryptographic assets and their dependencies in a standard machine-readable format. That makes it easier to maintain the inventory, share a bounded view with suppliers or assessors, and track which assets have moved to post-quantum algorithms.</p></div>
+      </details>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener">NCSC: Timelines for migration to post-quantum cryptography</a></li>
+        <li><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography" target="_blank" rel="noopener">NCSC: statement of 2 December 2026</a></li>
+        <li><a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data" target="_blank" rel="noopener">NCSC: Using TLS to protect data</a></li>
+        <li><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener">NIST: Cryptographic Algorithm Transitions</a></li>
+        <li><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener">NIST: Transition timelines</a></li>
+        <li><a href="https://www.nist.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">NIST: USG follow-up joint statement on post-quantum cryptography, 30 December 2026</a></li>
+        <li><a href="https://cyclonedx.org/capabilities/cbom/" target="_blank" rel="noopener">CycloneDX: Cryptography Bill of Materials (CBOM)</a></li>
+        <li><a href="https://cyclonedx.org/docs/1.6/json/" target="_blank" rel="noopener">CycloneDX v1.6 JSON schema reference</a></li>
+        <li><a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-quantum-computing" target="_blank" rel="noopener">Bank of England, PRA and FCA: Effective practices relating to quantum computing, 19 November 2026</a></li>
+      </ul>
+
+      <aside class="cta">
+        <h2>See Endpoint Discovery</h2>
+        <p>Launch the scanner to inventory quantum-vulnerable cryptography on public endpoints, then plan the move to post-quantum standards.</p>
+        <div class="actions">
+          <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
+          <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/blog/">Blog</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <nav class="footer-guides" aria-label="Guides">
+      <span class="footer-guides-label">Guides</span>
+      <a href="/quantum-safe-compliance/">Quantum-Safe Compliance</a>
+      <a href="/what-is-ml-bom/">What is ML-BOM?</a>
+      <a href="/iso-42001-explained/">ISO 42001 Explained</a>
+      <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
+      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/vs/">Comparisons</a>
+    </nav>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

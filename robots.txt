@@ -42,3 +42,6 @@ User-agent: cohere-ai
 Allow: /
 
 Sitemap: https://www.securegrc.io/sitemap.xml
+
+# LLM-oriented site summary
+# https://www.securegrc.io/llms.txt

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Compliance Glossary: ML-BOM, TCCE, ISO 42001 & PQC Terms</title>
-<meta name="description" content="Plain-English definitions of AI compliance terms — ML-BOM, TCCE, ISO 42001, MITRE ATLAS and CRYSTALS-Dilithium.">
+<meta name="description" content="Plain-English definitions of AI compliance terms: ML-BOM, TCCE, ISO 42001, MITRE ATLAS and CRYSTALS-Dilithium.">
 <meta property="og:title" content="AI Compliance Glossary: ML-BOM, TCCE, ISO 42001 & PQC Terms">
-<meta property="og:description" content="Plain-English definitions of the AI compliance terms used across SecureGRC — ML-BOM, TCCE, ISO 42001, MITRE ATLAS, CRYSTALS-Dilithium and more.">
+<meta property="og:description" content="Plain-English definitions of AI compliance terms: ML-BOM, TCCE, ISO 42001, MITRE ATLAS and CRYSTALS-Dilithium.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SecureGRC.io">
 <meta property="og:locale" content="en_GB">
@@ -16,6 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Compliance Glossary: ML-BOM, TCCE, ISO 42001 & PQC Terms">
+<meta name="twitter:description" content="Plain-English definitions of AI compliance terms: ML-BOM, TCCE, ISO 42001, MITRE ATLAS and CRYSTALS-Dilithium.">
 <meta name="twitter:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
 <meta name="twitter:image:alt" content="SecureGRC. Quantum risk. In clear view.">
 <link rel="canonical" href="https://www.securegrc.io/glossary/">
@@ -58,7 +60,7 @@
       "@id": "https://www.securegrc.io/glossary/#webpage",
       "url": "https://www.securegrc.io/glossary/",
       "name": "AI Compliance Glossary: ML-BOM, TCCE, ISO 42001 & PQC Terms",
-      "description": "Plain-English definitions of the AI compliance terms used across SecureGRC — ML-BOM, TCCE, ISO 42001, MITRE ATLAS, CRYSTALS-Dilithium and more.",
+      "description": "Plain-English definitions of AI compliance terms: ML-BOM, TCCE, ISO 42001, MITRE ATLAS and CRYSTALS-Dilithium.",
       "isPartOf": {
         "@id": "https://www.securegrc.io/#website"
       },
@@ -74,6 +76,12 @@
             "position": 1,
             "url": "https://www.securegrc.io/glossary/tcce/",
             "name": "TCCE — Threat, Control, Compliance, Evidence"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://www.securegrc.io/what-is-a-cbom/",
+            "name": "CBOM: Cryptography Bill of Materials"
           }
         ]
       }
@@ -150,6 +158,8 @@
         <dd>The NIST-standardised post-quantum digital signature algorithm, derived from the CRYSTALS-Dilithium competition entry with changes that make the two incompatible. Evidence signed with it cannot be forged by a cryptographically relevant quantum computer, unlike evidence signed with RSA or ECDSA. <a href="/quantum-safe-compliance/">Why it matters →</a></dd>
         <dt>Harvest-now-decrypt-later</dt>
         <dd>The practice of capturing encrypted or signed data today in order to break it once quantum capability arrives. It is the reason long-lived audit evidence needs post-quantum signatures now rather than later. <a href="/quantum-safe-compliance/">Full explanation →</a></dd>
+        <dt>CBOM (cryptography bill of materials)</dt>
+        <dd>A structured inventory of cryptographic assets and their dependencies. CycloneDX has supported CBOM since version 1.6, using a cryptographic-asset component type for algorithms, certificates, protocols and related material such as keys. <a href="/what-is-a-cbom/">Full guide →</a></dd>
         <dt>Metadata-only architecture</dt>
         <dd>An approach in which compliance is assessed from system metadata and declared configuration rather than by ingesting model weights or training data. It narrows what a vendor can see, and therefore what it can leak. <a href="/blog/metadata-only-compliance/">Read the argument →</a></dd>
       </dl>
@@ -181,6 +191,18 @@
         <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
+    <nav class="footer-guides" aria-label="Guides">
+      <span class="footer-guides-label">Guides</span>
+      <a href="/quantum-safe-compliance/">Quantum-Safe Compliance</a>
+      <a href="/what-is-ml-bom/">What is ML-BOM?</a>
+      <a href="/iso-42001-explained/">ISO 42001 Explained</a>
+      <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
+      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/vs/">Comparisons</a>
+    </nav>
     <div class="footer-meta">
       <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
       <span>Outside-in public cryptography snapshot, not a penetration test.</span>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NCSC PQC Migration Timeline: 2028, 2031 and 2035</title>
+<meta name="description" content="The NCSC post-quantum migration timeline explained: 2028 discovery and planning, 2031 highest-priority migration, and 2035 completion.">
+<meta property="og:title" content="NCSC PQC Migration Timeline: 2028, 2031 and 2035">
+<meta property="og:description" content="The NCSC post-quantum migration timeline explained: 2028 discovery and planning, 2031 highest-priority migration, and 2035 completion.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SecureGRC.io">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://www.securegrc.io/ncsc-pqc-migration-timeline/">
+<meta property="og:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NCSC PQC Migration Timeline: 2028, 2031 and 2035">
+<meta name="twitter:description" content="The NCSC post-quantum migration timeline explained: 2028 discovery and planning, 2031 highest-priority migration, and 2035 completion.">
+<meta name="twitter:image" content="https://www.securegrc.io/assets/brand/og-card.png?v=2">
+<meta name="twitter:image:alt" content="SecureGRC. Quantum risk. In clear view.">
+<link rel="canonical" href="https://www.securegrc.io/ncsc-pqc-migration-timeline/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/brand/shield.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
+<!-- Cookiebot consent management -->
+<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="9c62a6c6-c55a-4a3f-9346-96946936f2e4" data-blockingmode="auto" type="text/javascript"></script>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWRF8C5HWB"></script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.securegrc.io/#organization",
+      "name": "SecureGRC",
+      "url": "https://www.securegrc.io/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.securegrc.io/#logo",
+        "url": "https://www.securegrc.io/assets/brand/logo.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://www.linkedin.com/company/securegrc"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://www.securegrc.io/ncsc-pqc-migration-timeline/#article",
+      "headline": "The NCSC PQC migration timeline explained",
+      "description": "The NCSC post-quantum migration timeline explained: 2028 discovery and planning, 2031 highest-priority migration, and 2035 completion.",
+      "url": "https://www.securegrc.io/ncsc-pqc-migration-timeline/",
+      "mainEntityOfPage": "https://www.securegrc.io/ncsc-pqc-migration-timeline/",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@id": "https://www.securegrc.io/#organization"
+      },
+      "publisher": {
+        "@id": "https://www.securegrc.io/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.securegrc.io/ncsc-pqc-migration-timeline/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the NCSC PQC timeline a legal deadline in the UK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NCSC presents the dates as target dates and recommended activities. The guidance is aimed mainly at technical decision-makers and risk owners. Organisations should treat the dates as the UK planning baseline the NCSC has set, and check any sector regulator’s own publications separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What must be finished by 2028?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Define migration goals, carry out discovery, and build an initial plan. The plan should cover highest-priority activities, supplier and infrastructure dependencies, investment, long-lived hardware roots of trust, and communication of needs to suppliers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 1 January 2031 refer to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the NCSC statements of 2 December and 30 December 2026, Richard Horne said organisations with high-value data, critical systems or complex technical dependencies should focus on completing the highest-priority actions by 1 January 2031."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do NIST’s 2027, 2028 and 2032 dates apply in the UK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NIST’s 30 December 2026 schedule is US federal guidance. It is not a UK legal requirement. It still matters because it names algorithm status changes, because ML-KEM, ML-DSA and SLH-DSA are the widely used PQC standards, and because US counterparties will plan against those dates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which algorithms should organisations plan to adopt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The NCSC identifies ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), alongside LMS and XMSS for more limited uses. For TLS 1.3, the NCSC recommends hybrid key exchange such as X25519MLKEM768 as an interim measure."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.securegrc.io/ncsc-pqc-migration-timeline/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.securegrc.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NCSC PQC Timeline",
+          "item": "https://www.securegrc.io/ncsc-pqc-migration-timeline/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#discovery">Discovery</a>
+      <a href="/#offline">Offline mode</a>
+      <a href="/#decisions">Decision views</a>
+      <a href="/#timelines">Timelines</a>
+      <a href="/faq/">FAQ</a>
+    </nav>
+    <a class="btn btn-dark btn-small" href="https://scan.securegrc.io" data-cta="header">Launch Scanner</a>
+  </div>
+</header>
+<main id="main" class="page">
+<div class="wrap article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <span>NCSC PQC Timeline</span>
+  </nav>
+  <article>
+      <header class="page-hero">
+        <p class="kicker">Guide · Post-Quantum</p>
+        <h1>The NCSC PQC migration timeline explained</h1>
+        <p class="subtitle">What the UK milestones for 2028, 2031 and 2035 ask organisations to do, how later NCSC statements sit alongside them, and how NIST’s US federal schedule differs.</p>
+      </header>
+
+      <p class="lead">The <strong>NCSC PQC migration timeline</strong> is the UK National Cyber Security Centre’s published set of target dates for moving systems to post-quantum cryptography. It is guidance for planning, not a UK statute. The core dates are: by 2028, define migration goals, carry out discovery and build an initial plan; by 2031, complete early, highest-priority migration and refine the roadmap; by 2035, complete migration of systems, services and products. Later NCSC statements in December 2026 keep those dates and put particular weight on finishing the highest-priority actions by 1 January 2031.</p>
+
+      <p>This guide sets out the published milestones, the December 2026 NCSC statements, and NIST’s 30 December 2026 US federal schedule. Related practical work is covered in the <a href="/cryptographic-inventory-guide/">cryptographic inventory guide</a> and the <a href="/pqc-supplier-questions/">supplier questions guide</a>.</p>
+
+      <p>Last reviewed: 31 December 2026.</p>
+
+      <h2>What is the NCSC asking organisations to finish by 2028?</h2>
+      <p>The NCSC guidance is aimed mainly at technical decision-makers in large organisations, critical national infrastructure operators, and companies with bespoke IT. The headline dates apply to all organisations. SMEs on commodity IT are expected to migrate as vendors update products. Custom software still follows the same timetable.</p>
+      <p>By 2028, the NCSC asks organisations to:</p>
+      <ul>
+        <li>define migration goals</li>
+        <li>carry out a full discovery exercise, assessing the estate to understand which services and infrastructure that depend on cryptography need to be upgraded to PQC</li>
+        <li>build an initial plan for migration</li>
+      </ul>
+      <p>The timeline table in the same guidance is more specific about the 2028 plan. It should identify highest-priority, earliest migration activities; dependencies on suppliers and physical infrastructure; any investment needed; and the requirement to migrate long-lived hardware roots of trust. The same 2028 row also says: communicate your needs to your suppliers.</p>
+      <p>Discovery includes identifying key services and applications, recording the data held, including its expected lifetime and its value to an adversary, and identifying how data is protected in transit and at rest. Organisations also need to know whether systems are on-premises or in the cloud, and whether they are managed in-house or by a managed service provider. Where a provider delivers most of the IT capability, the provider should be carrying out these assessment activities for the services it provides.</p>
+      <p>The NCSC says this stage is not intended to be a formal asset register. The aim is to understand each system well enough to draw up a plan, capturing version, patch level, scale and dependencies where available. Systems the organisation manages directly may need a more thorough view of cryptographic components, protocols and hardware.</p>
+
+      <div class="callout">
+        <p class="label">Planning, not a one-off scan</p>
+        <p>The 2028 milestone is a discovery and planning milestone. An outside-in view of public certificates and endpoints can start that work. It does not replace an understanding of internal PKI, suppliers, long-lived hardware and the data those systems protect.</p>
+      </div>
+
+      <h2>What changes in 2031 and 2035?</h2>
+      <p>By 2031, the NCSC asks organisations to carry out early, highest-priority PQC migration activities and to refine the plan so that there is a thorough roadmap for completing migration. The timeline table describes this as protecting the most critical assets, readying infrastructure for a PQC future, and setting a clear route to full migration by 2035.</p>
+      <p>By 2035, the NCSC asks organisations to complete migration of all systems, services and products. The NCSC believes 10 years is enough for PQC standards, products and uptake to become widespread. A small set of rarely used technologies may take longer. Organisations are still asked to work towards the key dates, prioritising sensitive data and critical systems.</p>
+      <p>The NCSC expects large organisations to need 2 to 3 years for discovery and an initial plan, and a further 2 to 3 years for early migration and a refined plan.</p>
+
+      <table>
+        <thead>
+          <tr><th>Date</th><th>NCSC activities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>By 2028</td><td>Define migration goals, complete discovery and assessment, and create an initial migration plan. Communicate needs to suppliers.</td></tr>
+          <tr><td>By 2031</td><td>Complete highest-priority migration activities, ready infrastructure for a PQC future, and refine the plan for full migration by 2035.</td></tr>
+          <tr><td>By 2035</td><td>Complete migration to PQC of systems, services and products.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What did the NCSC say on 2 December and 30 December 2026?</h2>
+      <p>On 2 December 2026 the NCSC published <em>NCSC advises urgent action on migration to post-quantum cryptography</em>. Richard Horne, NCSC CEO, said organisations with high-value data, critical systems or complex technical dependencies should work towards the NCSC timelines, with a particular focus on completing the highest-priority actions by 1 January 2031. The statement also lists adopting the NCSC’s recommended PQC profiles for TLS, and understanding a cloud provider’s plans for PQC, as activities that can be done now.</p>
+      <p>On 30 December 2026 the NCSC published <em>NCSC statement on algorithms requiring post-quantum cryptography migration</em>. Richard Horne said an NSA update does not change the calculus on PQC migration, and that the same UK organisations should urgently work towards the NCSC timelines, again with a focus on the highest-priority actions by 1 January 2031. He said the NCSC will continue, through 2027, to support organisations with guidance and to keep its timelines under review.</p>
+      <p>Neither statement replaces the 2028, 2031 and 2035 milestones. They restate those timelines and attach 1 January 2031 to the highest-priority actions.</p>
+
+      <h2>How does NIST’s 30 December 2026 schedule differ?</h2>
+      <p>NIST’s Cryptographic Algorithm Transitions pages, last updated on 30 December 2026, set the current US status of algorithms and the dates when that status changes. NIST says those statuses and dates supersede SP 800-131A and NIST IR 8547. The published summary is:</p>
+      <ul>
+        <li><strong>Now:</strong> elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated. NIST recommends migrating off these curves now. Finite-field Diffie-Hellman and MQV with FIPS 186-type parameters are disallowed.</li>
+        <li><strong>After 31 December 2027:</strong> those elliptic curves are disallowed. The only exception is legacy use: verifying signatures and recomputing keys for information that is already protected.</li>
+        <li><strong>After 31 December 2028:</strong> other quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography on P-384 and larger curves, are deprecated.</li>
+        <li><strong>After 31 December 2032:</strong> quantum-vulnerable public-key algorithms are planned to be generally disallowed.</li>
+      </ul>
+      <p>These NIST dates are US federal algorithm-transition guidance. They are not a UK legal requirement. They still matter because NIST’s PQC standards set the target algorithms named by both NIST and the NCSC, and because US customers and suppliers will plan against the NIST schedule.</p>
+
+      <div class="callout quantum">
+        <p class="label">Two calendars, one destination</p>
+        <p>The NCSC timeline is a UK planning sequence: discover and plan by 2028, migrate the highest priorities by 2031, complete by 2035. NIST’s 30 December 2026 schedule is US federal guidance on when specific algorithms change status. Use the NCSC dates for UK programme planning, and use the NIST schedule to understand algorithm status and US expectations.</p>
+      </div>
+
+      <h2>Which algorithms are the migration targets?</h2>
+      <p>The NCSC guidance states that the PQC algorithms that will be the most widely used were standardised by NIST in 2024: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205). These supplement two earlier algorithms with a more limited set of uses: LMS and XMSS, specified in NIST SP 800-208. NIST’s 30 December 2026 transitions page likewise describes an accelerated move from quantum-vulnerable public-key algorithms, such as RSA and elliptic-curve cryptography, to ML-KEM, ML-DSA and SLH-DSA.</p>
+      <p>For TLS, the NCSC’s guidance <em>Using TLS to protect data</em>, published on 15 October 2026, says only TLS 1.3 provides protection against quantum attacks when configured correctly. RFC 10024 standardises three hybrid key agreement mechanisms in TLS 1.3: SecP256r1MLKEM768, SecP384r1MLKEM1024 and X25519MLKEM768. The NCSC recommends hybrid schemes as an interim measure. Post-quantum authentication in TLS and the wider Web PKI is still being standardised, so certificate migration follows a slower path than key exchange.</p>
+      <p>The NCSC also advises that, other than a very small number of companies that hire cryptography specialists, a migration plan should not involve the organisation, or most of its suppliers, producing their own PQC implementations. Certified implementations and trusted libraries are the expected route.</p>
+
+      <h2>How should a UK organisation use the timeline in practice?</h2>
+      <p>A practical reading of the published material is sequential, even though the NCSC notes that the planning phases are interrelated:</p>
+      <ol>
+        <li><strong>Write down the migration goals.</strong> The NCSC treats PQC migration as a mitigation to a cyber security threat, and as a way to avoid a legacy estate as PQC adoption spreads.</li>
+        <li><strong>Discover what depends on cryptography.</strong> Start with services, data lifetime and how data is protected. Include suppliers and cloud providers. Record the result in a maintainable form, such as a <a href="/what-is-a-cbom/">Cryptography Bill of Materials</a>.</li>
+        <li><strong>Build an initial plan by 2028.</strong> Identify highest-priority early activities, supplier and infrastructure dependencies, investment, and long-lived hardware roots of trust. Communicate needs to suppliers.</li>
+        <li><strong>Migrate the highest priorities by 2031.</strong> The December 2026 NCSC statements focus on completing those highest-priority actions by 1 January 2031.</li>
+        <li><strong>Complete migration by 2035,</strong> while still working towards the published date if a small tail of rarely used technologies takes longer.</li>
+      </ol>
+      <p>The NCSC also recommends cryptographic agility: the ability to support alternative algorithm suites and to decide when traditional algorithms can be turned off. Traditional public-key cryptography and PQC are expected to co-exist for a period.</p>
+      <p>Financial firms can also read the joint PRA, FCA and Bank of England publication of 19 November 2026, <em>Effective practices: Cyber risk and resilience management relating to quantum computing</em>. The regulators state that those practices are not part of their formal expectations. The document describes identifying cryptographic methods, assets and third-party dependencies, and developing a prioritised migration plan. It does not replace the NCSC timeline.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>Is the NCSC PQC timeline a legal deadline in the UK?</summary>
+        <div class="faq-body"><p>The NCSC presents the dates as target dates and recommended activities. The guidance is aimed mainly at technical decision-makers and risk owners. Organisations should treat the dates as the UK planning baseline the NCSC has set, and check any sector regulator’s own publications separately.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What must be finished by 2028?</summary>
+        <div class="faq-body"><p>Define migration goals, carry out discovery, and build an initial plan. The plan should cover highest-priority activities, supplier and infrastructure dependencies, investment, long-lived hardware roots of trust, and communication of needs to suppliers.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What does 1 January 2031 refer to?</summary>
+        <div class="faq-body"><p>In the NCSC statements of 2 December and 30 December 2026, Richard Horne said organisations with high-value data, critical systems or complex technical dependencies should focus on completing the highest-priority actions by 1 January 2031.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Do NIST’s 2027, 2028 and 2032 dates apply in the UK?</summary>
+        <div class="faq-body"><p>NIST’s 30 December 2026 schedule is US federal guidance. It is not a UK legal requirement. It still matters because it names algorithm status changes, because ML-KEM, ML-DSA and SLH-DSA are the widely used PQC standards, and because US counterparties will plan against those dates.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Which algorithms should organisations plan to adopt?</summary>
+        <div class="faq-body"><p>The NCSC identifies ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205), alongside LMS and XMSS for more limited uses. For TLS 1.3, the NCSC recommends hybrid key exchange such as X25519MLKEM768 as an interim measure.</p></div>
+      </details>
+
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener">NCSC: Timelines for migration to post-quantum cryptography</a></li>
+        <li><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography" target="_blank" rel="noopener">NCSC: statement of 2 December 2026</a></li>
+        <li><a href="https://www.ncsc.gov.uk/news/statement-on-algorithms-requiring-post-quantum-cryptography-migration" target="_blank" rel="noopener">NCSC: statement of 30 December 2026</a></li>
+        <li><a href="https://www.ncsc.gov.uk/guidance/using-tls-to-protect-data" target="_blank" rel="noopener">NCSC: Using TLS to protect data</a></li>
+        <li><a href="https://csrc.nist.gov/projects/crypto-transitions" target="_blank" rel="noopener">NIST: Cryptographic Algorithm Transitions</a></li>
+        <li><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener">NIST: Transition timelines</a></li>
+        <li><a href="https://www.nist.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">NIST: USG follow-up joint statement on post-quantum cryptography, 30 December 2026</a></li>
+        <li><a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2026/november/effective-practices-cyber-risk-and-resilience-management-relating-to-quantum-computing" target="_blank" rel="noopener">Bank of England, PRA and FCA: Effective practices relating to quantum computing, 19 November 2026</a></li>
+      </ul>
+
+      <aside class="cta">
+        <h2>See Endpoint Discovery</h2>
+        <p>Launch the scanner to inventory quantum-vulnerable cryptography on public endpoints, then plan the move to post-quantum standards.</p>
+        <div class="actions">
+          <a class="btn" href="https://scan.securegrc.io" data-cta="article">Launch Scanner</a>
+          <a class="text-link" href="mailto:clinton@securegrc.io">Contact us <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a class="home" href="/" aria-label="SecureGRC home"><span class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 58" fill="currentColor" class="shield" aria-hidden="true"><circle cx="4" cy="4" r="3.25"/><circle cx="14" cy="4" r="3.25"/><circle cx="24" cy="4" r="3.25"/><circle cx="34" cy="4" r="3.25"/><circle cx="44" cy="4" r="3.25"/><circle cx="4" cy="14" r="3.25"/><circle cx="14" cy="14" r="3.25"/><circle cx="24" cy="14" r="3.25"/><circle cx="34" cy="14" r="3.25"/><circle cx="44" cy="14" r="3.25"/><circle cx="4" cy="24" r="3.25"/><circle cx="14" cy="24" r="3.25"/><circle cx="24" cy="24" r="3.25"/><circle cx="34" cy="24" r="3.25"/><circle cx="44" cy="24" r="3.25"/><circle cx="4" cy="34" r="3.25"/><circle cx="14" cy="34" r="3.25"/><circle cx="24" cy="34" r="3.4" fill="none" stroke="var(--dot)" stroke-width=".7"/><circle cx="24" cy="34" r="2.45" fill="var(--dot)"/><circle cx="34" cy="34" r="3.25"/><circle cx="44" cy="34" r="3.25"/><circle cx="14" cy="44" r="3.25"/><circle cx="24" cy="44" r="3.25"/><circle cx="34" cy="44" r="3.25"/><circle cx="24" cy="54" r="3.25"/></svg><span>Secure<span>GRC</span></span></span></a>
+      <nav aria-label="Footer">
+        <a href="https://scan.securegrc.io" data-cta="footer">Endpoint Discovery</a>
+        <a href="/blog/">Blog</a>
+        <a href="/glossary/">Glossary</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
+        <a href="https://www.linkedin.com/company/securegrc" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
+    </div>
+    <nav class="footer-guides" aria-label="Guides">
+      <span class="footer-guides-label">Guides</span>
+      <a href="/quantum-safe-compliance/">Quantum-Safe Compliance</a>
+      <a href="/what-is-ml-bom/">What is ML-BOM?</a>
+      <a href="/iso-42001-explained/">ISO 42001 Explained</a>
+      <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
+      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/vs/">Comparisons</a>
+    </nav>
+    <div class="footer-meta">
+      <span>© 2026 SecureGRC Ltd, London, United Kingdom</span>
+      <span>Outside-in public cryptography snapshot, not a penetration test.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
