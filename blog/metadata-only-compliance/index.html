@@ -78,7 +78,7 @@
           "name": "Does SecureGRC ever access model weights or training data?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Model weights, training data, and proprietary source code never enter SecureGRC — this is an architectural guarantee, not a policy promise. Extraction runs at the customer boundary and emits only structured metadata: architecture family, dataset lineage descriptors, evaluation results, dependency graphs, and license chains. Every downstream stage — threat assessment, control mapping, compliance evaluation, and evidence linking — operates exclusively on that metadata, so there is no code path through which an artifact could be ingested."
+            "text": "No. Model weights, training data, and proprietary source code never enter SecureGRC — this is an architectural guarantee, not a policy promise. Extraction runs at the customer boundary and emits only structured metadata: architecture family, dataset lineage descriptors, evaluation results, dependency graphs, and license chains. Analysis operates exclusively on that metadata, so there is no path through which an artifact could be ingested."
           }
         },
         {
@@ -94,7 +94,7 @@
           "name": "If the platform never saw the model, why should an auditor trust the results?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because trust rests on cryptography rather than on the platform. Every artifact SecureGRC produces — ML-BOMs, threat profiles, control mappings, gap analyses — is hashed with SHA-3, signed with ML-DSA (NIST FIPS 204), and anchored in a Merkle tree. An auditor verifies the signature and the Merkle inclusion proof using public keys alone: no platform account, no proprietary tooling, no reliance on SecureGRC's database. The evidence chain proves what metadata was assessed, when, and that nothing was altered afterward, and any claim can be re-derived from the customer's own systems."
+            "text": "Because trust rests on cryptography rather than on the platform. Evidence is signed with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently. An auditor verifies the signature using public keys alone: no platform account, no proprietary tooling, no reliance on SecureGRC's database. The evidence shows what metadata was assessed, when, and that nothing was altered afterward, and any claim can be re-derived from the customer's own systems."
           }
         },
         {
@@ -166,7 +166,7 @@
 
       <p class="lead"><strong>Metadata-only AI compliance</strong> is an architecture for AI governance in which the compliance platform never receives model weights, training data, or proprietary source code. Every assessment — threat analysis, control mapping, gap evaluation, evidence generation — runs on structured metadata extracted inside the customer's own boundary: the model's architecture family, dataset lineage descriptors, evaluation results, dependency graph, and license chain. The artifacts stay put. What leaves is a description, and the description turns out to be everything a compliance evaluation actually needs.</p>
 
-      <p>That last claim sounds too convenient, so this essay argues it properly: why artifact-ingesting governance tools stall in procurement, why metadata is sufficient rather than merely acceptable, how the pipeline works end to end, and why the obvious objection — "if you never saw the model, why trust the audit?" — has a cryptographic answer rather than a rhetorical one.</p>
+      <p>That last claim sounds too convenient, so this essay argues it properly: why artifact-ingesting governance tools stall in procurement, why metadata is sufficient rather than merely acceptable, how metadata-only compliance works in practice, and why the obvious objection — "if you never saw the model, why trust the audit?" — has a cryptographic answer rather than a rhetorical one.</p>
 
       <h2>Why do legal and security teams block AI governance tools?</h2>
       <p>Start with the tension nobody in AI governance likes to name. To prove a system is compliant, the traditional playbook says: give the assessor access. Upload the model. Share the training corpus. Grant the vendor's platform a service account into your ML infrastructure. Every step of that playbook was written for a world where the thing being audited — a financial ledger, a server configuration — was not itself the company's most valuable secret.</p>
@@ -192,7 +192,7 @@
       </div>
 
       <h2>How does metadata-only compliance work in practice?</h2>
-      <p>SecureGRC's implementation is a four-part chain, and the order matters: extraction produces the inventory, the inventory feeds the pipeline, the pipeline emits signed evidence.</p>
+      <p>SecureGRC's implementation keeps four things in view: extraction produces the inventory, the inventory supports the compliance work, and the work emits signed evidence.</p>
 
       <h3>1. Extraction at the customer boundary</h3>
       <p>Extraction runs where the models live — inside the customer's environment. It reads model configurations, training manifests, evaluation reports, and dependency lockfiles, and emits structured metadata: architecture descriptors, dataset lineage, eval results, the dependency graph, the license chain. The weights, the corpus, and the source code are never read into anything that leaves the boundary. This is the architectural guarantee that unblocks procurement: there is no code path by which an artifact can reach SecureGRC, so the data-processing addendum covers metadata and nothing else.</p>
@@ -200,19 +200,19 @@
       <h3>2. The ML-BOM: metadata with a standard shape</h3>
       <p>Extracted metadata is assembled into a <a href="/what-is-ml-bom/">Machine Learning Bill of Materials</a> — a formal inventory of the model's components, datasets, dependencies, and licenses, aligned with the CycloneDX standard (which has supported ML-BOMs since v1.5) and SPDX. The standard shape is the point: an ML-BOM is comparable across models, diffable across versions, and consumable by any downstream tool. It is the model's compliance passport — rich enough to audit against, and safe enough to hand to a regulator, a customer, or an acquirer, precisely because it contains no IP.</p>
 
-      <h3>3. The TCCE pipeline: from inventory to evaluation</h3>
-      <p>The ML-BOM feeds SecureGRC's <a href="/glossary/tcce/">TCCE engine</a> — a sequential pipeline of <strong>Threat assessment → Control mapping → Compliance evaluation → Evidence linking</strong>. Threat assessment derives an adversarial threat profile mapped to MITRE ATLAS from the system's architecture and exposure. Control mapping connects those threats and the organization's obligations to the ISO/IEC 42001 control library. Compliance evaluation scores the current posture against those controls and surfaces gaps. Evidence linking binds every conclusion to the specific metadata that supports it. Because the stages are sequential and independently testable, an auditor can inspect each hand-off — which threats produced which control requirements, which metadata satisfied which control — rather than trusting an opaque score.</p>
+      <h3>3. TCCE: threat, control, compliance and evidence</h3>
+      <p>The ML-BOM supports SecureGRC's <a href="/glossary/tcce/">TCCE</a> approach. Threat context draws on MITRE ATLAS. Controls relate to ISO/IEC 42001. Compliance work surfaces gaps against those controls. Evidence binds each conclusion to the metadata that supports it, rather than asking an auditor to trust an opaque score.</p>
 
-      <h3>4. Signed, anchored evidence</h3>
-      <p>Every artifact the pipeline emits — ML-BOMs, threat profiles, mappings, gap analyses, posture reports — is hashed with SHA-3, signed with ML-DSA (the lattice-based signature scheme NIST standardized as ML-DSA in FIPS 204, August 2024), and anchored into a Merkle tree. The result is a <a href="/quantum-safe-compliance/">quantum-safe evidence chain</a>: tamper-evident today, and still verifiable at the end of a ten-year retention window, after the classical signature algorithms have aged out.</p>
+      <h3>4. Signed evidence</h3>
+      <p>Evidence is signed with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently. The result is a <a href="/quantum-safe-compliance/">quantum-safe evidence trail</a>: tamper-evident today, and still verifiable at the end of a ten-year retention window, after the classical signature algorithms have aged out.</p>
 
       <h2>If you never saw the model, why should anyone trust the audit?</h2>
       <p>This is the objection that deserves the most respect, so take it at full strength: a platform that never touches the artifact is, by construction, trusting the metadata it is given. Doesn't that just relocate the trust problem?</p>
       <p>It relocates it, yes — to a place where it can actually be solved. Consider what "trust" means for the artifact-ingesting alternative. The vendor holds your weights and tells you its analysis is correct; you trust its models, its pipeline, its access controls, and its database, none of which you can inspect. The audit's integrity rests on the operator's word. That is a trust problem with no solution other than hope and contract law.</p>
       <p>Metadata-only architecture replaces that with two verifiable guarantees:</p>
       <ul>
-        <li><strong>The evidence chain is cryptographically closed.</strong> Every artifact is ML-DSA-signed and Merkle-anchored at creation. An auditor holding the artifact, its signature, and its inclusion proof verifies both — using <em>public keys alone</em>. No SecureGRC account, no proprietary verifier, no network call, no dependence on the platform's continued existence or honesty. If any record was altered after the fact, the arithmetic fails. The platform is mathematically incapable of quietly rewriting its own audit trail.</li>
-        <li><strong>The claims are grounded and re-derivable.</strong> Because extraction runs in the customer's environment against the customer's own systems of record, every metadata claim in the ML-BOM traces to a source the auditor can independently check — the training manifest, the eval report, the lockfile. The TCCE pipeline then links each compliance conclusion to the specific metadata supporting it. An auditor who doubts a claim doesn't have to trust SecureGRC; they re-derive it at the source, on-site, without any artifact ever having traveled.</li>
+        <li><strong>The evidence is independently verifiable.</strong> Evidence is signed with post-quantum signatures (NIST FIPS 204). An auditor holding the artifact, its signature, and the public key can verify it — using <em>public keys alone</em>. No SecureGRC account, no proprietary verifier, no network call, no dependence on the platform's continued existence or honesty. If any record was altered after the fact, verification fails.</li>
+        <li><strong>The claims are grounded and re-derivable.</strong> Because extraction runs in the customer's environment against the customer's own systems of record, every metadata claim in the ML-BOM traces to a source the auditor can independently check — the training manifest, the eval report, the lockfile. TCCE then keeps each compliance conclusion related to the metadata supporting it. An auditor who doubts a claim doesn't have to trust SecureGRC; they re-derive it at the source, on-site, without any artifact ever having traveled.</li>
       </ul>
       <p>Notice what this does to the original question. "Why trust an audit from a platform that never saw the model?" becomes "why trust an audit you can verify yourself?" — which is no longer an objection. Traditional audits ask you to trust the auditor because they saw everything. Cryptographically verified metadata audits ask you to trust no one, because everything material is checkable. Between those two, the second is the stronger assurance model, not the weaker one.</p>
 
@@ -229,7 +229,7 @@
           <tr><td>Vendor breach blast radius</td><td class="yes">Metadata about models — descriptive, non-executable, non-reconstructive</td><td class="no">Concentrated store of many customers' models and data; a single high-value target</td></tr>
           <tr><td>Procurement and security review</td><td class="yes">Standard SaaS review; DPA covers metadata only</td><td class="no">IP counsel, data-transfer analysis, breach-liability negotiation; quarters of delay</td></tr>
           <tr><td>Cross-border and data residency</td><td class="yes">Artifacts never move, so residency constraints stay satisfied by default</td><td class="warn">Artifact transfer may trigger GDPR, sectoral, or export-control analysis</td></tr>
-          <tr><td>Verifiability of evidence</td><td class="yes">ML-DSA-signed, SHA-3 hashed, Merkle-anchored; verifiable with public keys alone</td><td class="no">Platform database as the record; integrity rests on operator trust</td></tr>
+          <tr><td>Verifiability of evidence</td><td class="yes">Signed with post-quantum signatures (NIST FIPS 204); verifiable with public keys alone</td><td class="no">Platform database as the record; integrity rests on operator trust</td></tr>
           <tr><td>Third-party and vendor-model audits</td><td class="yes">Vendors share signed ML-BOMs without disclosing the model</td><td class="no">Requires vendors to hand artifacts to your tooling — usually a non-starter</td></tr>
         </tbody>
       </table>
@@ -251,7 +251,7 @@
 
       <details class="faq-item">
         <summary>Does SecureGRC ever access model weights or training data?</summary>
-        <div class="faq-body"><p>No. Model weights, training data, and proprietary source code never enter SecureGRC — this is an architectural guarantee, not a policy promise. Extraction runs at the customer boundary and emits only structured metadata: architecture family, dataset lineage descriptors, evaluation results, dependency graphs, and license chains. Every downstream stage — threat assessment, control mapping, compliance evaluation, and evidence linking — operates exclusively on that metadata, so there is no code path through which an artifact could be ingested.</p></div>
+        <div class="faq-body"><p>No. Model weights, training data, and proprietary source code never enter SecureGRC — this is an architectural guarantee, not a policy promise. Extraction runs at the customer boundary and emits only structured metadata: architecture family, dataset lineage descriptors, evaluation results, dependency graphs, and license chains. Analysis operates exclusively on that metadata, so there is no path through which an artifact could be ingested.</p></div>
       </details>
 
       <details class="faq-item">
@@ -261,7 +261,7 @@
 
       <details class="faq-item">
         <summary>If the platform never saw the model, why should an auditor trust the results?</summary>
-        <div class="faq-body"><p>Because trust rests on cryptography rather than on the platform. Every artifact SecureGRC produces — ML-BOMs, threat profiles, control mappings, gap analyses — is hashed with SHA-3, signed with ML-DSA (NIST FIPS 204), and anchored in a Merkle tree. An auditor verifies the signature and the Merkle inclusion proof using public keys alone: no platform account, no proprietary tooling, no reliance on SecureGRC's database. The evidence chain proves what metadata was assessed, when, and that nothing was altered afterward, and any claim can be re-derived from the customer's own systems.</p></div>
+        <div class="faq-body"><p>Because trust rests on cryptography rather than on the platform. Evidence is signed with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently. An auditor verifies the signature using public keys alone: no platform account, no proprietary tooling, no reliance on SecureGRC's database. The evidence shows what metadata was assessed, when, and that nothing was altered afterward, and any claim can be re-derived from the customer's own systems.</p></div>
       </details>
 
       <details class="faq-item">

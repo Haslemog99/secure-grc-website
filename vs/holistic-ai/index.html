@@ -86,7 +86,7 @@
           "name": "Does Holistic AI support ISO/IEC 42001?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Holistic AI lists ISO/IEC 42001 among the frameworks its platform maps to, alongside the EU AI Act and the NIST AI Risk Management Framework. The difference is architectural: for Holistic AI, ISO/IEC 42001 is one supported framework within a broad governance suite, while SecureGRC's control library is built around ISO/IEC 42001 specifically, with every control connected to MITRE ATLAS threat profiles and cryptographically signed evidence through the TCCE pipeline."
+            "text": "Yes. Holistic AI lists ISO/IEC 42001 among the frameworks its platform maps to, alongside the EU AI Act and the NIST AI Risk Management Framework. The difference is architectural: for Holistic AI, ISO/IEC 42001 is one supported framework within a broad governance suite, while SecureGRC is built around ISO/IEC 42001 specifically, with controls connected to MITRE ATLAS threat profiles and cryptographically signed evidence."
           }
         },
         {
@@ -102,7 +102,7 @@
           "name": "Do I have to share model weights or training data with SecureGRC?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. SecureGRC's architecture is metadata-only: model weights, training data, and proprietary IP never enter the platform. All analysis — threat assessment, control mapping, compliance evaluation, and evidence linking — runs on extracted metadata such as architecture descriptors, dataset provenance, and dependency and deployment context, captured in an ML-BOM aligned with CycloneDX and SPDX."
+            "text": "No. SecureGRC's architecture is metadata-only: model weights, training data, and proprietary IP never enter the platform. Analysis runs on extracted metadata such as architecture descriptors, dataset provenance, and dependency and deployment context, captured in an ML-BOM aligned with CycloneDX and SPDX."
           }
         },
         {
@@ -110,7 +110,7 @@
           "name": "Why does post-quantum cryptography matter for compliance evidence?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Because compliance evidence must stay verifiable for years, sometimes a decade or more, and classical digital signatures are exactly what a future quantum computer is expected to break. Records signed today with classical algorithms could become forgeable within their own retention window, at which point a valid signature no longer proves a record is genuine. SecureGRC signs every artifact with ML-DSA, the lattice-based signature scheme standardized by NIST as FIPS 204 (ML-DSA) in August 2024, hashes it with SHA-3, and anchors it in a Merkle tree, so evidence remains verifiable with public keys alone."
+            "text": "Because compliance evidence must stay verifiable for years, sometimes a decade or more, and classical digital signatures are exactly what a future quantum computer is expected to break. Records signed today with classical algorithms could become forgeable within their own retention window, at which point a valid signature no longer proves a record is genuine. SecureGRC signs evidence with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently."
           }
         },
         {
@@ -118,7 +118,7 @@
           "name": "Can SecureGRC and Holistic AI be used together?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In principle, yes, because they concentrate on different layers. Holistic AI's auditing and testing produce findings about model behavior; SecureGRC's TCCE pipeline produces threat-mapped, control-linked, cryptographically signed evidence about compliance posture. An organization could run behavioral audits in one and maintain its ISO/IEC 42001 evidence chain in the other. SecureGRC is in early access, so integration today means exporting and importing artifacts rather than a native connector."
+            "text": "In principle, yes, because they concentrate on different layers. Holistic AI's auditing and testing produce findings about model behavior; SecureGRC produces threat-mapped, control-linked, cryptographically signed evidence about compliance posture. An organization could run behavioral audits in one and maintain its ISO/IEC 42001 evidence chain in the other. SecureGRC is in early access, so integration today means exporting and importing artifacts rather than a native connector."
           }
         }
       ]
@@ -193,9 +193,9 @@
       <p>Those are real strengths, and this comparison does not pretend otherwise. If your immediate problem is "we need a defensible bias audit of a hiring algorithm" or "we need a governance program stood up across hundreds of AI systems with regulatory intelligence behind it," Holistic AI is a credible, established answer.</p>
 
       <h2>What is SecureGRC?</h2>
-      <p>SecureGRC is a quantum-safe AI compliance automation platform, currently an MVP in early access. It is deliberately narrow where incumbents are broad. Instead of an all-purpose governance suite, it runs one pipeline — the <a href="/glossary/tcce/">TCCE engine</a> — through four sequential, independently testable and auditable stages: <strong>Threat assessment</strong> (profiling each AI system against MITRE ATLAS adversarial tactics and techniques), <strong>Control mapping</strong> (connecting those threats to an ISO/IEC 42001 control library), <strong>Compliance evaluation</strong> (gap analysis and compliance posture reporting), and <strong>Evidence linking</strong> (binding every satisfied control to verifiable artifacts).</p>
-      <p>Two architectural decisions define the product. First, <strong>metadata-only analysis</strong>: model weights, training data, and proprietary IP never enter SecureGRC. Everything the platform computes is derived from extracted metadata — architecture descriptors, dataset provenance, dependency and deployment context — captured in a <a href="/what-is-ml-bom/">Machine Learning Bill of Materials</a> aligned with the CycloneDX (which has supported ML-BOMs since v1.5) and SPDX standards. Second, <strong>post-quantum evidence integrity</strong>: every artifact is signed with ML-DSA (standardized by NIST as FIPS 204, also known as ML-DSA, in August 2024), hashed with SHA-3, and anchored in a Merkle tree. An auditor or regulator can verify the entire evidence chain with public keys alone.</p>
-      <p>The product surfaces are a React dashboard, an ML-BOM Explorer, and a cryptographically verified audit trail, on a FastAPI and PostgreSQL backend. SecureGRC is honest about its stage: it is new, it has no decade of enterprise deployments behind it, and it is not trying to be a broad governance suite. It is purpose-built for one job — producing threat-mapped, control-linked, cryptographically verifiable ISO/IEC 42001 compliance evidence from metadata alone.</p>
+      <p>SecureGRC is a quantum-safe AI compliance automation platform, currently an MVP in early access. It is deliberately narrow where incumbents are broad. Instead of an all-purpose governance suite, it covers <a href="/glossary/tcce/">TCCE</a>: threat, control, compliance and evidence. Threat context draws on MITRE ATLAS. Controls relate to ISO/IEC 42001. Compliance work includes gap analysis and posture reporting. Evidence is signed so a third party can verify it.</p>
+      <p>Two architectural decisions define the product. First, <strong>metadata-only analysis</strong>: model weights, training data, and proprietary IP never enter SecureGRC. Everything the platform computes is derived from extracted metadata — architecture descriptors, dataset provenance, dependency and deployment context — captured in a <a href="/what-is-ml-bom/">Machine Learning Bill of Materials</a> aligned with the CycloneDX (which has supported ML-BOMs since v1.5) and SPDX standards. Second, <strong>post-quantum evidence integrity</strong>: evidence is signed with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently.</p>
+      <p>SecureGRC is honest about its stage: it is new, it has no decade of enterprise deployments behind it, and it is not trying to be a broad governance suite. It is purpose-built for one job — producing threat-mapped, control-linked, cryptographically verifiable ISO/IEC 42001 compliance evidence from metadata alone.</p>
 
       <h2>How do SecureGRC and Holistic AI compare feature by feature?</h2>
       <p>The table below uses the same rows as our other comparison pages — <a href="/vs/credo-ai/">SecureGRC vs Credo AI</a> and <a href="/vs/onetrust/">SecureGRC vs OneTrust</a> — so you can read all three side by side. Where a capability is not documented in a vendor's public materials, the table says so rather than asserting its absence.</p>
@@ -221,7 +221,7 @@
           </tr>
           <tr>
             <td>ISO/IEC 42001 support</td>
-            <td><span class="yes">Native</span> — dedicated control library with gap analysis and posture reporting</td>
+            <td><span class="yes">Native</span> — ISO/IEC 42001 controls with gap analysis and posture reporting</td>
             <td><span class="yes">Yes</span> — one of several supported frameworks</td>
           </tr>
           <tr>
@@ -236,7 +236,7 @@
           </tr>
           <tr>
             <td>ML-BOM generation (CycloneDX / SPDX)</td>
-            <td><span class="yes">Yes</span> — core artifact, with a dedicated ML-BOM Explorer</td>
+            <td><span class="yes">Yes</span> — core artifact, aligned with CycloneDX and SPDX</td>
             <td><span class="no">Not documented</span> — inventory-centric rather than BOM-standard-centric</td>
           </tr>
           <tr>
@@ -246,12 +246,12 @@
           </tr>
           <tr>
             <td>Post-quantum signed evidence</td>
-            <td><span class="yes">Yes</span> — ML-DSA (FIPS 204), SHA-3, Merkle-anchored</td>
+            <td><span class="yes">Yes</span> — ML-DSA (FIPS 204), independently verifiable</td>
             <td><span class="no">Not documented</span></td>
           </tr>
           <tr>
             <td>Regulatory research tooling</td>
-            <td><span class="no">No</span> — focused control library, not a policy intelligence hub</td>
+            <td><span class="no">No</span> — focused on ISO/IEC 42001 evidence, not a policy intelligence hub</td>
             <td><span class="yes">Yes</span> — Holistic AI Tracker, active policy research team</td>
           </tr>
           <tr>
@@ -274,30 +274,24 @@
       <h3>Choose SecureGRC if…</h3>
       <ul>
         <li><strong>Your models cannot leave your environment.</strong> SecureGRC's <a href="/blog/metadata-only-compliance/">metadata-only architecture</a> means weights, training data, and proprietary IP never enter the platform — the compliance workflow runs entirely on extracted metadata. For frontier labs, defense contractors, and IP-sensitive enterprises, this removes the biggest blocker to adopting any compliance tool.</li>
-        <li><strong>You need standards-aligned ML-BOMs.</strong> SecureGRC generates Machine Learning Bills of Materials aligned with CycloneDX and SPDX as a first-class artifact, browsable in the ML-BOM Explorer — the supply-chain transparency format customers and regulators increasingly request.</li>
+        <li><strong>You need standards-aligned ML-BOMs.</strong> SecureGRC generates Machine Learning Bills of Materials aligned with CycloneDX and SPDX as a first-class artifact — the supply-chain transparency format customers and regulators increasingly request.</li>
         <li><strong>You want threat-driven compliance, not checklist compliance.</strong> Every ISO/IEC 42001 control mapping starts from a MITRE ATLAS threat profile, so gap analysis answers "which named adversary behaviors are we exposed to?" — see our <a href="/iso-42001-vs-mitre-atlas/">ATLAS-to-ISO-42001 crosswalk</a> for how that mapping works.</li>
         <li><strong>Your evidence must outlive today's cryptography.</strong> Compliance records retained for five to ten years will live into the era of cryptographically relevant quantum computers. SecureGRC signs everything with FIPS 204 ML-DSA now, so the audit trail stays verifiable — and forgery-resistant — for its whole retention window.</li>
-        <li><strong>ISO/IEC 42001 is your anchor standard.</strong> If your program centers on the AI management system standard — increasingly the organizational backbone for EU AI Act readiness — SecureGRC's control library, gap analysis, and posture reporting are built around it specifically. Our guide to <a href="/iso-42001-explained/">ISO/IEC 42001</a> explains the standard in depth.</li>
+        <li><strong>ISO/IEC 42001 is your anchor standard.</strong> If your program centers on the AI management system standard — increasingly the organizational backbone for EU AI Act readiness — SecureGRC's gap analysis and posture reporting are built around it specifically. Our guide to <a href="/iso-42001-explained/">ISO/IEC 42001</a> explains the standard in depth.</li>
       </ul>
 
       <h2>What makes SecureGRC's post-quantum evidence different?</h2>
       <p>Most governance platforms treat evidence storage as a solved problem: documents in a database, maybe classically signed, access-controlled and logged. That is fine until you consider the lifespan of compliance evidence. An ISO/IEC 42001 certification cycle, an EU AI Act conformity file, or a regulator's records-retention requirement can keep an artifact legally significant for a decade. Classical signature schemes such as RSA and ECDSA are precisely the algorithms a sufficiently capable quantum computer is expected to break — which means evidence signed with them today could become forgeable within its own retention window. An adversary, or a motivated litigant, could then manufacture "historical" records indistinguishable from real ones.</p>
-      <p>SecureGRC's answer is to make evidence integrity quantum-resistant from day one:</p>
-      <ul>
-        <li><strong>ML-DSA signatures.</strong> Every artifact — threat profile, control mapping, evaluation result, ML-BOM — is signed with the lattice-based scheme NIST standardized as FIPS 204 (ML-DSA) in August 2024.</li>
-        <li><strong>SHA-3 hashing.</strong> Artifact contents are digested with SHA-3, giving conservative security margins against both classical and quantum attacks on hash functions.</li>
-        <li><strong>Merkle tree anchoring.</strong> Signed hashes are anchored in a Merkle tree, so tampering with any single artifact breaks the chain visibly, and any artifact's inclusion can be proven independently.</li>
-        <li><strong>Public-key-only verification.</strong> A third party — auditor, regulator, customer — verifies the entire trail with public keys alone. No SecureGRC account, no platform trust, no access to your systems required.</li>
-      </ul>
+      <p>SecureGRC's answer is to make evidence integrity quantum-resistant from day one. Evidence is signed with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently. A third party — auditor, regulator, customer — verifies the trail with public keys alone. No SecureGRC account, no platform trust, no access to your systems required.</p>
       <p>To be fair to the other side of this comparison: Holistic AI's public materials do not document a comparable cryptographic evidence layer, but signature schemes are also not the problem Holistic AI set out to solve. Its assurance value lives in the rigor of the audits themselves. The distinction matters when the question shifts from "was this system assessed?" to "can you prove, years from now, that this exact record existed in this exact form?" Our <a href="/quantum-safe-compliance/">quantum-safe compliance guide</a> covers the harvest-now-decrypt-later threat model behind this design in detail.</p>
 
       <h2>Why does metadata-only architecture matter?</h2>
       <p>Every AI compliance tool faces the same cold-start question from security teams: <em>what do we have to send you?</em> For platforms that test model behavior directly, the honest answer involves meaningful access — model outputs at minimum, and often historical decision data, evaluation datasets, or API access to the model itself. That is not a criticism; you cannot measure disparate impact without decision data, and you cannot red-team an LLM without querying it. Behavioral auditing has an irreducible access requirement.</p>
-      <p>SecureGRC starts from the opposite constraint: assume the model can never be shared. The platform's entire analysis — ATLAS threat profiling, ISO/IEC 42001 control mapping, gap analysis, evidence linking — operates on extracted metadata: model family and architecture descriptors, training approach, dataset provenance records, dependency inventories, and deployment context. That metadata is captured in an ML-BOM, and the ML-BOM is what SecureGRC analyzes. The consequences are practical:</p>
+      <p>SecureGRC starts from the opposite constraint: assume the model can never be shared. The platform's analysis operates on extracted metadata: model family and architecture descriptors, training approach, dataset provenance records, dependency inventories, and deployment context. That metadata is captured in an ML-BOM, and the ML-BOM is what SecureGRC analyzes. The consequences are practical:</p>
       <ul>
         <li><strong>No IP exposure.</strong> Weights, training corpora, and proprietary methods stay inside your perimeter. There is nothing sensitive for a vendor breach to leak, because nothing sensitive was ever transferred.</li>
         <li><strong>Faster security review.</strong> A tool that ingests metadata files clears vendor risk assessment on very different terms than one that requires model access.</li>
-        <li><strong>Regeneration per release.</strong> Because the input is an ML-BOM rather than a live testing engagement, the full compliance pipeline re-runs automatically whenever the system changes — retraining, dataset swap, dependency bump — rather than per audit cycle.</li>
+        <li><strong>Regeneration per release.</strong> Because the input is an ML-BOM rather than a live testing engagement, compliance work can be refreshed whenever the system changes — retraining, dataset swap, dependency bump — rather than per audit cycle.</li>
       </ul>
       <p>The trade-off is symmetrical and worth stating plainly: metadata-only analysis cannot detect a biased output distribution, and behavioral testing cannot produce a supply-chain bill of materials. The two architectures answer different questions, which is why some organizations will legitimately run both.</p>
 
@@ -313,7 +307,7 @@
       <details class="faq-item">
         <summary>Does Holistic AI support ISO/IEC 42001?</summary>
         <div class="faq-body">
-          <p>Yes. Holistic AI lists ISO/IEC 42001 among the frameworks its platform maps to, alongside the EU AI Act and the NIST AI Risk Management Framework. The difference is architectural: for Holistic AI, ISO/IEC 42001 is one supported framework within a broad governance suite, while SecureGRC's control library is built around ISO/IEC 42001 specifically, with every control connected to MITRE ATLAS threat profiles and cryptographically signed evidence through the TCCE pipeline.</p>
+          <p>Yes. Holistic AI lists ISO/IEC 42001 among the frameworks its platform maps to, alongside the EU AI Act and the NIST AI Risk Management Framework. The difference is architectural: for Holistic AI, ISO/IEC 42001 is one supported framework within a broad governance suite, while SecureGRC is built around ISO/IEC 42001 specifically, with controls connected to MITRE ATLAS threat profiles and cryptographically signed evidence.</p>
         </div>
       </details>
 
@@ -327,21 +321,21 @@
       <details class="faq-item">
         <summary>Do I have to share model weights or training data with SecureGRC?</summary>
         <div class="faq-body">
-          <p>No. SecureGRC's architecture is metadata-only: model weights, training data, and proprietary IP never enter the platform. All analysis — threat assessment, control mapping, compliance evaluation, and evidence linking — runs on extracted metadata such as architecture descriptors, dataset provenance, and dependency and deployment context, captured in an ML-BOM aligned with CycloneDX and SPDX.</p>
+          <p>No. SecureGRC's architecture is metadata-only: model weights, training data, and proprietary IP never enter the platform. Analysis runs on extracted metadata such as architecture descriptors, dataset provenance, and dependency and deployment context, captured in an ML-BOM aligned with CycloneDX and SPDX.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Why does post-quantum cryptography matter for compliance evidence?</summary>
         <div class="faq-body">
-          <p>Because compliance evidence must stay verifiable for years, sometimes a decade or more, and classical digital signatures are exactly what a future quantum computer is expected to break. Records signed today with classical algorithms could become forgeable within their own retention window, at which point a valid signature no longer proves a record is genuine. SecureGRC signs every artifact with ML-DSA, the lattice-based signature scheme standardized by NIST as FIPS 204 (ML-DSA) in August 2024, hashes it with SHA-3, and anchors it in a Merkle tree, so evidence remains verifiable with public keys alone.</p>
+          <p>Because compliance evidence must stay verifiable for years, sometimes a decade or more, and classical digital signatures are exactly what a future quantum computer is expected to break. Records signed today with classical algorithms could become forgeable within their own retention window, at which point a valid signature no longer proves a record is genuine. SecureGRC signs evidence with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently.</p>
         </div>
       </details>
 
       <details class="faq-item">
         <summary>Can SecureGRC and Holistic AI be used together?</summary>
         <div class="faq-body">
-          <p>In principle, yes, because they concentrate on different layers. Holistic AI's auditing and testing produce findings about model behavior; SecureGRC's TCCE pipeline produces threat-mapped, control-linked, cryptographically signed evidence about compliance posture. An organization could run behavioral audits in one and maintain its ISO/IEC 42001 evidence chain in the other. SecureGRC is in early access, so integration today means exporting and importing artifacts rather than a native connector.</p>
+          <p>In principle, yes, because they concentrate on different layers. Holistic AI's auditing and testing produce findings about model behavior; SecureGRC produces threat-mapped, control-linked, cryptographically signed evidence about compliance posture. An organization could run behavioral audits in one and maintain its ISO/IEC 42001 evidence chain in the other. SecureGRC is in early access, so integration today means exporting and importing artifacts rather than a native connector.</p>
         </div>
       </details>
 

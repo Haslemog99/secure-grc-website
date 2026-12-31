@@ -102,7 +102,7 @@
           "name": "Does Quantum Intelligence replace SecureGRC's GRC and AI governance product?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The original SecureGRC platform covers GRC, risk intelligence, evidence, compliance and AI governance, including ISO/IEC 42001, AI risk and the Threat-Control Correlation Engine. It stands on its own. Quantum Intelligence is a second product line and also stands on its own. Both use one shared intelligence layer: metadata, a deterministic policy engine, evidence provenance and auditability."
+            "text": "No. The original SecureGRC platform covers GRC, risk intelligence, evidence, compliance and AI governance, including ISO/IEC 42001, AI risk and TCCE (Threat, Control, Compliance, Evidence). It stands on its own. Quantum Intelligence is a second product line and also stands on its own. Both work from metadata and keep auditable evidence."
           }
         }
       ]
@@ -164,19 +164,12 @@
         <p class="subtitle">Why harvest now, decrypt later is a present problem, what NIST, the NCSC and the G7 have actually published, and what SecureGRC Quantum Intelligence does. It is in early access. It is not a scanner.</p>
       </header>
 
-      <p class="lead"><strong>Quantum Intelligence</strong> is a second SecureGRC product line. It governs cryptographic inventory, post-quantum risk and migration. The original SecureGRC platform, GRC and AI governance, stays a product in its own right. The two share one intelligence layer. This post is the announcement. It also says what we are not claiming.</p>
+      <p class="lead"><strong>Quantum Intelligence</strong> is a second SecureGRC product line. It governs cryptographic inventory, post-quantum risk and migration. The original SecureGRC platform, GRC and AI governance, stays a product in its own right. This post is the announcement. It also says what we are not claiming.</p>
 
       <h2>What stays the same</h2>
-      <p>SecureGRC, the original product, covers GRC, risk intelligence, evidence, compliance and AI governance. Inside that product, AI Security covers ISO/IEC 42001, AI risk, and TCCE (the Threat-Control Correlation Engine). You can use it without Quantum Intelligence. It is in early access. The <a href="/blog/metadata-only-compliance/">metadata-only compliance</a> essay still describes how that product works: model weights and training data do not enter the platform.</p>
+      <p>SecureGRC, the original product, covers GRC, risk intelligence, evidence, compliance and AI governance. Inside that product, AI Security covers ISO/IEC 42001, AI risk, and TCCE (Threat, Control, Compliance, Evidence). You can use it without Quantum Intelligence. It is in early access. The <a href="/blog/metadata-only-compliance/">metadata-only compliance</a> essay still describes how that product works: model weights and training data do not enter the platform.</p>
       <p>Quantum Intelligence does not replace that product, and it does not depend on it. A team that only needs post-quantum migration governance can start with Quantum Intelligence. A team that only needs AI governance can ignore it.</p>
-      <p>Both products use the same intelligence layer:</p>
-      <ul>
-        <li><strong>Metadata.</strong> Decisions run on descriptions and inventories, not on model weights or private keys.</li>
-        <li><strong>A deterministic policy engine.</strong> The same inputs and the same rules produce the same result, and a finding points back to the rule that fired.</li>
-        <li><strong>Evidence provenance.</strong> Records are hashed, signed and anchored.</li>
-        <li><strong>Auditability.</strong> An auditor can follow a conclusion to the metadata and the rule behind it.</li>
-      </ul>
-      <p>Signing audit evidence with ML-DSA, so the record stays verifiable, is part of that shared layer. It is explained on the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page. Quantum Intelligence is a different job: the cryptographic estate, and the migration off quantum-vulnerable public-key cryptography. Do not read one as the other.</p>
+      <p>Both products work from metadata rather than from model weights or private keys, and both keep auditable evidence. Evidence is signed with post-quantum signatures (NIST FIPS 204) so auditors can verify it independently. That is explained on the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page. Quantum Intelligence is a different job: the cryptographic estate, and the migration off quantum-vulnerable public-key cryptography. Do not read one as the other.</p>
 
       <h2>Why post-quantum cryptography matters now</h2>
       <p>A cryptographically relevant quantum computer, one large enough to run Shor's algorithm against today's public-key cryptography, does not have a known arrival date. That uncertainty is not a reason to wait, because of an attack that does not need the computer to exist yet.</p>
@@ -237,9 +230,9 @@
       <ul>
         <li>It does not scan networks, endpoints or source repositories, and it does not replace the discovery tools you already run.</li>
         <li>It ingests open <a href="https://cyclonedx.org/">CycloneDX</a> CBOM inventories, including a CBOM those tools export. A CBOM is a cryptography bill of materials: an inventory of cryptographic assets, not a copy of your keys.</li>
-        <li>It calculates explainable quantum risk from that inventory. A finding names the inventory item and the rule that produced it. The policy engine is deterministic: the same inventory and the same rules produce the same result.</li>
+        <li>It calculates explainable quantum risk from that inventory. A finding names the inventory item and the reason it was raised.</li>
         <li>It prioritises migration, so the highest-priority items are visible first. You can hold that order next to the NCSC milestones. The milestones remain the NCSC's, not ours.</li>
-        <li>It keeps auditable evidence on the shared intelligence layer, so the assessment can be checked later. It does not collect private keys or plaintext.</li>
+        <li>It keeps auditable evidence, so the assessment can be checked later. It does not collect private keys or plaintext.</li>
       </ul>
       <p>If you do not yet have a CBOM, the assessment does not invent one by scanning you. Discovery remains your existing tools, or the discovery work the NCSC describes as part of the plan to 2028. Quantum Intelligence starts once there is an inventory to govern.</p>
 
@@ -271,7 +264,7 @@
 
       <details class="faq-item">
         <summary>Does Quantum Intelligence replace the GRC and AI governance product?</summary>
-        <div class="faq-body"><p>No. The original SecureGRC platform covers GRC, risk intelligence, evidence, compliance and AI governance, including ISO/IEC 42001, AI risk and the Threat-Control Correlation Engine. It stands on its own. Quantum Intelligence is a second product line and also stands on its own. Both use one shared intelligence layer: metadata, a deterministic policy engine, evidence provenance and auditability. Evidence signing is described on the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page.</p></div>
+        <div class="faq-body"><p>No. The original SecureGRC platform covers GRC, risk intelligence, evidence, compliance and AI governance, including ISO/IEC 42001, AI risk and TCCE (Threat, Control, Compliance, Evidence). It stands on its own. Quantum Intelligence is a second product line and also stands on its own. Both work from metadata and keep auditable evidence. Evidence signing is described on the <a href="/quantum-safe-compliance/">quantum-safe compliance</a> page.</p></div>
       </details>
 
       <aside class="cta">
