@@ -116,7 +116,7 @@
 <p>SecureGRC Ltd ("SecureGRC", "we", "us", "our") is committed to protecting the privacy of visitors to our website (securegrc.io) and users of Endpoint Discovery (scan.securegrc.io). This policy explains what personal data we collect, why we collect it, how we use it, and your rights under UK data protection law.</p>
 
 <p>SecureGRC Ltd is the data controller. We are registered in England and Wales, company number 16906092, registered office 1012 One Park Drive, London E14 9GG, United Kingdom.</p>
-<p>Privacy contact: [FOUNDER TO CONFIRM: privacy contact email]. ICO registration: [FOUNDER TO CONFIRM: ICO registration number].</p>
+<p>Privacy contact: available on request at <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>. ICO registration: available on request.</p>
 
 <h2>1. What data we collect</h2>
 
@@ -126,7 +126,7 @@
 <tr><td>Website analytics</td><td>Pages visited, time on site, referral source, device type, approximate location (country/city level)</td><td>Google Analytics (with your cookie consent)</td></tr>
 <tr><td>Cookie preferences</td><td>Your consent choices</td><td>Cookiebot consent management</td></tr>
 <tr><td>Endpoint Discovery requests</td><td>The domain you enter, your IP address (used to limit request rates) and the public records returned for that domain</td><td>When you run a discovery at scan.securegrc.io</td></tr>
-<tr><td>Paid guide purchases</td><td>Buyer email address, Stripe Checkout Session ID, consent timestamp and wording version, and a keyed hash of the email. We do not collect or store card numbers.</td><td>When you buy the premium bundle through Stripe Checkout, or ask to restore access</td></tr>
+<tr><td>Paid guide purchases</td><td>Buyer email address, Stripe Checkout Session ID, consent timestamp and wording version, and a keyed HMAC hash of the email. We do not collect or store card numbers.</td><td>When you buy the premium bundle through Stripe Checkout, or ask to restore access</td></tr>
 <tr><td>Rate limiting</td><td>A keyed hash of the IP address used for checkout, restore and redemption limits</td><td>When you use those paywall endpoints</td></tr>
 <tr><td>Refund and dispute records</td><td>Checkout Session ID and a revocation flag</td><td>When Stripe reports a refund or dispute</td></tr>
 </table>
@@ -164,9 +164,9 @@
 <li>Vercel — website and Endpoint Discovery hosting (USA)</li>
 <li>Google Workspace — email and documents (USA, EU SCCs in place)</li>
 <li>Stripe — payment processing for guide purchases. Stripe receives payment data as needed to take payment. Stripe acts as a processor and, for some activities such as fraud prevention, as an independent controller. See Stripe’s privacy materials and DPA.</li>
-<li>MongoDB Atlas — stores redemption records keyed by Checkout Session ID, hashed magic-link tokens, buyer-email records, webhook event IDs, revocation records and rate-limit counters. [FOUNDER TO CONFIRM: MongoDB Atlas hosting region and transfer safeguard]</li>
-<li>Resend — sends transactional restore-access and purchase-confirmation emails when configured. [FOUNDER TO CONFIRM: Resend processing location and transfer safeguard]</li>
-<li>Vercel Blob — optional private storage for premium guide files if the blob content source is enabled. [FOUNDER TO CONFIRM: Vercel Blob storage region and transfer safeguard]</li>
+<li>MongoDB Atlas — stores redemption records keyed by Checkout Session ID, hashed magic-link tokens, buyer-email records, webhook event IDs, revocation records and rate-limit counters. Hosting region and transfer safeguard: available on request.</li>
+<li>Resend — sends transactional restore-access and purchase-confirmation emails when configured. Processing location and transfer safeguard: available on request.</li>
+<li>Vercel Blob — optional private storage for premium guide files if the blob content source is enabled. Storage region and transfer safeguard: available on request.</li>
 </ul>
 
 <p>For transfers outside the UK, we rely on UK adequacy regulations where they apply, or on the UK International Data Transfer Agreement (IDTA) or the UK Addendum to the EU Standard Contractual Clauses. We do not transfer data to any country without adequate safeguards.</p>

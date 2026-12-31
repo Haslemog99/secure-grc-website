@@ -54,6 +54,7 @@ export function paidSession(id, extra = {}) {
       consent: "yes",
       consent_version: "ccr-2013-v1",
       consent_at: new Date().toISOString(),
+      product: "guides-bundle",
     },
     line_items: { data: [{ quantity: 1, price: { id: PRICE } }] },
     payment_intent: {
@@ -78,6 +79,7 @@ export function fakeStripe(overrides = {}) {
           type: "one_time",
           currency: overrides.currency || "gbp",
           unit_amount: overrides.unit_amount ?? 2900,
+          active: overrides.active !== false,
         };
       },
     },

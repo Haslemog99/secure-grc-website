@@ -44,6 +44,18 @@ test("getdel rejects an expired magic link", async () => {
   assert.equal(await store.getdel("magic:expired"), null);
 });
 
+test("concurrent setNx on an expired key allows only one winner", async () => {
+  const store = getStore();
+  await store.ping();
+  assert.equal(await store.setNx("kv-expire", "old", 1), true);
+  await new Promise((resolve) => setTimeout(resolve, 1100));
+  const results = await Promise.all([
+    store.setNx("kv-expire", "one", 60),
+    store.setNx("kv-expire", "two", 60),
+  ]);
+  assert.equal(results.filter(Boolean).length, 1);
+});
+
 test("webhook complete and release require the claim token", async () => {
   const store = getStore();
   await store.ping();

@@ -24,13 +24,17 @@ const SKIP = new Set([
   "README.md",
   "vercel.json",
   ".github",
+  "eslint.config.js",
+  "eslint.config.mjs",
+  "jsconfig.json",
+  "tsconfig.json",
 ]);
 
 async function copyPublic(from, to) {
   const entries = await readdir(from, { withFileTypes: true });
   await mkdir(to, { recursive: true });
   for (const entry of entries) {
-    if (SKIP.has(entry.name) || entry.name.startsWith(".env")) continue;
+    if (SKIP.has(entry.name) || entry.name.startsWith(".env") || entry.name.startsWith("eslint.config.")) continue;
     const src = path.join(from, entry.name);
     const dest = path.join(to, entry.name);
     if (entry.isDirectory()) await copyPublic(src, dest);
@@ -51,7 +55,11 @@ const guides = [
 for (const slug of guides) {
   const file = path.join(DIST, slug, "index.html");
   const html = await readFile(file, "utf8");
-  await writeFile(file, applyBuyState(html, salesOn));
+  const priced = html.replace(
+    /<span data-price>[^<]*<\/span>/g,
+    `<span data-price>${String(process.env.PAYWALL_PRICE_LABEL || "£29").replace(/[<>&]/g, "")}</span>`,
+  );
+  await writeFile(file, applyBuyState(priced, salesOn));
 }
 
 const marker = await stat(DIST);

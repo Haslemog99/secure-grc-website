@@ -15,7 +15,9 @@ Premium editions are gated at `/guides/premium/<slug>/`.
 
 `private/premium/<slug>.html` currently holds placeholders only. Do not commit real premium content while this repository is public. `PAYWALL_CONTENT_SOURCE=bundled` is refused unless `PAYWALL_REPO_PRIVATE_CONFIRMED=true`. The alternative is `blob`.
 
-Sales stay off until `PAYWALL_SALES_ENABLED=true`. The free-guide Buy form is rendered at build time from that flag, and the page does not need JavaScript to show it. Turning sales on with live Stripe mode is refused while the placeholder marker remains.
+Sales stay off until `PAYWALL_SALES_ENABLED=true`. The free-guide Buy form is rendered at build time from that flag, and the page does not need JavaScript to show or submit it. Checkout accepts a strict Origin or Referer check; a filled CSRF field is verified when JavaScript supplied one. Turning sales on with live Stripe mode is refused while the placeholder marker remains. Checkout also refuses to start unless Resend is configured.
+
+If a gated page cannot re-check Stripe and the refund cache has expired, access continues only when the last successful Stripe check for that session is within `PAYWALL_STRIPE_GRACE_HOURS` (default 24). After that the page returns 503. A recorded revocation always denies access.
 
 ## Local checks
 
