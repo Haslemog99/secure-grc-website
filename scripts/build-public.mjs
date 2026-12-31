@@ -20,6 +20,9 @@ const SKIP = new Set([
   ".env.local",
   ".gitignore",
   ".vercel",
+  "README.md",
+  "vercel.json",
+  ".github",
 ]);
 
 async function copyPublic(from, to) {

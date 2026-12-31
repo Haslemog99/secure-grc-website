@@ -12,7 +12,9 @@
       "/guides/restore",
       "/guides/restore/:path*",
       "/private",
-      "/private/:path*"
+      "/private/:path*",
+      "//private/:path*",
+      "//guides/premium/:path*"
     ]
   },
   "functions": {

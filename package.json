@@ -7,7 +7,8 @@
   },
   "scripts": {
     "build": "node scripts/build-public.mjs && node scripts/check-paid-leaks.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "lint": "eslint lib api proxy.js scripts tests --no-error-on-unmatched-pattern",
     "check:seo": "python3 scripts/check-seo.py",
     "check:leaks": "node scripts/check-paid-leaks.mjs",
     "dev": "node scripts/dev-server.mjs"
@@ -17,5 +18,9 @@
     "@vercel/functions": "^2.2.13",
     "mongodb": "^8.0.0",
     "stripe": "^18.5.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "mongodb-memory-server": "^12.1.0"
   }
 }

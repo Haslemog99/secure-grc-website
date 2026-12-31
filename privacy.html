@@ -126,7 +126,9 @@
 <tr><td>Website analytics</td><td>Pages visited, time on site, referral source, device type, approximate location (country/city level)</td><td>Google Analytics (with your cookie consent)</td></tr>
 <tr><td>Cookie preferences</td><td>Your consent choices</td><td>Cookiebot consent management</td></tr>
 <tr><td>Endpoint Discovery requests</td><td>The domain you enter, your IP address (used to limit request rates) and the public records returned for that domain</td><td>When you run a discovery at scan.securegrc.io</td></tr>
-<tr><td>Paid guide purchases</td><td>Buyer email address and Stripe Checkout Session ID. We do not collect or store card numbers.</td><td>When you buy the guide bundle through Stripe Checkout, or ask to restore access</td></tr>
+<tr><td>Paid guide purchases</td><td>Buyer email address, Stripe Checkout Session ID, consent timestamp and wording version, and a keyed hash of the email. We do not collect or store card numbers.</td><td>When you buy the premium bundle through Stripe Checkout, or ask to restore access</td></tr>
+<tr><td>Rate limiting</td><td>A keyed hash of the IP address used for checkout, restore and redemption limits</td><td>When you use those paywall endpoints</td></tr>
+<tr><td>Refund and dispute records</td><td>Checkout Session ID and a revocation flag</td><td>When Stripe reports a refund or dispute</td></tr>
 </table>
 
 <p>We do not collect sensitive personal data (health, ethnicity, political opinions, biometric data). Card details are entered only on Stripe-hosted Checkout. We do not receive full card numbers.</p>
@@ -162,12 +164,12 @@
 <li>Vercel — website and Endpoint Discovery hosting (USA)</li>
 <li>Google Workspace — email and documents (USA, EU SCCs in place)</li>
 <li>Stripe — payment processing for guide purchases. Stripe receives payment data as needed to take payment. Stripe acts as a processor and, for some activities such as fraud prevention, as an independent controller. See Stripe’s privacy materials and DPA.</li>
-<li>MongoDB Atlas — stores redemption records keyed by Checkout Session ID, hashed magic-link tokens, buyer-email records, webhook event IDs and rate-limit counters</li>
-<li>Resend — sends transactional restore-access emails when configured</li>
-<li>Vercel Blob — optional private storage for paid guide files if the blob content source is enabled</li>
+<li>MongoDB Atlas — stores redemption records keyed by Checkout Session ID, hashed magic-link tokens, buyer-email records, webhook event IDs, revocation records and rate-limit counters. Cluster region: [MONGODB ATLAS REGION]. Transfer safeguard: [MONGODB TRANSFER SAFEGUARD, for example UK IDTA or UK Addendum].</li>
+<li>Resend — sends transactional restore-access emails when configured. Processing location: [RESEND DATA LOCATION]. Transfer safeguard: [RESEND TRANSFER SAFEGUARD].</li>
+<li>Vercel Blob — optional private storage for premium guide files if the blob content source is enabled. Storage region: [VERCEL BLOB REGION]. Transfer safeguard: [VERCEL BLOB TRANSFER SAFEGUARD].</li>
 </ul>
 
-<p>For transfers to the USA, we rely on EU Standard Contractual Clauses and the UK International Data Transfer Agreement (IDTA) where applicable. We do not transfer data to any country without adequate safeguards.</p>
+<p>For transfers outside the UK, we rely on UK adequacy regulations where they apply, or on the UK International Data Transfer Agreement (IDTA) or the UK Addendum to the EU Standard Contractual Clauses. Founder placeholders above must be filled before live payments. We do not transfer data to any country without adequate safeguards.</p>
 
 <h2>6. How long we keep your data</h2>
 
@@ -177,10 +179,11 @@
 <tr><td>Platform account data</td><td>Duration of service agreement plus 12 months</td></tr>
 <tr><td>Website analytics</td><td>26 months (Google Analytics default)</td></tr>
 <tr><td>Cookie consent records</td><td>12 months (then re-consent required)</td></tr>
-<tr><td>Paid-guide buyer email and Checkout Session ID</td><td>Stripe remains the purchase source of truth. MongoDB keeps a buyer-email record and redemption record for the access period plus 12 months, or up to 10 years if access is lifetime, then deletes them.</td></tr>
+<tr><td>Paid-guide buyer email and Checkout Session ID</td><td>Stripe remains the purchase source of truth. MongoDB keeps a buyer-email record and redemption record for the access period plus 12 months, then deletes them. If access is set to lifetime, those records are kept for up to 10 years.</td></tr>
 <tr><td>Restore magic-link hashes</td><td>15 minutes, or sooner when used</td></tr>
-<tr><td>Rate-limit counters</td><td>Up to 24 hours</td></tr>
+<tr><td>Rate-limit counters</td><td>Until the end of the limit window, and no longer than 24 hours</td></tr>
 <tr><td>Webhook event IDs</td><td>30 days</td></tr>
+<tr><td>Refund and dispute revocation records</td><td>Same period as the related redemption record</td></tr>
 <tr><td>Payment and accounting records</td><td>Retained by Stripe and the business for the UK tax period, generally 6 years</td></tr>
 </table>
 
@@ -259,10 +262,10 @@ Email: <a href="mailto:clinton@securegrc.io">clinton@securegrc.io</a>
       <a href="/what-is-ml-bom/">What is ML-BOM?</a>
       <a href="/iso-42001-explained/">ISO 42001 Explained</a>
       <a href="/iso-42001-vs-mitre-atlas/">ISO 42001 vs MITRE ATLAS</a>
-      <a href="/guides/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
-      <a href="/guides/what-is-a-cbom/">What is a CBOM?</a>
-      <a href="/guides/cryptographic-inventory-guide/">Cryptographic Inventory</a>
-      <a href="/guides/pqc-supplier-questions/">PQC Supplier Questions</a>
+      <a href="/ncsc-pqc-migration-timeline/">NCSC PQC Timeline</a>
+      <a href="/what-is-a-cbom/">What is a CBOM?</a>
+      <a href="/cryptographic-inventory-guide/">Cryptographic Inventory</a>
+      <a href="/pqc-supplier-questions/">PQC Supplier Questions</a>
       <a href="/vs/">Comparisons</a>
     </nav>
     <div class="footer-meta">
