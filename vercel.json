@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
@@ -22,6 +22,80 @@
       "includeFiles": "private/premium/**"
     }
   },
+  "routes": [
+    {
+      "src": "^/(.*)$",
+      "has": [{ "type": "host", "value": "securegrc.io" }],
+      "status": 308,
+      "headers": { "Location": "https://www.securegrc.io/$1" }
+    },
+    {
+      "src": "^/(.*)$",
+      "has": [{ "type": "host", "value": "securegrcwebsite.vercel.app" }],
+      "status": 308,
+      "headers": { "Location": "https://www.securegrc.io/$1" }
+    },
+    {
+      "src": "^/[Gg][Uu][Ii][Dd][Ee][Ss]/[Pp][Rr][Ee][Mm][Ii][Uu][Mm](?:/.*|\\.html)?/?$",
+      "continue": true,
+      "headers": { "Cache-Control": "private, no-store" }
+    },
+    {
+      "src": "^/([Gg][Uu][Ii][Dd][Ee][Ss])/([Pp][Rr][Ee][Mm][Ii][Uu][Mm])\\.html/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/$2",
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "src": "^/([Gg][Uu][Ii][Dd][Ee][Ss])/([Pp][Rr][Ee][Mm][Ii][Uu][Mm])/index(?:\\.html)?/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/$2",
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "src": "^/([Gg][Uu][Ii][Dd][Ee][Ss])/([Pp][Rr][Ee][Mm][Ii][Uu][Mm])/(.+)/index(?:\\.html)?/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/$2/$3",
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "src": "^/([Gg][Uu][Ii][Dd][Ee][Ss])/([Pp][Rr][Ee][Mm][Ii][Uu][Mm])/([^/]+)\\.html/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/$1/$2/$3",
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "src": "^/index(?:\\.html)?/?$",
+      "status": 308,
+      "headers": { "Location": "/" }
+    },
+    {
+      "src": "^/(?:(.+)/)?index(?:\\.html)?/?$",
+      "status": 308,
+      "headers": { "Location": "/$1" }
+    },
+    {
+      "src": "^/(.*)\\.html/?$",
+      "status": 308,
+      "headers": { "Location": "/$1" }
+    }
+  ],
+  "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/privacy/", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/terms/", "destination": "/terms.html" },
+    { "source": "/404", "destination": "/404.html" },
+    { "source": "/404/", "destination": "/404.html" }
+  ],
   "redirects": [
     {
       "source": "/(.*)",
