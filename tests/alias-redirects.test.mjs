@@ -34,9 +34,7 @@ const PREFIX_ALIASES = [
 ];
 
 function compileSrc(src) {
-  const insensitive = src.includes("(?i");
-  const normalized = src.replace(/\(\?i:([^)]+)\)/g, "($1)").replace(/\(\?i\)/g, "");
-  return new RegExp(normalized, insensitive ? "i" : "");
+  return new RegExp(src);
 }
 
 function interpolate(template, match) {
